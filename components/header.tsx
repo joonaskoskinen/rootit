@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { RequestReviewButton, openReviewForm } from "@/components/request-review-button"
@@ -29,8 +30,8 @@ function Wordmark() {
       </text>
       <defs>
         <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="oklch(0.76 0.13 178)" />
-          <stop offset="100%" stopColor="oklch(0.72 0.16 300)" />
+          <stop offset="0%" stopColor="oklch(0.57 0.2 262)" />
+          <stop offset="100%" stopColor="oklch(0.68 0.15 226)" />
         </linearGradient>
       </defs>
     </svg>
@@ -42,9 +43,12 @@ const NAV = [
   { href: "/#hinnoittelu", label: "Hinnoittelu" },
   { href: "/#miten-toimii", label: "Näin toimii" },
   { href: "/#ukk", label: "UKK" },
+  { href: "/artikkelit", label: "Artikkelit" },
 ]
 
 export function Header() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -56,20 +60,19 @@ export function Header() {
   }, [])
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 transition-colors duration-300",
-        isScrolled
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent",
-      )}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
+    <header className={cn("sticky top-0 z-50 px-3 pt-3 sm:px-5", isHome ? "rootit-home-header bg-[#0b0f19]" : "")}>
+      <div
+        className={cn(
+          "glass-nav mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-3 transition-all duration-300 sm:px-6",
+          isHome ? "rootit-home-nav" : "",
+          isScrolled ? "shadow-[0_18px_55px_rgba(35,60,108,0.12)]" : "",
+        )}
+      >
         <Link href="/" className="flex items-center" aria-label="Rootit etusivu">
           <Wordmark />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Päänavigaatio">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Päänavigaatio">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -84,14 +87,14 @@ export function Header() {
         <div className="flex items-center gap-2">
           <RequestReviewButton
             withArrow={false}
-            className="hidden !bg-accent !px-4 !py-2 !text-accent-foreground hover:!bg-accent/90 md:inline-flex"
+            className="hidden !rounded-full !bg-primary !px-4 !py-2 !text-primary-foreground hover:!bg-primary/90 md:inline-flex"
           />
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Valikko"
             aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground md:hidden"
+            aria-label={menuOpen ? "Sulje valikko" : "Avaa valikko"}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border/70 bg-white/75 text-foreground shadow-sm transition-colors hover:bg-secondary md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -99,9 +102,10 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className={cn("glass-nav mx-3 mt-2 rounded-3xl p-2 md:hidden", isHome ? "rootit-home-nav" : "")}>
           <nav
-            className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4"
+            id="mobile-navigation"
+            className="mx-auto flex max-w-6xl flex-col gap-1 p-2"
             aria-label="Mobiilinavigaatio"
           >
             {NAV.map((item) => (
@@ -120,7 +124,7 @@ export function Header() {
                 setMenuOpen(false)
                 openReviewForm()
               }}
-              className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
+              className="mt-2 rounded-2xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20"
             >
               Pyydä IT-apua
             </button>

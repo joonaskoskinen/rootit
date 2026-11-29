@@ -17,6 +17,7 @@ export function SectionHeading({
 }: Props) {
   return (
     <div
+      data-gsap-reveal
       className={cn(
         "max-w-2xl",
         align === "center" && "mx-auto text-center",

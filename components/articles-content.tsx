@@ -4,7 +4,6 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { useInView } from "@/hooks/use-in-view"
 import { cn } from "@/lib/utils"
 import { 
   ArrowRight, 
@@ -71,10 +70,6 @@ const articles = [
 ]
 
 export function ArticlesContent() {
-  const { ref: heroRef, isInView: heroInView } = useInView({ threshold: 0.1 })
-  const { ref: articlesRef, isInView: articlesInView } = useInView({ threshold: 0.1 })
-  const { ref: ctaRef, isInView: ctaInView } = useInView({ threshold: 0.1 })
-
   const handleConsultationClick = () => {
     const mockup = document.getElementById("consultation-mockup")
     if (mockup) {
@@ -83,7 +78,7 @@ export function ArticlesContent() {
         window.dispatchEvent(new CustomEvent("openConsultationForm"))
       }, 500)
     } else {
-      window.location.href = "/#contact"
+      window.location.href = "/#yhteys"
     }
   }
 
@@ -93,23 +88,19 @@ export function ArticlesContent() {
       <section className="py-16 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 lg:px-6">
           <div
-            ref={heroRef}
-            className={cn(
-              "text-center transition-all duration-700",
-              heroInView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-            )}
+            className="text-center"
           >
-            <Badge variant="secondary" className="mb-4 gap-1.5">
+            <Badge data-motion-hero="eyebrow" variant="secondary" className="mb-4 gap-1.5">
               <BookOpen className="h-3.5 w-3.5" />
               Artikkelit
             </Badge>
             
-            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-balance">
+            <h1 data-motion-hero="title" className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-balance">
               Käytännön neuvoja{" "}
               <span className="text-gradient">verkkosivuihin</span>
             </h1>
             
-            <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:mt-6 sm:text-lg">
+            <p data-motion-hero="description" className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:mt-6 sm:text-lg">
               Täältä löydät ajankohtaisia vinkkejä ja oppaita, jotka liittyvät suoraan siihen, että 
               verkkosivu toimii, latautuu nopeasti ja tuo yhteydenottoja. Kirjoitan selkeällä kielellä 
               ilman turhaa teknistä jargonia.
@@ -138,27 +129,20 @@ export function ArticlesContent() {
       {/* Articles Grid */}
       <section className="pb-16 sm:pb-20 lg:pb-28">
         <div className="mx-auto max-w-6xl px-4 lg:px-6">
-          <div
-            ref={articlesRef}
-            className={cn(
-              "grid gap-6 sm:grid-cols-2 lg:grid-cols-3 transition-all duration-700",
-              articlesInView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-            )}
-          >
-            {articles.map((article, index) => {
+          <div data-gsap-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => {
               const Icon = article.icon
               return (
                 <Link 
                   key={article.id}
+                  data-gsap-item
                   href={article.href}
                   className="block"
                 >
                   <Card 
                     className={cn(
-                      "group relative h-full overflow-hidden border-border/60 bg-card/50 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-lg",
-                      articlesInView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+                      "liquid-surface site-card group relative h-full overflow-hidden border-border/60 bg-card/50 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
                     )}
-                    style={{ transitionDelay: `${index * 100}ms` }}
                   >
                     <CardHeader className="pb-3">
                       <div className="flex items-center justify-between">
@@ -213,7 +197,7 @@ export function ArticlesContent() {
       <section className="border-t border-border py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 lg:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 data-gsap-reveal className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
               Miksi seurata tätä sivua?
             </h2>
             <p className="mt-4 text-muted-foreground">
@@ -247,13 +231,7 @@ export function ArticlesContent() {
       {/* CTA Section */}
       <section className="pb-16 sm:pb-20 lg:pb-28">
         <div className="mx-auto max-w-6xl px-4 lg:px-6">
-          <div
-            ref={ctaRef}
-            className={cn(
-              "relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-primary/10 via-accent/5 to-card p-6 shadow-lg transition-all duration-700 sm:rounded-3xl sm:p-8 lg:p-12",
-              ctaInView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-            )}
-          >
+          <div data-gsap-reveal className="liquid-surface relative overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-br from-primary/10 via-accent/10 to-white/70 p-6 shadow-lg sm:p-8 lg:p-12">
             {/* Background decoration */}
             <div className="pointer-events-none absolute -right-20 -top-20 hidden h-64 w-64 rounded-full bg-primary/10 blur-3xl sm:block" />
             <div className="pointer-events-none absolute -bottom-20 -left-20 hidden h-64 w-64 rounded-full bg-accent/10 blur-3xl sm:block" />

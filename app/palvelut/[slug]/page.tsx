@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Header />
       <main className="flex-1">
-        <article className="mx-auto max-w-4xl px-5 py-20 sm:px-6 lg:px-8">
+        <article className="mx-auto max-w-4xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8">
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Takaisin etusivulle
           </Link>
@@ -89,7 +89,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 {service.points.map((point) => <li key={point} className="flex items-start gap-3 text-muted-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{point}</li>)}
               </ul>
             </section>
-            <aside className="rounded-2xl border border-border bg-card p-7">
+            <aside className="liquid-surface site-card rounded-3xl border border-border/70 p-7">
               <h2 className="text-xl font-semibold text-foreground">Aloita maksuttomalla arviolla</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Kerron suoraan, mikä ratkaisu sopii tilanteeseesi: jatkuva palvelu tai yksittäinen korjaus.</p>
               <div className="mt-6"><RequestReviewButton label="Pyydä ilmainen arvio" /></div>

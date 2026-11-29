@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Caveat, Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/language-context'
+import { MotionDirector } from '@/components/motion-director'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
 
 const BASE_URL = 'https://rootit.fi'
@@ -81,7 +83,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#05080f',
+  themeColor: '#F4F7FC',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -137,7 +139,10 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} font-sans`}>
-        <LanguageProvider>{children}</LanguageProvider>
+        <TooltipProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </TooltipProvider>
+        <MotionDirector />
         <Analytics />
       </body>
     </html>
