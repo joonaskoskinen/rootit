@@ -106,7 +106,7 @@ export default function SivunNopeusPage() {
           </div>
 
           {/* CTA Section */}
-          <div className="mt-16 rounded-2xl bg-muted/50 p-8 text-center">
+          <div data-gsap-reveal className="article-cta liquid-surface mt-16 rounded-3xl border border-border/60 p-8 text-center">
             <h3 className="mb-3 text-xl font-semibold">Tuntuuko sivustosi hitaalta?</h3>
             <p className="mb-6 text-muted-foreground">
               Ota yhteyttä, niin katsotaan mistä hitaus johtuu.

@@ -28,8 +28,8 @@ export function Footer() {
               </text>
               <defs>
                 <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="oklch(0.76 0.13 178)" />
-                  <stop offset="100%" stopColor="oklch(0.72 0.16 300)" />
+                  <stop offset="0%" stopColor="oklch(0.57 0.2 262)" />
+                  <stop offset="100%" stopColor="oklch(0.68 0.15 226)" />
                 </linearGradient>
               </defs>
             </svg>

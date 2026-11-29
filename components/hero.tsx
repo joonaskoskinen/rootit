@@ -1,26 +1,43 @@
 "use client"
 
-import { Check } from "lucide-react"
+import { LiquidOrb } from "@/components/liquid-orb"
 import { RequestReviewButton } from "@/components/request-review-button"
 import { PhoneMockup } from "@/components/phone-mockup"
 
-const BULLETS = ["Microsoft 365, sähköposti ja Outlook", "Windows, tietokoneet ja arjen ohjelmat"]
-
 export function Hero() {
   return (
-    <section className="relative isolate w-full min-w-0 overflow-x-hidden overflow-y-visible">
-      <video className="pointer-events-none absolute inset-0 z-0 size-full object-cover opacity-[0.1] [mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)]" autoPlay muted loop playsInline aria-hidden="true"><source src="/hero-background.mp4" type="video/mp4" /></video>
-      <div className="pointer-events-none absolute inset-0 z-0 bg-background/70" aria-hidden="true" />
-      <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12 lg:px-8 lg:pb-28 lg:pt-20">
+    <section id="etusivu" className="rootit-hero relative isolate w-full overflow-hidden text-[#F8FAFC]">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 lg:px-8 lg:pb-28 lg:pt-20">
         <div className="order-1 lg:order-1">
-          <p className="text-sm font-medium tracking-wide text-primary">rootIT · selkeää IT-apua pienyrityksille</p>
-          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">IT-apua ilman turhaa hintalappua.</h1>
-          <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">Autan pienyrityksiä arjen IT-ongelmissa, Microsoft 365:n kanssa ja silloin, kun tietokoneet tai ohjelmat eivät toimi. Selkeä palvelu, reilu hinnoittelu ja apua silloin, kun sitä tarvitset.</p>
-          <ul className="mt-7 flex flex-col gap-2.5">{BULLETS.map((bullet) => <li key={bullet} className="flex items-start gap-3 text-base text-foreground"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{bullet}</li>)}</ul>
-          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center"><RequestReviewButton label="Pyydä IT-apua" className="w-full sm:w-auto" /><a href="#palvelut" className="text-sm font-medium text-primary underline-offset-4 hover:underline">Tutustu palveluihin</a></div>
-          <p className="mt-3 text-sm text-muted-foreground">Tiedät aina, mistä maksat. Ei turhaa sopimuspakkoa.</p>
+          <p data-motion-hero="eyebrow" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.045] px-3.5 py-2 text-xs font-semibold tracking-wide text-[#CBD5E1] shadow-sm backdrop-blur-md sm:text-sm">
+            <span className="size-1.5 rounded-full bg-indigo-400" aria-hidden="true" />
+            rootIT • selkeää IT-apua pienyrityksille
+          </p>
+          <h1 data-motion-hero="title" className="mt-6 max-w-3xl text-balance text-[2.75rem] font-semibold leading-[1.03] tracking-[-0.055em] text-[#F8FAFC] sm:text-6xl lg:text-[4.65rem]">
+            IT-apua ilman <span className="focus-word">turhaa hintalappua.</span>
+          </h1>
+          <p data-motion-hero="description" className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
+            Autan pienyrityksiä Microsoft 365:n, sähköpostin ja arjen tietokoneongelmien kanssa – nopeasti ja selkeällä hinnoittelulla.
+          </p>
+          <div data-motion-hero="cta" className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <RequestReviewButton label="Pyydä IT-apua →" withArrow={false} className="w-full !rounded-full !bg-indigo-500 px-6 py-3.5 !text-white shadow-[0_12px_32px_rgba(99,102,241,0.34)] transition-all hover:!bg-indigo-400 hover:shadow-[0_16px_36px_rgba(99,102,241,0.4)] sm:w-auto" />
+            <a href="#palvelut" className="text-sm font-semibold text-[#CBD5E1] underline-offset-4 transition-colors hover:text-white hover:underline">Tutustu palveluihin</a>
+          </div>
+          <p className="mt-4 text-xs text-[#94A3B8] sm:text-sm">Ei turhaa sopimuspakkoa. Tiedät aina, mistä maksat.</p>
         </div>
-        <div id="consultation-mockup" className="order-2 flex justify-center pt-2 lg:order-2 lg:justify-end lg:pt-0"><div className="w-full max-w-[min(290px,calc(100vw-2rem))] sm:max-w-[290px] lg:max-w-[330px]"><PhoneMockup /></div></div>
+        <div
+          id="consultation-mockup"
+          data-motion-hero="visual"
+          data-gsap-parallax
+          className="relative order-2 flex min-h-[380px] items-center justify-center pt-2 lg:order-2 lg:min-h-[520px] lg:justify-end lg:pt-0"
+        >
+          <div className="pointer-events-none absolute inset-0 -right-10 -top-6 opacity-90" aria-hidden="true">
+            <LiquidOrb />
+          </div>
+          <div className="relative z-10 w-full max-w-[min(290px,calc(100vw-2rem))] sm:max-w-[300px] lg:max-w-[330px]">
+            <PhoneMockup />
+          </div>
+        </div>
       </div>
     </section>
   )

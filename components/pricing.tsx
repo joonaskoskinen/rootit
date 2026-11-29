@@ -33,9 +33,9 @@ function PricingCard({ plan, index }: { plan: PricingPlan; index: number }) {
     <article
       ref={ref}
       className={cn(
-        "relative flex flex-col rounded-2xl border p-5 transition-all duration-500 sm:rounded-3xl sm:p-6",
+        "liquid-surface site-card relative flex flex-col rounded-2xl border p-5 transition-all duration-500 sm:rounded-3xl sm:p-6",
         plan.featured
-          ? "border-primary/30 bg-gradient-to-br from-primary/10 via-accent/5 to-card shadow-xl shadow-primary/10 lg:-translate-y-2"
+          ? "border-primary/35 bg-gradient-to-br from-primary/10 via-accent/10 to-white/80 shadow-xl shadow-primary/10 lg:-translate-y-2"
           : "border-border bg-gradient-to-b from-card/90 to-card/60 shadow-lg",
         isInView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       )}
@@ -53,7 +53,7 @@ function PricingCard({ plan, index }: { plan: PricingPlan; index: number }) {
       
       <div className="mb-2">
         <span className="text-sm font-normal text-muted-foreground">{t("pricing.from")} </span>
-        <span className="font-display text-3xl font-bold tracking-tight text-accent sm:text-4xl">{plan.price}</span>
+        <span className="font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">{plan.price}</span>
         {plan.name === t("pricing.monthly") && (
           <span className="text-base font-normal text-muted-foreground sm:text-lg">/kk</span>
         )}

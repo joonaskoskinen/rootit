@@ -33,10 +33,11 @@ export function RequestReviewButton({
     <button
       type="button"
       onClick={() => openReviewForm()}
+      data-gsap-magnetic
       className={cn(
         "group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         variant === "primary"
-          ? "bg-accent text-accent-foreground hover:bg-accent/90"
+          ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/90"
           : "border border-border bg-transparent text-foreground hover:bg-secondary",
         className,
       )}

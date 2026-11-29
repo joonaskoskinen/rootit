@@ -125,7 +125,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
         <div className="animate-phone-float">
           {/* iPhone-style frame */}
           <div
-            className="relative w-full rounded-[2.2rem] bg-gradient-to-br from-[#6d7076] via-[#24262b] to-[#111216] p-[3px] shadow-[0_22px_32px_-24px_rgba(5,8,18,0.7),inset_0_0_0_1px_rgba(255,255,255,0.28)] transition-[box-shadow] duration-500 ease-out hover:shadow-[0_25px_38px_-26px_rgba(5,8,18,0.78),inset_0_0_0_1px_rgba(255,255,255,0.34)] sm:rounded-[2.5rem] sm:p-[4px]"
+            className="relative w-full rounded-[2.2rem] bg-gradient-to-br from-[#8195ff] via-[#30416f] to-[#101827] p-[3px] shadow-[0_24px_58px_-24px_rgba(79,70,229,0.44),inset_0_0_0_1px_rgba(255,255,255,0.26)] transition-[box-shadow] duration-500 ease-out hover:shadow-[0_28px_64px_-24px_rgba(99,102,241,0.5),inset_0_0_0_1px_rgba(255,255,255,0.34)] sm:rounded-[2.5rem] sm:p-[4px]"
             style={{ transform: "translateZ(30px)" }}
           >
             {/* Side controls */}
@@ -138,29 +138,30 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
             {/* Screen */}
 <div
-                className="relative flex min-h-[600px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]"
+                className="dark rootit-phone-screen relative flex min-h-[600px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#101a30] via-[#0b1220] to-[#080d17] text-[#F8FAFC] sm:min-h-[640px] sm:rounded-[2rem]"
                 aria-label="Puhelinmockup"
               >
               {/* Dynamic Island */}
               <div className="absolute left-1/2 top-2.5 z-20 flex h-[25px] w-[94px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:top-3 sm:h-[27px] sm:w-[104px]">
                 <span className="size-2 rounded-full bg-[#11151d] shadow-[inset_0_0_3px_1px_rgba(80,100,140,0.5)]" />
               </div>
-              <video className="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.16]" autoPlay muted loop playsInline aria-hidden="true">
-
-    <source src="/phone-mockup-video.mp4" type="video/mp4" />
-  </video>
-  <div className="pointer-events-none absolute inset-0 bg-[#0b0d13]/70" aria-hidden="true" />
-  <div className="relative z-10 flex min-h-[600px] flex-1 flex-col sm:min-h-[640px]">
+  <div className="relative z-10 isolate flex min-h-[600px] flex-1 flex-col sm:min-h-[640px]">
+  <div className="pointer-events-none absolute inset-x-7 bottom-16 z-0 space-y-2 font-mono text-[7px] leading-3 text-indigo-200/35" aria-hidden="true">
+    <p>const tuki = &quot;valmis&quot;;</p>
+    <p>Microsoft 365 · yhteys kunnossa</p>
+    <p>{'{ tila: "selkeä", vaste: "nopea" }'}</p>
+    <p>Sähköposti · suojattu</p>
+  </div>
   {/* Status bar */}
-              <div className="flex items-center justify-between px-6 pt-2.5 text-[10px] font-medium text-white/60 sm:pt-3">
+              <div className="relative z-10 flex items-center justify-between px-6 pt-2.5 text-[10px] font-medium text-slate-300 sm:pt-3">
                 <span>{currentTime || "9.41"}</span>
                 <div className="flex items-center gap-1">
                   <span>5G</span>
                   <div className="flex items-end gap-[2px]">
-                    <div className="h-1 w-[3px] rounded-sm bg-white/40" />
-                    <div className="h-1.5 w-[3px] rounded-sm bg-white/50" />
-                    <div className="h-2 w-[3px] rounded-sm bg-white/60" />
-                    <div className="h-2.5 w-[3px] rounded-sm bg-white/80" />
+                    <div className="h-1 w-[3px] rounded-sm bg-muted-foreground/40" />
+                    <div className="h-1.5 w-[3px] rounded-sm bg-muted-foreground/50" />
+                    <div className="h-2 w-[3px] rounded-sm bg-muted-foreground/60" />
+                    <div className="h-2.5 w-[3px] rounded-sm bg-muted-foreground/80" />
                   </div>
                 </div>
               </div>
@@ -168,18 +169,18 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
               {/* Sliding container */}
               <div className="relative flex flex-1 flex-col overflow-hidden px-5">
                   <div className="flex flex-1 flex-col justify-center px-1 pt-4">
-                    <div className="phone-content-reveal mb-3 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+                    <div className="phone-content-reveal mb-3 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-indigo-300">
                       rootIT
                     </div>
-                    <div className="phone-card-breathe rounded-2xl border border-white/10 bg-white/[0.06] p-4 shadow-lg">
-                      <div className="flex items-center justify-between text-[8px] text-white/60">
+                    <div className="phone-card-breathe relative z-10 rounded-2xl border border-white/10 bg-slate-900/80 p-4 shadow-[0_18px_36px_rgba(2,6,23,0.46)] backdrop-blur-xl">
+                      <div className="flex items-center justify-between text-[11px] text-slate-100">
                         <span className="font-semibold">rootIT tuki</span>
-                        <span className="text-primary">IT-apu</span>
+                        <span className="font-medium text-indigo-200">IT-apu</span>
                       </div>
-                      <div className="mt-3 rounded-xl bg-primary/15 p-3">
-                        <p className="phone-content-reveal phone-content-reveal-delay text-[15px] font-semibold leading-tight">Hei! Miten voin auttaa?</p>
-                        <div className="phone-line-shimmer mt-3 h-1.5 w-2/3 rounded-full bg-white/20" />
-                        <div className="phone-line-shimmer phone-line-shimmer-delay mt-2 h-1.5 w-1/2 rounded-full bg-white/10" />
+                      <div className="mt-3 rounded-xl border border-indigo-300/15 bg-indigo-400/15 p-3.5 text-[#F8FAFC]">
+                        <p className="phone-content-reveal phone-content-reveal-delay text-[16px] font-semibold leading-tight sm:text-[17px]">Hei! Miten voin auttaa?</p>
+                        <div className="phone-line-shimmer mt-3 h-1.5 w-2/3 rounded-full bg-primary/20" />
+                        <div className="phone-line-shimmer phone-line-shimmer-delay mt-2 h-1.5 w-1/2 rounded-full bg-primary/10" />
                       </div>
                     </div>
                   </div>
@@ -190,7 +191,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
                 <div
                   className={cn(
-                    "absolute inset-0 flex flex-col bg-card transition-all duration-500 ease-out",
+                    "absolute inset-0 z-20 flex flex-col bg-[#0b1220] transition-all duration-500 ease-out",
                     showForm ? "translate-x-0 opacity-100" : "translate-x-full opacity-0",
                   )}
                 >
