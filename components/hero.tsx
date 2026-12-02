@@ -4,7 +4,7 @@ import { Check } from "lucide-react"
 import { RequestReviewButton } from "@/components/request-review-button"
 import { PhoneMockup } from "@/components/phone-mockup"
 
-const BULLETS = ["Microsoft 365, sähköposti ja Outlook", "Windows, tietokoneet ja arjen ohjelmat"]
+const BULLETS = ["Microsoft 365, sähköposti ja Outlook", "Windows, tietokoneet ja arjen ohjelmat", "Verkkosivut pienyrityksille"]
 
 export function Hero() {
   return (
