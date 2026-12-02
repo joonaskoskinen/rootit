@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Caveat, Inter, Space_Grotesk } from 'next/font/google'
+import { Caveat, DM_Sans, Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
 
 const BASE_URL = 'https://rootit.fi'
+
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-konuta', display: 'swap' })
+const instrumentSerif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-konuta-serif', display: 'swap' })
 
 const inter = Inter({
   subsets: ['latin'],
@@ -81,7 +84,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#05080f',
+  themeColor: '#080d0f',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -136,7 +139,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} font-sans`}>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} ${dmSans.variable} ${instrumentSerif.variable} font-sans`}>
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>

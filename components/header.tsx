@@ -58,10 +58,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-colors duration-300",
-        isScrolled
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent",
+        "glass-surface sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-2rem)] max-w-[1280px] rounded-[19px] border transition-colors duration-300",
+        isScrolled && "shadow-xl",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
@@ -84,7 +82,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <RequestReviewButton
             withArrow={false}
-            className="hidden !bg-accent !px-4 !py-2 !text-accent-foreground hover:!bg-accent/90 md:inline-flex"
+            className="hidden !px-4 !py-2 md:inline-flex"
           />
           <button
             type="button"

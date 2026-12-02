@@ -275,7 +275,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
             rows={2}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            placeholder="Kerro lyhyesti, mikä sivustossa kaipaa mielestäsi parannusta."
+            placeholder="Kerro lyhyesti, mikä ei toimi."
             className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           />
                           </div>
