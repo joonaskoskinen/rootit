@@ -3,9 +3,9 @@
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-export function openReviewForm(problem?: string) {
+export function openReviewForm(problem?: string, category?: string) {
   const mockup = document.getElementById("consultation-mockup")
-  const detail = problem ? { problem } : undefined
+  const detail = problem || category ? { problem, category } : undefined
   const openForm = () => window.dispatchEvent(new CustomEvent("openConsultationForm", { detail }))
 
   if (mockup) {
@@ -18,6 +18,8 @@ export function openReviewForm(problem?: string) {
 
 type Props = {
   label?: string
+  problem?: string
+  category?: string
   variant?: "primary" | "outline"
   className?: string
   withArrow?: boolean
@@ -25,6 +27,8 @@ type Props = {
 
 export function RequestReviewButton({
   label = "Pyydä IT-apua",
+  problem,
+  category,
   variant = "primary",
   className,
   withArrow = true,
@@ -32,7 +36,7 @@ export function RequestReviewButton({
   return (
     <button
       type="button"
-      onClick={() => openReviewForm()}
+      onClick={() => openReviewForm(problem, category)}
       className={cn(
         "group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         variant === "primary"

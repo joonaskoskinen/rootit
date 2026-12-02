@@ -39,6 +39,7 @@ function Wordmark() {
 
 const NAV = [
   { href: "/#palvelut", label: "IT-tuki" },
+  { href: "/#verkkosivut", label: "Verkkosivut" },
   { href: "/#hinnoittelu", label: "Hinnoittelu" },
   { href: "/#miten-toimii", label: "Näin toimii" },
   { href: "/#ukk", label: "UKK" },

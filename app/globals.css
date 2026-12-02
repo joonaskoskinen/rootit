@@ -205,17 +205,12 @@ body {
   letter-spacing: -.035em;
 }
 
-.glass-surface,
-.rootit-page :is(#ongelmat button[aria-pressed], #ongelmat div.bg-card, #palvelut article.bg-card, #palvelut div.bg-card, #miten-toimii article.bg-card, #ukk div.bg-card) {
+.glass-surface {
   border-color: rgba(220, 246, 241, .16);
   background: linear-gradient(145deg, rgba(32, 49, 48, .78), rgba(12, 22, 23, .82) 60%, rgba(14, 28, 28, .86));
   box-shadow: 0 24px 64px rgba(0, 0, 0, .2), 0 0 34px rgba(61, 214, 199, .035), inset 0 1px 0 rgba(255, 255, 255, .15);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
-}
-.rootit-page #ongelmat button[aria-pressed="true"] {
-  border-color: rgba(61, 214, 199, .8);
-  background: linear-gradient(145deg, rgba(36, 91, 82, .85), rgba(12, 34, 33, .9));
 }
 .glass-primary {
   border: 1px solid rgba(164, 250, 238, .65);
@@ -249,6 +244,44 @@ body {
 }
 
 /* ---------- Motion (restrained) ---------- */
+
+.hero-intro {
+  animation: rootit-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.problem-row {
+  position: relative;
+  transition: background-color 220ms ease;
+}
+
+.problem-row::after, .step-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+}
+
+.problem-row::after { bottom: -1px; }
+.problem-row:hover::after, .problem-row:focus-visible::after, .problem-row.is-selected::after { transform: scaleX(1); }
+.problem-row.is-selected { background: rgba(61, 214, 199, .04); }
+.step-line { position: relative; }
+.step-line::after { top: -1px; }
+.step-line:hover::after { transform: scaleX(1); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .editorial-reveal {
+      animation: rootit-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}
 
 @keyframes phone-float {
   0%, 100% { transform: translateY(0); }

@@ -25,6 +25,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [description, setDescription] = useState("")
+  const [category, setCategory] = useState("Muu IT-ongelma")
   const [error, setError] = useState<string | null>(null)
   const [currentTime, setCurrentTime] = useState<string>("")
   useImperativeHandle(ref, () => ({
@@ -33,8 +34,9 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
   useEffect(() => {
     const handleOpenForm = (event: Event) => {
-      const problem = (event as CustomEvent<{ problem?: unknown }>).detail?.problem
-      if (typeof problem === "string") setDescription(problem)
+      const detail = (event as CustomEvent<{ problem?: unknown; category?: unknown }>).detail
+      if (typeof detail?.problem === "string") setDescription(detail.problem)
+      setCategory(detail?.category === "Verkkosivut" ? "Verkkosivut" : "Muu IT-ongelma")
       setShowForm(true)
     }
     window.addEventListener("openConsultationForm", handleOpenForm)
@@ -223,7 +225,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                           <ArrowLeft className="h-4 w-4 text-foreground" />
                         </button>
                         <h3 className="text-sm font-semibold text-foreground">
-                          Pyydä IT-apua
+                          Ota yhteyttä
                         </h3>
                       </div>
 
@@ -234,7 +236,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                         <div className="space-y-2">
                           <div className="space-y-1">
                             <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Mihin tarvitset apua?</label>
-                            <select id="phone-category" name="category" defaultValue="Muu IT-ongelma" className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Tietokone tai Windows</option><option>Sähköposti tai Outlook</option><option>Microsoft 365 tai Teams</option><option>Käyttäjätunnukset tai käyttöoikeudet</option><option>Muu IT-ongelma</option></select>
+                            <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Tietokone tai Windows</option><option>Sähköposti tai Outlook</option><option>Microsoft 365 tai Teams</option><option>Käyttäjätunnukset tai käyttöoikeudet</option><option>Verkkosivut</option><option>Muu IT-ongelma</option></select>
                           </div>
                           <div className="space-y-1">
                             <label htmlFor="phone-email" className="text-[11px] font-medium text-muted-foreground">
@@ -267,7 +269,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                           </div>
                           <div className="space-y-1">
                             <label htmlFor="phone-desc" className="text-[11px] font-medium text-muted-foreground">
-                              Kuvaile lyhyesti ongelmaa *
+                              Kerro lyhyesti tarpeestasi *
                             </label>
           <textarea
             id="phone-desc"
@@ -275,7 +277,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
             rows={2}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            placeholder="Kerro lyhyesti, mikä ei toimi."
+            placeholder="Kerro lyhyesti, miten voin auttaa."
             className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           />
                           </div>
@@ -297,7 +299,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                             </>
                           ) : (
                             <>
-                              Lähetä tukipyyntö
+                              Lähetä yhteydenotto
                               <ArrowRight className="h-4 w-4" />
                             </>
                           )}

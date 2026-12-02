@@ -4,7 +4,7 @@ import { Check } from "lucide-react"
 import { RequestReviewButton } from "@/components/request-review-button"
 import { PhoneMockup } from "@/components/phone-mockup"
 
-const BULLETS = ["Microsoft 365, sähköposti ja Outlook", "Windows, tietokoneet ja arjen ohjelmat"]
+const BULLETS = ["Microsoft 365, sähköposti ja Outlook", "Windows, tietokoneet ja arjen ohjelmat", "Verkkosivut pienyrityksille"]
 
 export function Hero() {
   return (
@@ -12,7 +12,7 @@ export function Hero() {
       <video className="pointer-events-none absolute inset-0 z-0 size-full object-cover opacity-[0.1] [mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)]" autoPlay muted loop playsInline aria-hidden="true"><source src="/hero-background.mp4" type="video/mp4" /></video>
       <div className="hero-background pointer-events-none absolute inset-0 z-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:pb-20 sm:pt-14 md:grid-cols-[minmax(0,1fr)_290px] md:gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12 lg:px-8 lg:pb-28 lg:pt-20">
-        <div className="order-1 lg:order-1">
+        <div className="hero-intro order-1 lg:order-1">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"><span className="size-2 rounded-full bg-primary shadow-[0_0_12px_rgba(61,214,199,.7)]" aria-hidden="true" />rootIT · selkeää IT-apua pienyrityksille</p>
           <h1 className="mt-6 max-w-3xl text-balance text-5xl font-medium leading-[1.02] text-foreground sm:text-6xl md:text-5xl lg:text-7xl">IT-apua <em className="hero-emphasis">pienyrityksille.</em></h1>
           <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">Autan, kun sähköposti, Microsoft 365 tai tietokone ei toimi. Kerron hinnan tai hinta-arvion ennen työn aloittamista.</p>
