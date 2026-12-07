@@ -1,38 +1,73 @@
-import { Check } from "lucide-react"
-import { SectionHeading } from "@/components/section-heading"
+import { Globe, Laptop, Mail } from "lucide-react"
 import { RequestReviewButton } from "@/components/request-review-button"
 
-const SUPPORT = ["Tietokoneen ja Windowsin ongelmat", "Outlookin, sähköpostin ja Teamsin käyttö", "Tulostimet ja muut oheislaitteet", "Neuvonta yritysohjelmien käytössä"]
-const M365 = ["Käyttäjätunnukset ja käyttöoikeudet", "Outlook, Teams ja OneDrive", "Uuden työntekijän perustason käyttöönotto", "Käyttäjien ja asetusten selvittäminen sovitussa laajuudessa"]
-
-function ServiceCard({ title, description, items }: { title: string; description: string; items: string[] }) {
-  return <article className="border-t border-border pt-7"><h3 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h3><p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">{description}</p><ul className="mt-6 flex flex-col gap-3">{items.map((item) => <li key={item} className="flex items-start gap-3 text-sm text-foreground"><Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul></article>
-}
+const services = [
+  {
+    icon: Laptop,
+    title: "Arjen IT-tuki",
+    description: "Apua tietokoneen, ohjelmien ja laitteiden ongelmiin, juuri silloin kun sitä tarvitset.",
+    details: ["Windows", "Ohjelmat", "Laitteet"],
+  },
+  {
+    icon: Mail,
+    title: "Microsoft 365",
+    description: "Sähköposti, Outlook, Teams ja käyttäjätunnukset toimimaan sujuvasti.",
+    details: ["Outlook", "Teams", "OneDrive"],
+  },
+  {
+    icon: Globe,
+    title: "Verkkosivut",
+    description: "Selkeät verkkosivut, jotka kertovat yrityksestäsi ja palvelevat asiakkaitasi.",
+    details: ["Uudet sivut", "Uudistukset"],
+    id: "verkkosivut",
+  },
+]
 
 export function Services() {
   return (
-    <section id="palvelut" className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24 lg:px-8">
-        <div className="editorial-reveal"><SectionHeading eyebrow="IT-tuki" title="Missä voin auttaa?" description="Apua tietokoneisiin, ohjelmiin ja Microsoft 365:een." /></div>
-        <div className="editorial-reveal mt-12 grid gap-10 md:grid-cols-2 md:gap-16"><ServiceCard title="Arjen IT-tuki" description="Selvitän etänä esimerkiksi sähköpostin, tietokoneen ja ohjelmien ongelmia." items={SUPPORT} /><ServiceCard title="Microsoft 365" description="Autan Microsoft 365:n käytössä ja tavallisissa hallintatehtävissä." items={M365} /></div>
-        <div className="editorial-reveal mt-14 border-l-2 border-primary/60 pl-6 sm:pl-8"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Ilman omaa IT-henkilöä</p><h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Apua silloin, kun sitä tarvitset</h3><p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Voit pyytää apua yhteenkin ongelmaan. Jos tarvitset apua laajaan infrastruktuuriprojektiin tai erikoistuneeseen tietoturvatyöhön, sovimme siitä erikseen tai ohjaan sinut toiselle asiantuntijalle.</p></div>
-        <div id="verkkosivut" className="editorial-reveal mt-20 scroll-mt-24 rounded-2xl border border-primary/30 bg-secondary/30 p-6 sm:p-10">
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Verkkosivut pienyrityksille</p>
-              <h3 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Verkkosivut, jotka kertovat yrityksestäsi</h3>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Tarvitsetko yrityksellesi uudet verkkosivut tai haluatko uudistaa nykyiset? Toteutan verkkosivuja pienyritysten tarpeisiin. Sovimme sisällöstä, laajuudesta ja hinnasta yhdessä ennen työn aloittamista.</p>
-            </div>
-            <RequestReviewButton label="Kysy verkkosivuista" problem="Olen kiinnostunut yritykseni verkkosivuista." category="Verkkosivut" />
+    <section id="palvelut" className="scroll-mt-24 border-t border-border">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+          <div className="max-w-3xl">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"><span className="size-2 rounded-full bg-primary" aria-hidden="true" />Palvelut</p>
+            <h2 className="mt-5 text-balance text-4xl font-medium leading-[1.08] text-foreground sm:text-5xl lg:text-6xl">Missä voin <em className="hero-emphasis">auttaa?</em></h2>
           </div>
+          <p className="max-w-xs text-base leading-relaxed text-muted-foreground">Apua tietokoneisiin, Microsoft 365:een ja yrityksesi verkkosivuihin.</p>
         </div>
-        <div id="hinnoittelu" className="mt-20 scroll-mt-20">
-          <div className="editorial-reveal"><SectionHeading eyebrow="Hinnoittelu" title="Mitä apu maksaa?" description="Alla ovat ehdotetut aloitushinnat. Työn sisältö ja laajuus sovitaan ennen aloittamista." /></div>
-          <div className="editorial-reveal mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
-            <div className="border-t border-primary/60 pt-7"><p className="text-sm font-medium text-primary">Kun tarvitset apua</p><p className="mt-4 text-4xl font-semibold tracking-tight text-foreground">15 € <span className="text-base font-normal tracking-normal text-muted-foreground">/ 15 min + alv</span></p><p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">Pieniin, selkeästi rajattuihin etätukitehtäviin. Kerron arvioidun hinnan ennen maksullisen työn aloittamista.</p><RequestReviewButton label="Pyydä IT-apua" className="mt-6" /></div>
-            <div className="border-t border-border pt-7"><p className="text-sm font-medium text-primary">Jatkuva perustason tuki</p><p className="mt-4 text-4xl font-semibold tracking-tight text-foreground">Alkaen 29 € <span className="text-base font-normal tracking-normal text-muted-foreground">/ kk + alv</span></p><p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">Yhteydenottokanava ja perustason ohjaus. Sovimme tuen sisällöstä ja mahdollisesta kuukausisopimuksesta erikseen. Palvelu ei sisällä rajatonta tukea.</p></div>
+
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {services.map(({ icon: Icon, title, description, details, id }) => (
+            <article key={title} id={id} className="glass-surface group flex min-h-72 scroll-mt-24 flex-col rounded-2xl border p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+              <div className="flex size-12 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Icon className="size-5" strokeWidth={1.6} aria-hidden="true" /></div>
+              <h3 className="mt-10 text-2xl font-medium text-card-foreground">{title}</h3>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p>
+              <div className="mt-auto flex flex-wrap gap-2 pt-8">{details.map((detail) => <span key={detail} className="rounded-full border border-border bg-background/30 px-3 py-1 text-xs text-muted-foreground">{detail}</span>)}</div>
+            </article>
+          ))}
+        </div>
+
+        <div id="hinnoittelu" className="glass-surface mt-16 scroll-mt-24 overflow-hidden rounded-3xl border p-7 sm:p-10 lg:mt-24 lg:p-12">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <div className="max-w-md">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Hinnoittelu</p>
+              <h2 className="mt-4 text-balance text-3xl font-medium leading-tight text-foreground sm:text-4xl">Mitä apu <em className="hero-emphasis">maksaa?</em></h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">Kerron hinnan tai hinta-arvion ennen työn aloittamista. Voit pyytää apua myös yksittäiseen ongelmaan ilman kuukausisopimusta.</p>
+              <RequestReviewButton label="Kysy lisää" variant="outline" className="mt-6" />
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:w-1/2">
+              <div className="flex flex-1 flex-col rounded-2xl border border-border bg-background/40 p-5 sm:p-6">
+                <p className="text-sm text-muted-foreground">Yksittäinen etätuki</p>
+                <p className="mt-4 text-4xl font-medium tracking-tight text-foreground">15 €</p>
+                <p className="mt-1 text-sm text-muted-foreground">/ 15 min + alv</p>
+              </div>
+              <div className="flex flex-1 flex-col rounded-2xl border border-primary/25 bg-primary/10 p-5 sm:p-6">
+                <p className="text-sm text-muted-foreground">Jatkuva perustason tuki</p>
+                <p className="mt-4 text-4xl font-medium tracking-tight text-accent">29 €</p>
+                <p className="mt-1 text-sm text-muted-foreground">/ kk + alv alkaen</p>
+              </div>
+            </div>
           </div>
-          <p className="mt-8 text-sm text-muted-foreground">Ei tarpeettomia pitkäaikaisia sopimuksia. Ei työtä sovitun laajuuden yli ilman hyväksyntääsi.</p>
+          <p className="mt-8 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">Jatkuvan tuen sisällöstä sovitaan erikseen, eikä se sisällä rajatonta tukea.</p>
         </div>
       </div>
     </section>

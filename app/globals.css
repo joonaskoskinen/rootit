@@ -187,10 +187,7 @@ body {
 /* Konuta-inspired surfaces are scoped to the landing page, outside the phone. */
 .rootit-page {
   font-family: var(--font-konuta), system-ui, sans-serif;
-  background: radial-gradient(ellipse at 14% 9%, rgba(27, 120, 113, .16), transparent 34%),
-    radial-gradient(ellipse at 88% 22%, rgba(66, 119, 111, .1), transparent 29%),
-    radial-gradient(ellipse at 50% 82%, rgba(22, 78, 76, .12), transparent 38%),
-    linear-gradient(180deg, #080d0f, #0a1112 55%, #080d0f);
+  background: var(--background);
 }
 
 .rootit-page h1, .rootit-page h2, .rootit-page h3, .rootit-page .font-display {
