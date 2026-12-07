@@ -29,10 +29,10 @@ export function Services() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Selkeää apua arkeen</p>
-            <h2 className="mt-5 text-balance text-4xl font-medium leading-[1.1] text-foreground sm:text-5xl lg:text-6xl">Tekniikan pitäisi helpottaa, <span className="hero-emphasis">ei hidastaa.</span></h2>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Palvelut</p>
+            <h2 className="mt-5 text-balance text-4xl font-medium leading-[1.1] text-foreground sm:text-5xl lg:text-6xl">Missä voin auttaa?</h2>
           </div>
-          <p className="max-w-xs text-base leading-relaxed text-muted-foreground">Pienestä pulasta isompaan tarpeeseen. Saat henkilökohtaista apua ilman turhaa monimutkaisuutta.</p>
+          <p className="max-w-xs text-base leading-relaxed text-muted-foreground">Apua tietokoneisiin, Microsoft 365:een ja yrityksesi verkkosivuihin.</p>
         </div>
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
@@ -49,8 +49,8 @@ export function Services() {
         <div id="hinnoittelu" className="mt-16 scroll-mt-24 rounded-2xl bg-primary p-7 text-primary-foreground sm:p-10 lg:p-12">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em]">Reilusti ja selkeästi</p>
-              <h2 className="mt-4 text-balance text-3xl font-medium leading-tight sm:text-4xl">Apua ilman yllätyksiä.</h2>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em]">Hinnoittelu</p>
+              <h2 className="mt-4 text-balance text-3xl font-medium leading-tight sm:text-4xl">Mitä apu maksaa?</h2>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-primary-foreground/80">Kerron hinnan tai hinta-arvion ennen työn aloittamista. Voit pyytää apua myös yksittäiseen ongelmaan ilman kuukausisopimusta.</p>
             </div>
             <div className="flex flex-col gap-6 border-t border-primary-foreground/25 pt-6 sm:flex-row sm:gap-12 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">

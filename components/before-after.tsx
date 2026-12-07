@@ -11,15 +11,14 @@ export function BeforeAfter() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Näin se toimii</p>
-            <h2 className="mt-5 text-balance text-4xl font-medium leading-tight text-foreground sm:text-5xl">Helppoa alusta loppuun.</h2>
+            <h2 className="mt-5 text-balance text-4xl font-medium leading-tight text-foreground sm:text-5xl">Näin saat apua.</h2>
           </div>
           <p className="max-w-xs text-base leading-relaxed text-muted-foreground">Sinun ei tarvitse tietää valmiiksi, mikä on vialla.</p>
         </div>
         <div className="mt-14 grid gap-8 sm:grid-cols-3 sm:gap-10">
-          {steps.map(([title, description], index) => (
-            <article key={title} className="border-t border-primary/50 pt-6">
-              <span className="text-sm font-medium text-primary">0{index + 1}</span>
-              <h3 className="mt-6 text-xl font-semibold text-foreground">{title}</h3>
+          {steps.map(([title, description]) => (
+            <article key={title} className="border-t border-border pt-6">
+              <h3 className="text-xl font-semibold text-foreground">{title}</h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">{description}</p>
             </article>
           ))}
