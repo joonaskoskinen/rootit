@@ -1,4 +1,5 @@
-import { Globe, Laptop, Mail } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Globe, Laptop, Mail } from "lucide-react"
 import { RequestReviewButton } from "@/components/request-review-button"
 
 const services = [
@@ -42,6 +43,7 @@ export function Services() {
               <h3 className="mt-10 text-2xl font-medium text-card-foreground">{title}</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p>
               <div className="mt-auto flex flex-wrap gap-2 pt-8">{details.map((detail) => <span key={detail} className="rounded-full border border-border bg-background/30 px-3 py-1 text-xs text-muted-foreground">{detail}</span>)}</div>
+              {id === "verkkosivut" && <Link href="/palvelut/verkkosivujen-korjaus" className="mt-6 inline-flex items-center gap-2 self-start text-sm font-medium text-accent hover:underline">Verkkosivujen korjaus <ArrowRight className="size-4" aria-hidden="true" /></Link>}
             </article>
           ))}
         </div>

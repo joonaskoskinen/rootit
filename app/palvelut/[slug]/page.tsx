@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { RequestReviewButton } from '@/components/request-review-button'
+import { WebsiteRepairPage } from '@/components/website-repair-page'
 
 const BASE_URL = 'https://rootit.fi'
 
@@ -38,6 +39,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const service = services[slug as ServiceSlug]
   if (!service) return {}
+  if (slug === 'verkkosivujen-korjaus') {
+    const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Rootit'
+    const description = 'Onko verkkosivustosi rikki tai hidas? Rootit selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
+    return {
+      title: { absolute: title },
+      description,
+      keywords: ['verkkosivujen korjaus', 'sivuston korjaus', 'nopea sivuston korjaus', 'verkkosivuston korjaus', 'WordPress-sivuston korjaus', 'verkkosivujen ylläpito'],
+      alternates: { canonical: `${BASE_URL}/palvelut/${slug}` },
+      openGraph: { title, description, url: `${BASE_URL}/palvelut/${slug}`, type: 'website', locale: 'fi_FI' },
+      twitter: { card: 'summary_large_image', title, description },
+    }
+  }
   return {
     title: `${service.title} | Rootit`,
     description: service.description,
@@ -57,6 +70,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params
   const service = services[slug as ServiceSlug]
   if (!service) return null
+  if (slug === 'verkkosivujen-korjaus') return <WebsiteRepairPage />
 
   const structuredData = {
     '@context': 'https://schema.org',
