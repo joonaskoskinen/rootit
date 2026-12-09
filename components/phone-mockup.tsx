@@ -15,6 +15,9 @@ export interface PhoneMockupRef {
   openForm: () => void
 }
 
+const ACTIVE_GLOW = "0 0 0 1px oklch(0.76 0.13 178 / 0.6), 0 0 64px -6px oklch(0.76 0.13 178 / 0.45)"
+const FIRST_FIELD_FOCUS_DELAY_MS = 550
+
 /**
  * The phone is the site's visual signature.
  * Default face = a clean, polished mobile website (the "after" we deliver).
@@ -28,6 +31,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const [category, setCategory] = useState("Muu IT-ongelma")
   const [error, setError] = useState<string | null>(null)
   const [currentTime, setCurrentTime] = useState<string>("")
+  const formRef = useRef<HTMLFormElement>(null)
   useImperativeHandle(ref, () => ({
     openForm: () => setShowForm(true),
   }))
@@ -42,6 +46,16 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     window.addEventListener("openConsultationForm", handleOpenForm)
     return () => window.removeEventListener("openConsultationForm", handleOpenForm)
   }, [])
+
+  useEffect(() => {
+    if (!showForm) return
+    const focusFirstField = window.setTimeout(() => {
+      formRef.current
+        ?.querySelector<HTMLInputElement>("input[name='email']")
+        ?.focus({ preventScroll: true })
+    }, FIRST_FIELD_FOCUS_DELAY_MS)
+    return () => window.clearTimeout(focusFirstField)
+  }, [showForm])
 
   // Subtle pointer tilt
   const tiltRef = useRef<HTMLDivElement>(null)
@@ -121,14 +135,17 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
         onPointerLeave={handlePointerLeave}
         className="relative transition-transform duration-200 ease-out [transform-style:preserve-3d] will-change-transform"
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${isHovering ? 1.005 : 1})`,
+          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${showForm ? 1.04 : isHovering ? 1.005 : 1})`,
         }}
       >
         <div className="animate-phone-float">
           {/* iPhone-style frame */}
           <div
             className="relative w-full rounded-[2.2rem] bg-gradient-to-br from-[#6d7076] via-[#24262b] to-[#111216] p-[3px] shadow-[0_22px_32px_-24px_rgba(5,8,18,0.7),inset_0_0_0_1px_rgba(255,255,255,0.28)] transition-[box-shadow] duration-500 ease-out hover:shadow-[0_25px_38px_-26px_rgba(5,8,18,0.78),inset_0_0_0_1px_rgba(255,255,255,0.34)] sm:rounded-[2.5rem] sm:p-[4px]"
-            style={{ transform: "translateZ(30px)" }}
+            style={{
+              transform: "translateZ(30px)",
+              boxShadow: showForm ? ACTIVE_GLOW : undefined,
+            }}
           >
             {/* Side controls */}
             <div className="pointer-events-none absolute -left-[3px] top-[86px] flex flex-col gap-3 sm:-left-[4px] sm:top-[100px] sm:gap-4" aria-hidden="true">
@@ -143,6 +160,12 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                 className="relative flex min-h-[600px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]"
                 aria-label="Puhelinmockup"
               >
+              {showForm && (
+                <span
+                  className="phone-screen-sweep pointer-events-none absolute inset-0 z-30"
+                  aria-hidden="true"
+                />
+              )}
               {/* Dynamic Island */}
               <div className="absolute left-1/2 top-2.5 z-20 flex h-[25px] w-[94px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:top-3 sm:h-[27px] sm:w-[104px]">
                 <span className="size-2 rounded-full bg-[#11151d] shadow-[inset_0_0_3px_1px_rgba(80,100,140,0.5)]" />
@@ -194,6 +217,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                   className={cn(
                     "absolute inset-0 flex flex-col bg-card transition-all duration-500 ease-out",
                     showForm ? "translate-x-0 opacity-100" : "translate-x-full opacity-0",
+                    showForm && "phone-panel-open",
                   )}
                 >
                   {isSubmitted ? (
@@ -230,10 +254,11 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                       </div>
 
                       <form
+                        ref={formRef}
                         onSubmit={handleSubmit}
                         className="flex flex-1 flex-col overflow-y-auto px-3 pb-3 pt-2"
                       >
-                        <div className="space-y-2">
+                        <div className="phone-fields space-y-2">
                           <div className="space-y-1">
                             <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Mihin tarvitset apua?</label>
                             <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Tietokone tai Windows</option><option>Sähköposti tai Outlook</option><option>Microsoft 365 tai Teams</option><option>Käyttäjätunnukset tai käyttöoikeudet</option><option value="Verkkosivut">Uudet verkkosivut</option><option>Verkkosivujen uudistus</option><option>Muu IT-ongelma</option></select>
