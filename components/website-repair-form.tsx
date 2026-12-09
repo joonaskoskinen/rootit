@@ -22,7 +22,7 @@ export function WebsiteRepairForm() {
           company: data.get("company"),
           email: data.get("email"),
           category: "Verkkosivujen ongelman kartoitus",
-          description: `Verkkosivuston osoite: ${data.get("website")}\n\nOngelman kuvaus:\n${data.get("description")}`,
+          description: `Verkkosivuston osoite: ${data.get("website") || "Ei annettu"}\n\nOngelman kuvaus:\n${data.get("description")}`,
         }),
       })
       if (!response.ok) throw new Error("Lähetys epäonnistui")
@@ -44,7 +44,7 @@ export function WebsiteRepairForm() {
         <div className="flex flex-col gap-2"><label htmlFor="repair-company" className="text-sm font-medium text-foreground">Yritys <span className="font-normal text-muted-foreground">(valinnainen)</span></label><input className={inputClass} id="repair-company" name="company" autoComplete="organization" maxLength={120} /></div>
       </div>
       <div className="flex flex-col gap-2"><label htmlFor="repair-email" className="text-sm font-medium text-foreground">Sähköposti</label><input className={inputClass} id="repair-email" name="email" type="email" autoComplete="email" maxLength={254} required /></div>
-      <div className="flex flex-col gap-2"><label htmlFor="repair-website" className="text-sm font-medium text-foreground">Verkkosivuston osoite</label><input className={inputClass} id="repair-website" name="website" type="url" placeholder="https://" maxLength={2048} required /></div>
+      <div className="flex flex-col gap-2"><label htmlFor="repair-website" className="text-sm font-medium text-foreground">Verkkosivuston osoite <span className="font-normal text-muted-foreground">(valinnainen)</span></label><input className={inputClass} id="repair-website" name="website" type="url" placeholder="https://" maxLength={2048} /></div>
       <div className="flex flex-col gap-2"><label htmlFor="repair-description" className="text-sm font-medium text-foreground">Kuvaus ongelmasta</label><textarea className={`${inputClass} min-h-36 resize-y`} id="repair-description" name="description" maxLength={5000} required /></div>
       {status === "error" && <p role="alert" className="text-sm text-destructive">Lähetys ei onnistunut. Yritä uudelleen tai ota yhteyttä: <a className="underline" href="mailto:joonas@rootit.fi">joonas@rootit.fi</a>.</p>}
       <button type="submit" disabled={status === "sending"} className="glass-primary inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-xl px-6 py-3 text-sm font-semibold transition-opacity disabled:opacity-60">{status === "sending" ? <>Lähetetään <Loader2 className="size-4 animate-spin" aria-hidden="true" /></> : <>Pyydä maksuton kartoitus <ArrowRight className="size-4" aria-hidden="true" /></>}</button>
