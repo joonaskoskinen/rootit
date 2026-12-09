@@ -45,7 +45,7 @@ const NAV = [
   { href: "/#ukk", label: "UKK" },
 ]
 
-export function Header() {
+export function Header({ contactHref }: { contactHref?: string } = {}) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -81,10 +81,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <RequestReviewButton
-            withArrow={false}
-            className="hidden !px-4 !py-2 md:inline-flex"
-          />
+          {contactHref ? (
+            <a href={contactHref} className="glass-primary hidden rounded-lg px-4 py-2 text-sm font-semibold md:inline-flex">Pyydä IT-apua</a>
+          ) : (
+            <RequestReviewButton withArrow={false} className="hidden !px-4 !py-2 md:inline-flex" />
+          )}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
@@ -113,16 +114,20 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false)
-                openReviewForm()
-              }}
-              className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
-            >
-              Pyydä IT-apua
-            </button>
+            {contactHref ? (
+              <a href={contactHref} onClick={() => setMenuOpen(false)} className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground">Pyydä IT-apua</a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false)
+                  openReviewForm()
+                }}
+                className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
+              >
+                Pyydä IT-apua
+              </button>
+            )}
           </nav>
         </div>
       )}
