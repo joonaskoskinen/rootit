@@ -55,7 +55,7 @@ export function WebsiteRepairPage() {
         <section className="border-t border-border"><div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Selkeästi alusta loppuun</p>
           <h2 className="mt-5 text-balance text-4xl font-medium text-foreground sm:text-5xl">Miten palvelu <em className="hero-emphasis">toimii?</em></h2>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map((step, index) => <li key={step.title} className="border-t border-primary/40 pt-5"><span className="text-sm font-medium text-primary">0{index + 1}</span><h3 className="mt-4 text-xl font-medium text-foreground">{step.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.description}</p></li>)}</ol>
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map((step) => <li key={step.title} className="border-t border-primary/40 pt-5"><h3 className="text-xl font-medium text-foreground">{step.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.description}</p></li>)}</ol>
         </div></section>
 
         <section className="border-t border-border"><div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
