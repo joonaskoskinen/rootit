@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { ArrowRight, Loader2 } from "lucide-react"
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react"
 
 const inputClass = "w-full rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
@@ -34,7 +34,7 @@ export function WebsiteRepairForm() {
   }
 
   if (status === "success") {
-    return <div role="status" className="rounded-2xl border border-primary/25 bg-primary/10 p-7"><h3 className="text-xl font-medium text-foreground">Kiitos yhteydenotosta!</h3><p className="mt-3 leading-relaxed text-muted-foreground">Palaamme asiaan mahdollisimman pian.</p></div>
+    return <div role="status" className="success-reveal rounded-2xl border border-primary/25 bg-primary/10 p-7"><CheckCircle2 className="success-check mb-4 size-8 text-primary" aria-hidden="true" /><h3 className="text-xl font-medium text-foreground">Kiitos yhteydenotosta!</h3><p className="mt-3 leading-relaxed text-muted-foreground">Palaamme asiaan mahdollisimman pian.</p></div>
   }
 
   return (
