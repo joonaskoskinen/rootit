@@ -242,6 +242,52 @@ body {
 
 /* ---------- Motion (restrained) ---------- */
 
+.headline-reveal {
+  display: inline-block;
+  animation: rootit-text-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.service-card {
+  transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.service-card > div:first-child {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    transform: translateY(-5px);
+    border-color: oklch(0.76 0.13 178 / 0.35);
+  }
+  .service-card:hover > div:first-child {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+
+.service-card:focus-within {
+  border-color: oklch(0.76 0.13 178 / 0.35);
+}
+
+.success-reveal {
+  animation: rootit-reveal 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.success-check {
+  animation: rootit-check-in 550ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+@keyframes rootit-text-reveal {
+  from { opacity: 0; filter: blur(4px); transform: translateY(8px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes rootit-check-in {
+  from { opacity: 0; transform: scale(0.7); }
+  70% { opacity: 1; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 .hero-intro {
   animation: rootit-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -472,5 +518,11 @@ body {
   }
   .phone-card-breathe, .phone-line-shimmer {
     animation: none !important;
+  }
+  .phone-tilt {
+    transform: none !important;
+  }
+  .service-card:hover, .service-card:hover > div:first-child {
+    transform: none;
   }
 }

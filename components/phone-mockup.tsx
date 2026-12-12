@@ -119,7 +119,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
         onPointerMove={handlePointerMove}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
-        className="relative transition-transform duration-200 ease-out [transform-style:preserve-3d] will-change-transform"
+        className="phone-tilt relative transition-transform duration-200 ease-out [transform-style:preserve-3d] will-change-transform"
         style={{
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${isHovering ? 1.005 : 1})`,
         }}
@@ -197,9 +197,9 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                   )}
                 >
                   {isSubmitted ? (
-                    <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-                      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                        <CheckCircle2 className="h-7 w-7 text-primary" />
+                    <div role="status" className="success-reveal flex flex-1 flex-col items-center justify-center px-6 text-center">
+                      <div className="success-check mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+                        <CheckCircle2 className="h-7 w-7 text-primary" aria-hidden="true" />
                       </div>
                       <h3 className="mb-2 text-base font-semibold text-foreground">
                         Kiitos yhteydenotosta!

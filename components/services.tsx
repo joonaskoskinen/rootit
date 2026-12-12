@@ -38,7 +38,7 @@ export function Services() {
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {services.map(({ icon: Icon, title, description, details, id }) => (
-            <article key={title} id={id} className="glass-surface group flex min-h-72 scroll-mt-24 flex-col rounded-2xl border p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+            <article key={title} id={id} className="glass-surface service-card group flex min-h-72 scroll-mt-24 flex-col rounded-2xl border p-7 sm:p-8">
               <div className="flex size-12 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Icon className="size-5" strokeWidth={1.6} aria-hidden="true" /></div>
               <h3 className="mt-10 text-2xl font-medium text-card-foreground">{title}</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p>
