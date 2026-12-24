@@ -38,16 +38,16 @@ export function RequestReviewButton({
       type="button"
       onClick={() => openReviewForm(problem, category)}
       className={cn(
-        "group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         variant === "primary"
           ? "glass-primary"
-          : "border border-border bg-transparent text-foreground hover:bg-secondary",
+          : "border border-border bg-transparent text-foreground hover:border-primary/40 hover:bg-secondary",
         className,
       )}
     >
       {label}
       {withArrow && (
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
       )}
     </button>
   )

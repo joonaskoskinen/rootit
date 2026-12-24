@@ -139,20 +139,17 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
             <div className="pointer-events-none absolute -right-[3px] top-[130px] h-16 w-[3px] rounded-r-full bg-gradient-to-b from-[#aeb1b6] to-[#303238] sm:-right-[4px] sm:top-[150px] sm:h-20" aria-hidden="true" />
 
             {/* Screen */}
-<div
-                className="relative flex min-h-[600px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]"
-                aria-label="Puhelinmockup"
-              >
+            <div className="relative flex min-h-[540px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]">
               {/* Dynamic Island */}
               <div className="absolute left-1/2 top-2.5 z-20 flex h-[25px] w-[94px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:top-3 sm:h-[27px] sm:w-[104px]">
                 <span className="size-2 rounded-full bg-[#11151d] shadow-[inset_0_0_3px_1px_rgba(80,100,140,0.5)]" />
               </div>
-              <video className="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.16]" autoPlay muted loop playsInline aria-hidden="true">
+              <video className="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.16] motion-reduce:hidden" autoPlay muted loop playsInline aria-hidden="true">
 
     <source src="/phone-mockup-video.mp4" type="video/mp4" />
   </video>
   <div className="pointer-events-none absolute inset-0 bg-[#0b0d13]/70" aria-hidden="true" />
-  <div className="relative z-10 flex min-h-[600px] flex-1 flex-col sm:min-h-[640px]">
+  <div className="relative z-10 flex min-h-[540px] flex-1 flex-col sm:min-h-[640px]">
   {/* Status bar */}
               <div className="flex items-center justify-between px-6 pt-2.5 text-[10px] font-medium text-white/60 sm:pt-3">
                 <span>{currentTime || "9.41"}</span>
@@ -191,6 +188,8 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                 {/* Free-review request form */}
 
                 <div
+                  inert={!showForm}
+                  aria-hidden={!showForm}
                   className={cn(
                     "absolute inset-0 flex flex-col bg-card transition-all duration-500 ease-out",
                     showForm ? "translate-x-0 opacity-100" : "translate-x-full opacity-0",
@@ -290,7 +289,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-[12px] font-semibold text-primary-foreground transition-transform active:scale-[0.98] disabled:opacity-70"
+                          className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary py-2.5 text-[12px] font-semibold text-primary-foreground transition-[transform,background-color] active:scale-[0.98] disabled:opacity-70 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                         >
                           {isSubmitting ? (
                             <>

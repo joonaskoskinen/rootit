@@ -12,7 +12,7 @@ const lastUpdated = "16.8.2026"
 
 export default function TietosuojaPage() {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-20 lg:px-8">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-2xl px-5 py-20 focus:outline-none lg:px-8">
       <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
