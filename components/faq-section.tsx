@@ -12,12 +12,12 @@ export function FaqSection() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="flex flex-col items-start">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Hyvä tietää</p>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"><span className="size-2 rounded-full bg-primary" aria-hidden="true" />Hyvä tietää</p>
             <h2 className="mt-5 text-balance text-4xl font-medium leading-tight text-foreground sm:text-5xl">Usein <em className="hero-emphasis">kysyttyä.</em></h2>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">Vastauksia palvelusta ja hinnoittelusta.</p>
             <div className="glass-surface mt-8 w-full max-w-sm rounded-2xl border p-6">
               <p className="text-sm text-muted-foreground">Jäikö jokin mietityttämään?</p>
-              <a className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline" href="mailto:joonas@rootit.fi">Kysy suoraan <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+              <a className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-accent underline-offset-4 hover:underline" href="mailto:joonas@rootit.fi">Kysy suoraan <ArrowUpRight className="size-4" aria-hidden="true" /></a>
             </div>
           </div>
           <div className="glass-surface rounded-3xl border px-5 py-2 sm:px-8">

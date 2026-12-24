@@ -11,7 +11,7 @@ export default function Home(): React.JSX.Element {
     <div className="rootit-page min-h-screen">
       <div>
       <Header />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <Services />
         <BeforeAfter />

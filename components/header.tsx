@@ -1,14 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { RequestReviewButton, openReviewForm } from "@/components/request-review-button"
 import { cn } from "@/lib/utils"
 
 function Wordmark() {
   return (
-    <svg viewBox="0 0 120 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="rootIT">
+    <svg viewBox="0 0 120 32" fill="none" className="h-7 w-auto text-foreground" aria-hidden="true">
       {/* Root/node icon — connected nodes suggesting foundations */}
       <circle cx="10" cy="16" r="4" fill="currentColor" opacity="0.9" />
       <circle cx="22" cy="8" r="3" fill="currentColor" opacity="0.7" />
@@ -19,7 +19,7 @@ function Wordmark() {
       <text
         x="32"
         y="22"
-        fontFamily="var(--font-sans), system-ui"
+        fontFamily="var(--font-dm-sans), system-ui"
         fontSize="18"
         fontWeight="600"
         fill="currentColor"
@@ -48,89 +48,145 @@ const NAV = [
 export function Header({ contactHref }: { contactHref?: string } = {}) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8)
     onScroll()
-    window.addEventListener("scroll", onScroll)
+    window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    const desktop = window.matchMedia("(min-width: 768px)")
+    const onBreakpoint = () => {
+      if (desktop.matches) setMenuOpen(false)
+    }
+    document.addEventListener("keydown", onKeyDown)
+    desktop.addEventListener("change", onBreakpoint)
+    return () => {
+      document.removeEventListener("keydown", onKeyDown)
+      desktop.removeEventListener("change", onBreakpoint)
+    }
+  }, [menuOpen])
+
+  const handleMobileCta = () => {
+    setMenuOpen(false)
+    if (!contactHref) openReviewForm()
+  }
+
   return (
-    <header
-      className={cn(
-        "glass-surface sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-2rem)] max-w-[1280px] rounded-[19px] border transition-colors duration-300",
-        isScrolled && "shadow-xl",
-      )}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
-        <Link href="/" className="flex items-center" aria-label="Rootit etusivu">
-          <Wordmark />
-        </Link>
-
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Päänavigaatio">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          {contactHref ? (
-            <a href={contactHref} className="glass-primary hidden rounded-lg px-4 py-2 text-sm font-semibold md:inline-flex">Pyydä IT-apua</a>
-          ) : (
-            <RequestReviewButton withArrow={false} className="hidden !px-4 !py-2 md:inline-flex" />
+    <>
+      <a href="#main" className="skip-link">
+        Siirry sisältöön
+      </a>
+      <header
+        className={cn(
+          "glass-surface sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-2rem)] max-w-[1280px] rounded-[19px] border transition-[box-shadow,border-color] duration-300",
+          isScrolled && "border-white/20 shadow-xl",
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto flex max-w-6xl items-center justify-between px-4 transition-[padding] duration-300 sm:px-5 lg:px-8",
+            isScrolled ? "py-2.5" : "py-3.5",
           )}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Valikko"
-            aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground md:hidden"
+        >
+          <Link
+            href="/"
+            className="flex items-center rounded-lg py-1"
+            aria-label="Rootit etusivu"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
+            <Wordmark />
+          </Link>
 
-      {menuOpen && (
-        <div className="border-t border-border bg-background md:hidden">
-          <nav
-            className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4"
-            aria-label="Mobiilinavigaatio"
-          >
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Päänavigaatio">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-base text-foreground transition-colors hover:bg-secondary"
+                className="nav-link rounded-sm py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
               </Link>
             ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
             {contactHref ? (
-              <a href={contactHref} onClick={() => setMenuOpen(false)} className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground">Pyydä IT-apua</a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  openReviewForm()
-                }}
-                className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
+              <a
+                href={contactHref}
+                className="glass-primary hidden min-h-10 items-center rounded-lg px-4 text-sm font-semibold md:inline-flex"
               >
                 Pyydä IT-apua
-              </button>
+              </a>
+            ) : (
+              <RequestReviewButton
+                withArrow={false}
+                className="hidden !min-h-10 !px-4 md:inline-flex"
+              />
             )}
-          </nav>
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Sulje valikko" : "Avaa valikko"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="inline-flex size-11 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:border-primary/40 hover:text-primary md:hidden"
+            >
+              {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+
+        {menuOpen && (
+          <div
+            id="mobile-menu"
+            className="mobile-menu-enter border-t border-border bg-background/95 md:hidden"
+          >
+            <nav
+              className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-5"
+              aria-label="Mobiilinavigaatio"
+            >
+              {NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-12 items-center rounded-lg px-3 text-base text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              {contactHref ? (
+                <a
+                  href={contactHref}
+                  onClick={handleMobileCta}
+                  className="glass-primary mt-3 inline-flex min-h-12 items-center justify-center rounded-lg px-4 text-center text-sm font-semibold"
+                >
+                  Pyydä IT-apua
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleMobileCta}
+                  className="glass-primary mt-3 inline-flex min-h-12 items-center justify-center rounded-lg px-4 text-center text-sm font-semibold"
+                >
+                  Pyydä IT-apua
+                </button>
+              )}
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
   )
 }

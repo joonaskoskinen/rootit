@@ -52,7 +52,7 @@ export default function ArticlesPage() {
 
       <Header />
       
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <ArticlesContent />
       </main>
       

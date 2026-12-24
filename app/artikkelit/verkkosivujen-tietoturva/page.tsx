@@ -32,7 +32,7 @@ export default function VerkkosivujenTietoturvaPage() {
         url="https://rootit.fi/artikkelit/verkkosivujen-tietoturva"
       />
       <Header />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <article className="container mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
           <Link 
             href="/artikkelit" 

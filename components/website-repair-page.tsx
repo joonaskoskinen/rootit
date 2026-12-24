@@ -24,7 +24,7 @@ export function WebsiteRepairPage() {
   return (
     <div className="rootit-page flex min-h-screen flex-col">
       <Header contactHref="#kartoitus" />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <section className="mx-auto max-w-6xl px-5 pb-20 pt-12 sm:pb-28 sm:pt-20 lg:px-8">
           <Link href="/#verkkosivut" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="size-4" aria-hidden="true" /> Takaisin palveluihin</Link>
           <div className="mt-12 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
