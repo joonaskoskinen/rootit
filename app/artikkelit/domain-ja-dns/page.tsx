@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Domain ja DNS: mitä ne tarkoittavat ja miksi ne ratkaisevat | Sivusi.com",
+  title: "Domain ja DNS: mitä ne tarkoittavat ja miksi ne ratkaisevat",
   description: "Mikä on domain ja mitä DNS tekee? Selkeä opas verkkosivun osoitteeseen, asetuksiin ja yleisiin ongelmiin.",
   keywords: ["domain", "DNS", "verkkotunnus", "DNS-asetukset", "MX-tietue", "A-tietue", "CNAME", "verkkosivun osoite"],
   alternates: {

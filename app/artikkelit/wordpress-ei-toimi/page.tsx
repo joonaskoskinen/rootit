@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "WordPress ei toimi? Yleisimmät ongelmat ja niiden korjaus | Sivusi.com",
+  title: "WordPress ei toimi? Yleisimmät ongelmat ja niiden korjaus",
   description: "WordPress jumissa, hidas tai rikki? Katso yleisimmät syyt, miten vika rajataan ja milloin apu kannattaa pyytää nopeasti.",
   keywords: ["WordPress ongelmat", "WordPress ei toimi", "WordPress korjaus", "WordPress virheilmoitus", "WordPress hidas", "WordPress 500 virhe", "WordPress valkoinen ruutu"],
   alternates: {

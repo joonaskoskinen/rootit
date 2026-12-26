@@ -8,6 +8,7 @@ import {
   useImperativeHandle,
   type PointerEvent,
 } from "react"
+import Link from "next/link"
 import { ArrowLeft, ArrowRight, Loader2, CheckCircle2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -28,8 +29,12 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const [category, setCategory] = useState("Muu")
   const [error, setError] = useState<string | null>(null)
   const [currentTime, setCurrentTime] = useState<string>("")
+  const openedAt = useRef(Date.now())
   useImperativeHandle(ref, () => ({
-    openForm: () => setShowForm(true),
+    openForm: () => {
+      openedAt.current = Date.now()
+      setShowForm(true)
+    },
   }))
 
   useEffect(() => {
@@ -37,6 +42,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
       const detail = (event as CustomEvent<{ problem?: unknown; category?: unknown }>).detail
       if (typeof detail?.problem === "string") setDescription(detail.problem)
       setCategory(typeof detail?.category === "string" ? detail.category : "Muu")
+      openedAt.current = Date.now()
       setShowForm(true)
     }
     window.addEventListener("openConsultationForm", handleOpenForm)
@@ -83,11 +89,15 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
     const formData = new FormData(e.currentTarget)
     const data = {
-      name: "Puhelinmockupin yhteydenotto",
-      company: "",
-      email: formData.get("email") as string,
-      category: formData.get("category") as string,
-      description: (formData.get("description") as string) || "",
+      name: String(formData.get("name") ?? ""),
+      company: String(formData.get("company") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      website: String(formData.get("website") ?? ""),
+      category,
+      message: String(formData.get("message") ?? ""),
+      honeypot: String(formData.get("honeypot") ?? ""),
+      elapsedMs: Date.now() - openedAt.current,
     }
 
     try {
@@ -96,10 +106,15 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       })
-      if (!response.ok) throw new Error("Failed to submit")
+      const result = await response.json().catch(() => null)
+      if (!response.ok) throw new Error(result?.error ?? "")
       setIsSubmitted(true)
-    } catch {
-      setError("Jokin meni pieleen. Yritä uudelleen tai lähetä sähköpostia suoraan.")
+    } catch (submissionError) {
+      setError(
+        submissionError instanceof Error && submissionError.message
+          ? submissionError.message
+          : "Jokin meni pieleen. Yritä uudelleen tai lähetä sähköpostia suoraan.",
+      )
     } finally {
       setIsSubmitting(false)
     }
@@ -110,6 +125,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     setIsSubmitted(false)
     setDescription("")
     setError(null)
+    openedAt.current = Date.now()
   }
 
   return (
@@ -231,12 +247,35 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
                       <form
                         onSubmit={handleSubmit}
-                        className="flex flex-1 flex-col overflow-y-auto px-3 pb-3 pt-2"
+                        className="relative flex flex-1 flex-col overflow-y-auto px-3 pb-3 pt-2"
                       >
                         <div className="space-y-2">
                           <div className="space-y-1">
-                            <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Mitä tarvitset?</label>
-                            <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Uudet nettisivut</option><option>Vanhojen sivujen uudistus</option><option>SEO</option><option>GEO</option><option>Ylläpito</option><option>Muu</option></select>
+                            <label htmlFor="phone-name" className="text-[11px] font-medium text-muted-foreground">
+                              Nimi *
+                            </label>
+                            <input
+                              id="phone-name"
+                              name="name"
+                              type="text"
+                              required
+                              autoComplete="name"
+                              placeholder="Oma nimi"
+                              className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <label htmlFor="phone-company" className="text-[11px] font-medium text-muted-foreground">
+                              Yritys
+                            </label>
+                            <input
+                              id="phone-company"
+                              name="company"
+                              type="text"
+                              autoComplete="organization"
+                              placeholder="Yrityksen nimi"
+                              className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                            />
                           </div>
                           <div className="space-y-1">
                             <label htmlFor="phone-email" className="text-[11px] font-medium text-muted-foreground">
@@ -268,22 +307,41 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                             />
                           </div>
                           <div className="space-y-1">
-                            <label htmlFor="phone-desc" className="text-[11px] font-medium text-muted-foreground">
-                              Kerro lyhyesti tarpeestasi *
+                            <label htmlFor="phone-website" className="text-[11px] font-medium text-muted-foreground">
+                              Nykyiset sivut (valinnainen)
                             </label>
-          <textarea
-            id="phone-desc"
-            name="description"
-            rows={2}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-            placeholder="Kerro lyhyesti, miten voin auttaa."
-            className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-          />
+                            <input
+                              id="phone-website"
+                              name="website"
+                              type="url"
+                              inputMode="url"
+                              placeholder="https://esimerkki.fi"
+                              className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                            />
                           </div>
+                          <div className="space-y-1">
+                            <label htmlFor="phone-desc" className="text-[11px] font-medium text-muted-foreground">
+                              Viesti *
+                            </label>
+                            <textarea
+                              id="phone-desc"
+                              name="message"
+                              rows={2}
+                              required
+                              value={description}
+                              onChange={(event) => setDescription(event.target.value)}
+                              placeholder="Kerro lyhyesti, miten voin auttaa."
+                              className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                            />
+                          </div>
+                          <div className="sr-only" aria-hidden="true">
+                            <label htmlFor="phone-honeypot">Älä täytä tätä kenttää</label>
+                            <input id="phone-honeypot" name="honeypot" type="text" tabIndex={-1} autoComplete="off" />
+                          </div>
+                          <input type="hidden" name="category" value={category} />
                         </div>
 
-                        {error && <p className="mt-2 text-[12px] text-destructive">{error}</p>}
+                        {error && <p role="alert" className="mt-2 text-[12px] text-destructive">{error}</p>}
 
                         <div className="min-h-3 flex-1" />
 
@@ -304,8 +362,12 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                             </>
                           )}
                         </button>
-                        <p className="mt-2 text-center text-[10px] text-muted-foreground">
-                          Ilmainen eikä sido mihinkään.
+                        <p className="mt-2 text-center text-[10px] leading-relaxed text-muted-foreground">
+                          Ilmainen eikä sido mihinkään. Tietojasi käsitellään{" "}
+                          <Link href="/tietosuoja" className="text-primary underline-offset-2 hover:underline">
+                            tietosuojaselosteen
+                          </Link>{" "}
+                          mukaisesti.
                         </p>
                       </form>
                     </>

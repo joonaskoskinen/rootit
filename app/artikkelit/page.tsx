@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { ArticlesContent } from "@/components/articles-content"
 
 export const metadata: Metadata = {
-  title: "Artikkelit | Sivusi.com - Käytännön neuvoja verkkosivuihin",
+  title: "Artikkelit – Käytännön neuvoja verkkosivuihin",
   description: "Ajankohtaisia vinkkejä ja oppaita verkkosivun toimivuuteen: WordPress-ongelmat, latausnopeus, domain, DNS, tietoturva ja se, miksi sivu ei tuo yhteydenottoja.",
   keywords: [
     "verkkosivujen vinkit",

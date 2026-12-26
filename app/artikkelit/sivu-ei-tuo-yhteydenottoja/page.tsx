@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Miksi kotisivu ei tuo yhteydenottoja? 6 yleistä syytä | Sivusi.com",
+  title: "Miksi kotisivu ei tuo yhteydenottoja? 6 yleistä syytä",
   description: "Sivulla on kävijöitä, mutta yhteydenottoja ei tule? Käy läpi kuusi yleisintä syytä, jotka estävät kävijää ottamasta yhteyttä.",
   keywords: ["kotisivu ei tuo asiakkaita", "verkkosivu ei toimi", "call to action", "sivun konversio", "yhteydenottolomake", "verkkosivun toimivuus"],
   alternates: {

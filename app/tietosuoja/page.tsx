@@ -1,18 +1,23 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "Tietosuojaseloste – Sivusi.com",
+  title: "Tietosuojaseloste",
   description: "Sivusi.comin tietosuojaseloste: mitä tietoja kerätään, mihin niitä käytetään ja miten voit käyttää oikeuksiasi.",
   robots: { index: true, follow: true },
+  alternates: { canonical: "/tietosuoja" },
 }
 
 const lastUpdated = "16.8.2026"
 
 export default function TietosuojaPage() {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-20 lg:px-8">
+    <div className="sivusi-page min-h-screen">
+      <Header />
+      <main className="mx-auto max-w-2xl px-5 py-16 lg:px-8">
       <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -57,6 +62,7 @@ export default function TietosuojaPage() {
             ilmaista kartoitusta:
           </p>
           <ul className="mt-3 space-y-1.5 pl-5">
+            <li className="list-disc">nimi ja yritys</li>
             <li className="list-disc">sähköpostiosoite</li>
             <li className="list-disc">mahdollinen puhelinnumero</li>
             <li className="list-disc">verkkosivustosi osoite</li>
@@ -159,6 +165,8 @@ export default function TietosuojaPage() {
           </p>
         </section>
       </div>
-    </main>
+      </main>
+      <Footer />
+    </div>
   )
 }

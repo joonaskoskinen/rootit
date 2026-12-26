@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Verkkosivujen tietoturva: 5 tärkeintä perusasiaa | Sivusi.com",
+  title: "Verkkosivujen tietoturva: 5 tärkeintä perusasiaa",
   description: "Tietoturvan perusasiat helposti: HTTPS, päivitykset, salasanat, varmuuskopiot ja muut keinot pitää sivusto turvassa.",
   keywords: ["verkkosivujen tietoturva", "HTTPS", "SSL", "WordPress tietoturva", "varmuuskopiot", "2FA", "kaksivaiheinen tunnistautuminen", "sivuston suojaus"],
   alternates: {

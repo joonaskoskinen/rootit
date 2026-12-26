@@ -2,6 +2,16 @@ import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://sivusi.com'
+  const now = new Date()
+
+  const servicePages = ['nettisivut', 'uudistus', 'seo', 'geo', 'yllapito']
+
+  const staticPages = [
+    { path: '/hinnat', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/meista', priority: 0.5, changeFrequency: 'monthly' as const },
+    { path: '/yhteystiedot', priority: 0.6, changeFrequency: 'yearly' as const },
+    { path: '/tietosuoja', priority: 0.3, changeFrequency: 'yearly' as const },
+  ]
 
   const articles = [
     'wordpress-ei-toimi',
@@ -14,27 +24,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 1,
     },
+    ...servicePages.map((slug) => ({
+      url: `${baseUrl}/${slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
+    ...staticPages.map((page) => ({
+      url: `${baseUrl}${page.path}`,
+      lastModified: now,
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+    })),
     {
       url: `${baseUrl}/artikkelit`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     ...articles.map((slug) => ({
       url: `${baseUrl}/artikkelit/${slug}`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
-    {
-      url: `${baseUrl}/tietosuoja`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ] 
+  ]
 }

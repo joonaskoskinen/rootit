@@ -58,6 +58,7 @@ h1, h2, h3, .font-display {
 
 @theme inline {
   --font-sans: var(--font-sans), 'Inter', system-ui, sans-serif;
+  --font-brand: var(--font-konuta), 'DM Sans', system-ui, sans-serif;
   --font-display: var(--font-heading), 'Space Grotesk', system-ui, sans-serif;
   --font-heading: var(--font-heading), 'Space Grotesk', system-ui, sans-serif;
   --font-handwriting: var(--font-handwriting), 'Caveat', cursive;
@@ -108,6 +109,7 @@ h1, h2, h3, .font-display {
   body {
     @apply bg-background text-foreground antialiased;
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-overflow-scrolling: touch;
     font-feature-settings: "cv11", "ss01";
   }
@@ -123,6 +125,7 @@ h1, h2, h3, .font-display {
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,6 +136,7 @@ html {
 
 body {
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
   /* Prevent zoom on input focus (iOS) */

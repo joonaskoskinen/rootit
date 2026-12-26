@@ -1,4 +1,13 @@
 import Link from "next/link"
+import { Logo } from "@/components/logo"
+import { SERVICES } from "@/lib/site"
+
+const SITE_LINKS = [
+  { href: "/hinnat", label: "Hinnat" },
+  { href: "/meista", label: "Meistä" },
+  { href: "/yhteystiedot", label: "Yhteystiedot" },
+  { href: "/artikkelit", label: "Artikkelit" },
+]
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -6,38 +15,40 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-background" role="contentinfo">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.7fr)_minmax(0,0.7fr)]">
           <div className="max-w-sm">
-            <svg viewBox="0 0 128 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="Sivusi.com">
-              <circle cx="10" cy="16" r="4" fill="currentColor" opacity="0.9" />
-              <circle cx="22" cy="8" r="3" fill="currentColor" opacity="0.7" />
-              <circle cx="22" cy="24" r="3" fill="currentColor" opacity="0.7" />
-              <path d="M13 14 L19 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M13 18 L19 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M22 11 L22 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-              <text
-                x="32"
-                y="22"
-                fontFamily="var(--font-sans), system-ui"
-                fontSize="18"
-                fontWeight="600"
-                fill="currentColor"
-                letterSpacing="-0.02em"
-              >
-                Sivusi<tspan fontWeight="700" fill="url(#footerLogoGradient)">.com</tspan>
-              </text>
-              <defs>
-                <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="oklch(0.76 0.13 178)" />
-                  <stop offset="100%" stopColor="oklch(0.72 0.16 300)" />
-                </linearGradient>
-              </defs>
-            </svg>
+            <Logo id="footer-logo" />
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Nettisivut, vanhojen sivujen uudistus, SEO, GEO ja ylläpito yrityksille.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">Palvelen koko Suomessa.</p>
           </div>
+
+          <nav className="flex flex-col gap-3 text-sm" aria-label="Palvelut">
+            <span className="font-medium text-foreground">Palvelut</span>
+            {SERVICES.map((service) => (
+              <Link
+                key={service.href}
+                href={service.href}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {service.title}
+              </Link>
+            ))}
+          </nav>
+
+          <nav className="flex flex-col gap-3 text-sm" aria-label="Sivusto">
+            <span className="font-medium text-foreground">Sivusto</span>
+            {SITE_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
           <div className="flex flex-col gap-3 text-sm">
             <span className="font-medium text-foreground">Yhteys</span>

@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin | Sivusi.com",
+  title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin",
   description: "Hidas verkkosivu karkottaa kävijöitä ennen kuin he näkevät sisältöä. Katso yleisimmät syyt hitauteen ja mistä kannattaa aloittaa korjaus.",
   keywords: ["sivusto hidas", "latausnopeus", "verkkosivun nopeus", "sivu latautuu hitaasti", "Core Web Vitals", "kuvien optimointi"],
   alternates: {
