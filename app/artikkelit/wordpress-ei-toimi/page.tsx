@@ -7,17 +7,17 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "WordPress ei toimi? Yleisimmät ongelmat ja niiden korjaus | Rootit",
+  title: "WordPress ei toimi? Yleisimmät ongelmat ja niiden korjaus",
   description: "WordPress jumissa, hidas tai rikki? Katso yleisimmät syyt, miten vika rajataan ja milloin apu kannattaa pyytää nopeasti.",
   keywords: ["WordPress ongelmat", "WordPress ei toimi", "WordPress korjaus", "WordPress virheilmoitus", "WordPress hidas", "WordPress 500 virhe", "WordPress valkoinen ruutu"],
   alternates: {
-    canonical: "https://rootit.fi/artikkelit/wordpress-ei-toimi",
+    canonical: "https://sivusi.com/artikkelit/wordpress-ei-toimi",
   },
   openGraph: {
     title: "WordPress ei toimi? Yleisimmät ongelmat ja niiden korjaus",
     description: "WordPress jumissa, hidas tai rikki? Katso yleisimmät syyt, miten vika rajataan ja milloin apu kannattaa pyytää nopeasti.",
-    url: "https://rootit.fi/artikkelit/wordpress-ei-toimi",
-    siteName: "Rootit",
+    url: "https://sivusi.com/artikkelit/wordpress-ei-toimi",
+    siteName: "Sivusi.com",
     locale: "fi_FI",
     type: "article",
   },
@@ -29,7 +29,7 @@ export default function WordPressEiToimiPage() {
       <ArticleSchema
         title="WordPress ei toimi? Yleisimmät ongelmat ja niiden korjaus"
         description="WordPress jumissa, hidas tai rikki? Katso yleisimmät syyt, miten vika rajataan ja milloin apu kannattaa pyytää nopeasti."
-        url="https://rootit.fi/artikkelit/wordpress-ei-toimi"
+        url="https://sivusi.com/artikkelit/wordpress-ei-toimi"
       />
       <Header />
       <main className="flex-1">

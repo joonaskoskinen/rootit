@@ -11,9 +11,17 @@ export function openReviewForm(problem?: string, category?: string) {
   if (mockup) {
     mockup.scrollIntoView({ behavior: "smooth", block: "center" })
     setTimeout(openForm, 500)
-  } else {
-    openForm()
+    return
   }
+
+  const inlineForm = document.getElementById("kartoitus-lomake")
+  if (inlineForm) {
+    inlineForm.scrollIntoView({ behavior: "smooth", block: "center" })
+    setTimeout(openForm, 450)
+    return
+  }
+
+  window.location.href = "/#consultation-mockup"
 }
 
 type Props = {
@@ -26,7 +34,7 @@ type Props = {
 }
 
 export function RequestReviewButton({
-  label = "Pyydä IT-apua",
+  label = "Ilmainen kartoitus",
   problem,
   category,
   variant = "primary",

@@ -83,7 +83,7 @@ export function ArticlesContent() {
         window.dispatchEvent(new CustomEvent("openConsultationForm"))
       }, 500)
     } else {
-      window.location.href = "/#contact"
+      window.location.href = "/#consultation-mockup"
     }
   }
 
@@ -268,7 +268,7 @@ export function ArticlesContent() {
                   Kerro tarpeestasi ja palaan asiaan vuorokauden sisällä.
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground/80 sm:mt-3 sm:text-sm">
-                  Ilmainen sivustoarvio auttaa löytämään suurimmat pullonkaulat.
+                  Ilmainen kartoitus auttaa löytämään suurimmat pullonkaulat.
                 </p>
               </div>
 
@@ -292,13 +292,13 @@ export function ArticlesContent() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "Artikkelit | Rootit",
+            name: "Artikkelit | Sivusi.com",
             description: "Käytännön neuvoja verkkosivun toimivuuteen, nopeuteen ja siihen, että sivu tuo yhteydenottoja.",
-            url: "https://rootit.fi/artikkelit",
+            url: "https://sivusi.com/artikkelit",
             publisher: {
               "@type": "Organization",
-              name: "Rootit",
-              url: "https://rootit.fi"
+              name: "Sivusi.com",
+              url: "https://sivusi.com"
             },
             mainEntity: {
               "@type": "ItemList",

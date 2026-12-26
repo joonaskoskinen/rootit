@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Caveat, DM_Sans, Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
 
-const BASE_URL = 'https://rootit.fi'
+const BASE_URL = 'https://sivusi.com'
 
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-konuta', display: 'swap' })
 const instrumentSerif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-konuta-serif', display: 'swap' })
@@ -29,42 +28,42 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    template: '%s | rootIT',
+    default: 'Nettisivut yrityksille | Sivusi.com',
+    template: '%s | Sivusi.com',
   },
   description:
-    'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+    'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
   generator: 'JK',
-  applicationName: 'rootIT',
+  applicationName: 'Sivusi.com',
   keywords: [
-    'IT-tuki pienyrityksille',
-    'edullinen IT-tuki',
-    'IT-apu yrittäjälle',
-    'Microsoft 365 -apu',
-    'Outlook-apu',
-    'sähköpostiongelmat',
-    'Windows-tuki',
-    'etätuki',
-    'verkkosivut pienyrityksille',
+    'nettisivut yrityksille',
+    'verkkosivujen uudistus',
+    'verkkosivut yritykselle',
+    'hakukoneoptimointi',
+    'hakukoneoptimointi (SEO)',
+    'tekoälyhaut',
+    'tekoälyhaut (GEO)',
+    'verkkosivujen ylläpito',
+    'Sivusi.com',
   ],
-  authors: [{ name: 'Rootit' }],
-  creator: 'Rootit',
+  authors: [{ name: 'Sivusi.com' }],
+  creator: 'Sivusi.com',
   metadataBase: new URL(BASE_URL),
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'fi_FI',
     url: '/',
-    siteName: 'rootIT',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
+    siteName: 'Sivusi.com',
+    title: 'Nettisivut yrityksille | Sivusi.com',
     description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
+    title: 'Nettisivut yrityksille | Sivusi.com',
     description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
   },
   robots: {
     index: true,
@@ -98,19 +97,19 @@ const structuredData = {
     {
       '@type': 'ProfessionalService',
       '@id': `${BASE_URL}/#organization`,
-      name: 'Rootit',
+      name: 'Sivusi.com',
       description:
-        'Rootit tarjoaa selkeää ja helposti lähestyttävää IT-apua pienyrityksille ja yrittäjille ilman kallista IT-sopimusta.',
+        'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
       url: BASE_URL,
-      email: 'mailto:joonas@rootit.fi',
+      email: 'mailto:joonas@sivusi.com',
       areaServed: { '@type': 'Country', name: 'Finland' },
       priceRange: '€€',
       serviceType: [
-        'IT-tuki pienyrityksille',
-        'Microsoft 365 -apu',
-        'Sähköposti- ja Outlook-apu',
-        'Windows-tuki',
-        'Verkkosivujen toteutus',
+        'Uudet nettisivut',
+        'Verkkosivujen uudistus',
+        'Hakukoneoptimointi (SEO)',
+        'Tekoälyhaut (GEO)',
+        'Verkkosivujen ylläpito',
       ],
       knowsLanguage: ['fi'],
     },
@@ -118,8 +117,8 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#website`,
       url: BASE_URL,
-      name: 'Rootit',
-      description: 'Selkeää IT-apua pienyrityksille ilman turhaa IT-sopimusta.',
+      name: 'Sivusi.com',
+      description: 'Nettisivut, uudistus, hakukoneoptimointi, tekoälyhaut ja ylläpito yrityksille.',
       publisher: { '@id': `${BASE_URL}/#organization` },
       inLanguage: 'fi',
     },
@@ -140,7 +139,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} ${dmSans.variable} ${instrumentSerif.variable} font-sans`}>
-        <LanguageProvider>{children}</LanguageProvider>
+        {children}
         <Analytics />
       </body>
     </html>
