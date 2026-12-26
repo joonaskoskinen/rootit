@@ -21,7 +21,8 @@ export function openKartoitusForm() {
 
 type KartoitusButtonProps = {
   label?: string
-  variant?: "primary" | "outline"
+  variant?: "primary" | "outline" | "inverse"
+  size?: "sm" | "default"
   className?: string
   withArrow?: boolean
   onClick?: () => void
@@ -30,6 +31,7 @@ type KartoitusButtonProps = {
 export function KartoitusButton({
   label = CTA_LABEL,
   variant = "primary",
+  size = "default",
   className,
   withArrow = true,
   onClick,
@@ -47,10 +49,11 @@ export function KartoitusButton({
         }
       }}
       className={cn(
-        "group inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        variant === "primary"
-          ? "glass-primary"
-          : "border border-border text-foreground hover:bg-secondary",
+        "group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        size === "sm" ? "min-h-9 px-4 py-2 text-sm" : "min-h-11 px-6 py-3 text-sm",
+        variant === "primary" && "glass-primary",
+        variant === "outline" && "border border-foreground/15 bg-card text-foreground hover:border-foreground/40",
+        variant === "inverse" && "bg-primary text-primary-foreground hover:bg-accent",
         className,
       )}
     >

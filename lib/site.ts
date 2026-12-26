@@ -4,8 +4,8 @@ export const SITE = {
   url: "https://sivusi.com",
   email: "info@sivusi.com",
   description:
-    "Sivusi.com suunnittelee ja uudistaa pk-yritysten nettisivut sekä kehittää näkyvyyttä hakukoneissa (SEO) ja tekoälyhauissa (GEO). Ilmainen kartoitus 0 €, ei sido mihinkään.",
-  tagline: "Nettisivut, SEO ja GEO pk-yrityksille.",
+    "Sivusi.com suunnittelee ja uudistaa nettisivut sekä kehittää näkyvyyttä hakukoneissa (SEO) ja tekoälyhauissa (GEO). Ilmainen kartoitus 0 €, ei sido mihinkään.",
+  tagline: "Nettisivut, SEO ja GEO. Sivut, jotka tekevät työnsä.",
 } as const
 
 export type NavItem = { href: string; label: string; short?: string }

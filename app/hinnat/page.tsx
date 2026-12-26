@@ -38,7 +38,7 @@ const PRICING_FAQS = [
   },
   {
     q: "Sisältyvätkö domain ja hosting hintoihin?",
-    a: "Sivujen kertahintoihin eivät sisälly domain ja muut ulkopuoliset kulut. Ylläpitopaketissa hosting sisältyy. [Täsmennetään: domainin ja muiden ulkopuolisten kulujen hinnoittelu.]",
+    a: "Sivujen kertahintoihin eivät sisälly domain ja muut ulkopuoliset kulut. Ylläpitopaketissa hosting sisältyy.",
   },
   {
     q: "Voinko tilata vain yhden muutoksen?",
@@ -55,10 +55,22 @@ const PRICING_FAQS = [
 ]
 
 const TERMS = [
-  { title: "Domain ja ulkopuoliset kulut", text: "[Täydennetään: domainin ja muiden ulkopuolisten kulujen hinnoittelu.]" },
-  { title: "Sopimuksen kesto", text: "[Täydennetään: kuukausipalveluiden sopimuskausi.]" },
-  { title: "Irtisanominen", text: "[Täydennetään: irtisanomisaika ja -tapa.]" },
-  { title: "Sivuston omistusoikeus", text: "[Täydennetään: milloin ja miten omistusoikeus siirtyy.]" },
+  {
+    title: "Domain ja ulkopuoliset kulut",
+    text: "Sivujen kertahintoihin eivät sisälly domain eivätkä muut ulkopuoliset kulut. Ylläpitopaketissa hosting sisältyy.",
+  },
+  {
+    title: "Hinnat ja ALV",
+    text: `Kaikki hinnat näytetään ilman arvonlisäveroa ja sisältäen ALV ${VAT_LABEL}. Lopullinen hinta vahvistetaan aina etukäteen.`,
+  },
+  {
+    title: "Muutokset ja lisätyöt",
+    text: `Sovitun laajuuden ylittävät työt laskutetaan tuntityönä ${HOURLY_RATE.netText}/h (alv 0 %), aina etukäteen sovittuna.`,
+  },
+  {
+    title: "Sopimuksen ehdot",
+    text: "Sopimuksen kesto, irtisanominen ja sivuston omistusoikeus kirjataan aina kirjalliseen sopimukseen ennen työn aloitusta.",
+  },
 ]
 
 const faqStructuredData = {
@@ -170,11 +182,11 @@ export default function HinnatPage() {
         <section className="relative isolate overflow-hidden">
           <div className="hero-background pointer-events-none absolute inset-0 z-0" aria-hidden="true" />
           <div className="relative z-10 mx-auto max-w-6xl px-5 pb-14 pt-12 sm:pt-16 lg:px-8 lg:pb-20 lg:pt-24">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              <span className="size-2 rounded-full bg-primary shadow-[0_0_12px_rgba(61,214,199,.7)]" aria-hidden="true" />
+            <p className="eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true" />
               Hinnat
             </p>
-            <h1 className="mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-3xl text-balance text-4xl font-semibold leading-[1.02] text-foreground sm:text-5xl lg:text-6xl">
               Selkeät hinnat, <em className="hero-emphasis">ei yllätyksiä.</em>
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -370,8 +382,7 @@ export default function HinnatPage() {
                 Mitä hintoihin kuuluu ja mitä ei
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                Käymme nämä asiat läpi kartoituksessa ja kirjaamme ne sopimukseen. Täydennämme puuttuvat
-                tiedot ennen sivuston julkaisua.
+                Käymme nämä asiat läpi kartoituksessa ja kirjaamme ne sopimukseen.
               </p>
             </div>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Uusien nettisivujen suunnittelu ja toteutus",
   description:
     "Suunnittelen ja toteutan yrityksellesi selkeät, mobiiliystävälliset nettisivut. Perus-SEO ja yhteydenottolomake mukana. Hinnat alkaen 149 € (alv 0 %) eli 187,00 € sis. ALV 25,5 %.",
-  keywords: ["nettisivut yritykselle", "nettisivujen suunnittelu", "verkkosivujen toteutus", "edulliset nettisivut", "nettisivut pk-yritykselle"],
+  keywords: ["nettisivut yritykselle", "nettisivujen suunnittelu", "verkkosivujen toteutus", "edulliset nettisivut", "uudet nettisivut"],
   alternates: { canonical: "/nettisivut" },
   openGraph: {
     url: "/nettisivut",

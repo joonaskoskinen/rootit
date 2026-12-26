@@ -1,19 +1,10 @@
 import type { Metadata, Viewport } from "next"
-import { Caveat, DM_Sans, Instrument_Serif, Inter, Space_Grotesk } from "next/font/google"
+import { Inter, Space_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { SITE } from "@/lib/site"
-import "./globals.css"
+import "./site.css"
 
 const BASE_URL = SITE.url
-
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-konuta", display: "swap" })
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-konuta-serif",
-  display: "swap",
-})
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,13 +18,7 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 })
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-handwriting",
-  display: "swap",
-})
-
-const defaultTitle = "Nettisivut, SEO ja GEO pk-yrityksille | Sivusi.com"
+const defaultTitle = "Nettisivut, SEO ja GEO | Sivusi.com"
 
 export const metadata: Metadata = {
   title: {
@@ -43,8 +28,9 @@ export const metadata: Metadata = {
   description: SITE.description,
   applicationName: SITE.name,
   keywords: [
-    "nettisivut pk-yrityksille",
+    "nettisivut",
     "nettisivujen suunnittelu",
+    "verkkosivujen toteutus",
     "sivujen uudistus",
     "hakukoneoptimointi",
     "SEO",
@@ -148,9 +134,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} ${dmSans.variable} ${instrumentSerif.variable} font-sans`}
-      >
+      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans`}>
         {children}
         <Analytics />
       </body>

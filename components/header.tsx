@@ -28,13 +28,16 @@ export function Header() {
   return (
     <header
       className={cn(
-        "glass-surface sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-2rem)] max-w-[1280px] rounded-[19px] border transition-colors duration-300",
-        isScrolled && "shadow-xl",
+        "sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300",
+        isScrolled ? "border-border bg-background/95" : "border-transparent bg-background/70",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
-        <Link href="/" className="flex items-center" aria-label="Sivusi.com etusivu">
-          <Brand gradientId="headerLogoGradient" />
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 lg:h-[72px] lg:px-8">
+        <Link
+          href="/"
+          className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Brand />
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Päänavigaatio">
@@ -45,7 +48,7 @@ export function Header() {
               aria-current={pathname === item.href ? "page" : undefined}
               className={cn(
                 "text-sm transition-colors hover:text-foreground",
-                pathname === item.href ? "text-foreground" : "text-muted-foreground",
+                pathname === item.href ? "font-medium text-foreground" : "text-muted-foreground",
               )}
             >
               {item.short ?? item.label}
@@ -57,14 +60,15 @@ export function Header() {
           <KartoitusButton
             label={CTA_SHORT_LABEL}
             withArrow={false}
-            className="hidden !px-4 !py-2 lg:inline-flex"
+            size="sm"
+            className="hidden lg:inline-flex"
           />
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Sulje valikko" : "Avaa valikko"}
             aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground/40 lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -85,7 +89,7 @@ export function Header() {
                 aria-current={pathname === item.href ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-3 py-3 text-base transition-colors hover:bg-secondary",
-                  pathname === item.href ? "text-foreground" : "text-muted-foreground",
+                  pathname === item.href ? "font-medium text-foreground" : "text-muted-foreground",
                 )}
               >
                 {item.label}

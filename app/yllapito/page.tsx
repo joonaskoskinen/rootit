@@ -64,7 +64,7 @@ export default function YllapitoPage() {
         },
         {
           title: "Ulkopuoliset kulut",
-          body: "Domain ja muut mahdolliset ulkopuoliset kulut veloitetaan erikseen. [Täsmennetään: domainin ja muiden ulkopuolisten kulujen hinnoittelu.]",
+          body: "Domain ja muut mahdolliset ulkopuoliset kulut veloitetaan erikseen.",
         },
       ]}
       faqs={[
@@ -74,11 +74,11 @@ export default function YllapitoPage() {
         },
         {
           q: "Voiko ylläpidon irtisanoa?",
-          a: "Sopimuksen kestosta ja irtisanomisesta sovitaan sopimuksessa. [Täsmennetään: sopimuskausi ja irtisanomisaika.]",
+          a: "Ylläpidon kestosta ja irtisanomisesta sovitaan kirjallisesti tilauksen yhteydessä.",
         },
         {
           q: "Sisältyykö domain ylläpitoon?",
-          a: "Ei lähtökohtaisesti. Domain ja muut ulkopuoliset kulut veloitetaan erikseen. [Täsmennetään.]",
+          a: "Ei lähtökohtaisesti. Domain ja muut ulkopuoliset kulut veloitetaan erikseen.",
         },
       ]}
       related={[
