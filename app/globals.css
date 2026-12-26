@@ -213,6 +213,13 @@ body {
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
 }
+.glass-popover {
+  border-color: rgba(220, 246, 241, .16);
+  background: linear-gradient(150deg, rgba(24, 39, 38, .97), rgba(10, 19, 20, .985));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
 .glass-primary {
   border: 1px solid rgba(164, 250, 238, .65);
   color: #071513;
