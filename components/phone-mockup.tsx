@@ -25,7 +25,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [description, setDescription] = useState("")
-  const [category, setCategory] = useState("Muu IT-ongelma")
+  const [category, setCategory] = useState("Muu")
   const [error, setError] = useState<string | null>(null)
   const [currentTime, setCurrentTime] = useState<string>("")
   useImperativeHandle(ref, () => ({
@@ -36,7 +36,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     const handleOpenForm = (event: Event) => {
       const detail = (event as CustomEvent<{ problem?: unknown; category?: unknown }>).detail
       if (typeof detail?.problem === "string") setDescription(detail.problem)
-      setCategory(detail?.category === "Verkkosivut" ? "Verkkosivut" : "Muu IT-ongelma")
+      setCategory(typeof detail?.category === "string" ? detail.category : "Muu")
       setShowForm(true)
     }
     window.addEventListener("openConsultationForm", handleOpenForm)
@@ -83,7 +83,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
     const formData = new FormData(e.currentTarget)
     const data = {
-      name: "Puhelinmockupin tukipyyntö",
+      name: "Puhelinmockupin yhteydenotto",
       company: "",
       email: formData.get("email") as string,
       category: formData.get("category") as string,
@@ -175,8 +175,8 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                     </div>
                     <div className="phone-card-breathe rounded-2xl border border-white/10 bg-white/[0.06] p-4 shadow-lg">
                       <div className="flex items-center justify-between text-[8px] text-white/60">
-                        <span className="font-semibold">Sivusi.com tuki</span>
-                        <span className="text-primary">IT-apu</span>
+                        <span className="font-semibold">Sivusi.com</span>
+                        <span className="text-primary">Nettisivut</span>
                       </div>
                       <div className="mt-3 rounded-xl bg-primary/15 p-3">
                         <p className="phone-content-reveal phone-content-reveal-delay text-[15px] font-semibold leading-tight">Hei! Miten voin auttaa?</p>
@@ -235,8 +235,8 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                       >
                         <div className="space-y-2">
                           <div className="space-y-1">
-                            <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Mihin tarvitset apua?</label>
-                            <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Tietokone tai Windows</option><option>Sähköposti tai Outlook</option><option>Microsoft 365 tai Teams</option><option>Käyttäjätunnukset tai käyttöoikeudet</option><option value="Verkkosivut">Uudet verkkosivut</option><option>Verkkosivujen uudistus</option><option>Muu IT-ongelma</option></select>
+                            <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Mitä tarvitset?</label>
+                            <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Uudet nettisivut</option><option>Vanhojen sivujen uudistus</option><option>SEO</option><option>GEO</option><option>Ylläpito</option><option>Muu</option></select>
                           </div>
                           <div className="space-y-1">
                             <label htmlFor="phone-email" className="text-[11px] font-medium text-muted-foreground">

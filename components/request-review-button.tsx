@@ -26,7 +26,7 @@ type Props = {
 }
 
 export function RequestReviewButton({
-  label = "Pyydä IT-apua",
+  label = "Ilmainen kartoitus 0 €",
   problem,
   category,
   variant = "primary",

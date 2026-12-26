@@ -34,9 +34,9 @@ export function Footer() {
               </defs>
             </svg>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              IT-apua pienyrityksille tietokoneiden, sähköpostin, Microsoft 365:n ja ohjelmien kanssa.
+              Nettisivut, vanhojen sivujen uudistus, SEO, GEO ja ylläpito yrityksille.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">Palvelen koko Suomessa etänä.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Palvelen koko Suomessa.</p>
           </div>
 
           <div className="flex flex-col gap-3 text-sm">

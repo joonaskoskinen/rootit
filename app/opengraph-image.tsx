@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", fontSize: 22, color: "#72e4cb" }}>sivusi.com</div>
         <div style={{ display: "flex", borderRadius: 12, padding: "16px 24px", background: "#f7b49b", color: "#241711", fontSize: 22, fontWeight: 700 }}>
-          Pyydä ilmainen sivustoarvio
+          Ilmainen kartoitus 0 €
         </div>
       </div>
     </div>,

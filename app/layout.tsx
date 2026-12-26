@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Caveat, DM_Sans, Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
 
 const BASE_URL = 'https://sivusi.com'
@@ -29,23 +28,21 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Edullinen IT-tuki pienyrityksille | Sivusi.com',
+    default: 'Nettisivut yrityksille | Sivusi.com',
     template: '%s | Sivusi.com',
   },
   description:
-    'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+    'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
   generator: 'JK',
   applicationName: 'Sivusi.com',
   keywords: [
-    'IT-tuki pienyrityksille',
-    'edullinen IT-tuki',
-    'IT-apu yrittäjälle',
-    'Microsoft 365 -apu',
-    'Outlook-apu',
-    'sähköpostiongelmat',
-    'Windows-tuki',
-    'etätuki',
-    'verkkosivut pienyrityksille',
+    'nettisivut yrityksille',
+    'verkkosivujen uudistus',
+    'verkkosivut yritykselle',
+    'SEO',
+    'GEO',
+    'verkkosivujen ylläpito',
+    'Sivusi.com',
   ],
   authors: [{ name: 'Sivusi.com' }],
   creator: 'Sivusi.com',
@@ -56,15 +53,15 @@ export const metadata: Metadata = {
     locale: 'fi_FI',
     url: '/',
     siteName: 'Sivusi.com',
-    title: 'Edullinen IT-tuki pienyrityksille | Sivusi.com',
+    title: 'Nettisivut yrityksille | Sivusi.com',
     description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Edullinen IT-tuki pienyrityksille | Sivusi.com',
+    title: 'Nettisivut yrityksille | Sivusi.com',
     description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
   },
   robots: {
     index: true,
@@ -100,17 +97,17 @@ const structuredData = {
       '@id': `${BASE_URL}/#organization`,
       name: 'Sivusi.com',
       description:
-        'Sivusi.com tarjoaa selkeää ja helposti lähestyttävää IT-apua pienyrityksille ja yrittäjille ilman kallista IT-sopimusta.',
+        'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
       url: BASE_URL,
       email: 'mailto:joonas@sivusi.com',
       areaServed: { '@type': 'Country', name: 'Finland' },
       priceRange: '€€',
       serviceType: [
-        'IT-tuki pienyrityksille',
-        'Microsoft 365 -apu',
-        'Sähköposti- ja Outlook-apu',
-        'Windows-tuki',
-        'Verkkosivujen toteutus',
+        'Uudet nettisivut',
+        'Verkkosivujen uudistus',
+        'SEO',
+        'GEO',
+        'Verkkosivujen ylläpito',
       ],
       knowsLanguage: ['fi'],
     },
@@ -119,7 +116,7 @@ const structuredData = {
       '@id': `${BASE_URL}/#website`,
       url: BASE_URL,
       name: 'Sivusi.com',
-      description: 'Selkeää IT-apua pienyrityksille ilman turhaa IT-sopimusta.',
+      description: 'Nettisivut, uudistus, SEO, GEO ja ylläpito yrityksille.',
       publisher: { '@id': `${BASE_URL}/#organization` },
       inLanguage: 'fi',
     },
@@ -140,7 +137,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} ${dmSans.variable} ${instrumentSerif.variable} font-sans`}>
-        <LanguageProvider>{children}</LanguageProvider>
+        {children}
         <Analytics />
       </body>
     </html>

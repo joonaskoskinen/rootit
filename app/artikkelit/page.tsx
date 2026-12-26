@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "sivusto hidas",
     "domain ongelmat",
     "DNS asetukset",
-    "verkkosivujen korjaus",
+    "verkkosivujen uudistus",
     "verkkosivujen tietoturva",
     "kotisivu ei tuo asiakkaita",
     "verkkosivun konversio",

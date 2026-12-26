@@ -38,14 +38,11 @@ function Wordmark() {
 }
 
 const NAV = [
-  { href: "/#palvelut", label: "IT-tuki" },
-  { href: "/#verkkosivut", label: "Verkkosivut" },
-  { href: "/#hinnoittelu", label: "Hinnoittelu" },
   { href: "/#miten-toimii", label: "Näin toimii" },
-  { href: "/#ukk", label: "UKK" },
+  { href: "/#yhteys", label: "Yhteys" },
 ]
 
-export function Header({ contactHref }: { contactHref?: string } = {}) {
+export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -81,11 +78,7 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
         </nav>
 
         <div className="flex items-center gap-2">
-          {contactHref ? (
-            <a href={contactHref} className="glass-primary hidden rounded-lg px-4 py-2 text-sm font-semibold md:inline-flex">Pyydä IT-apua</a>
-          ) : (
-            <RequestReviewButton withArrow={false} className="hidden !px-4 !py-2 md:inline-flex" />
-          )}
+          <RequestReviewButton withArrow={false} className="hidden !px-4 !py-2 md:inline-flex" />
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
@@ -114,20 +107,16 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
                 {item.label}
               </Link>
             ))}
-            {contactHref ? (
-              <a href={contactHref} onClick={() => setMenuOpen(false)} className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground">Pyydä IT-apua</a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  openReviewForm()
-                }}
-                className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
-              >
-                Pyydä IT-apua
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false)
+                openReviewForm()
+              }}
+              className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
+            >
+              Ilmainen kartoitus 0 €
+            </button>
           </nav>
         </div>
       )}

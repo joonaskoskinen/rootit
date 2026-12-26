@@ -13,7 +13,7 @@ export function FinalCta() {
               <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">Kerro, mitä tarvitset. Yhteydenotto ei sido sinua tilaamaan palvelua.</p>
             </div>
             <div className="flex w-full shrink-0 flex-col items-start gap-4 sm:w-auto">
-              <RequestReviewButton label="Lähetä tukipyyntö" className="min-h-12 w-full sm:w-auto" />
+              <RequestReviewButton label="Ilmainen kartoitus 0 €" className="min-h-12 w-full sm:w-auto" />
               <a href="mailto:joonas@sivusi.com" className="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-accent hover:underline">joonas@sivusi.com <ArrowUpRight className="size-4" aria-hidden="true" /></a>
             </div>
           </div>

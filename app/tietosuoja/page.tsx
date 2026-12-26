@@ -54,7 +54,7 @@ export default function TietosuojaPage() {
           <h2 className="text-base font-semibold text-foreground">2. Mitä tietoja keräämme</h2>
           <p className="mt-2">
             Keräämme vain ne tiedot, jotka annat itse ottaessasi yhteyttä tai pyytäessäsi
-            ilmaista sivustoarviota:
+            ilmaista kartoitusta:
           </p>
           <ul className="mt-3 space-y-1.5 pl-5">
             <li className="list-disc">sähköpostiosoite</li>
@@ -72,7 +72,7 @@ export default function TietosuojaPage() {
           <h2 className="text-base font-semibold text-foreground">3. Mihin tietoja käytetään</h2>
           <p className="mt-2">Käytämme antamiasi tietoja ainoastaan seuraaviin tarkoituksiin:</p>
           <ul className="mt-3 space-y-1.5 pl-5">
-            <li className="list-disc">yhteydenottoosi vastaaminen ja sivustoarvion toimittaminen</li>
+            <li className="list-disc">yhteydenottoosi vastaaminen ja kartoituksen toimittaminen</li>
             <li className="list-disc">palvelusta sopiminen ja sen toteuttaminen kanssasi</li>
             <li className="list-disc">tarpeellinen viestintä yhteistyön aikana</li>
           </ul>
