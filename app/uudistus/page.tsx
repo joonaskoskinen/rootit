@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Verkkosivujen uudistus yrityksille",
   description:
-    "Verkkosivujen uudistus: vanha sivusto nykyaikaiseen muotoon. Selkeämpi rakenne, mobiili, nopeus ja SEO. Alk. 299 €. Ilmainen kartoitus 0 €.",
+    "Verkkosivujen uudistus: vanha sivusto nykyaikaiseen muotoon. Selkeämpi rakenne, mobiili, nopeus ja hakukoneoptimointi. Alk. 299 €. Ilmainen kartoitus.",
   alternates: { canonical: "/uudistus" },
   openGraph: {
     title: "Verkkosivujen uudistus yrityksille | Sivusi.com",
@@ -25,7 +25,8 @@ const schema = [
     "@type": "Service",
     name: "Verkkosivujen uudistus",
     serviceType: "Verkkosivujen uudistus",
-    description: "Vanhojen verkkosivujen uudistus: uusi rakenne, ulkoasu, mobiili, nopeus ja SEO.",
+    description:
+      "Vanhojen verkkosivujen uudistus: uusi rakenne, ulkoasu, mobiili, nopeus ja hakukoneoptimointi.",
     provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "Finland" },
     offers: {
@@ -42,11 +43,7 @@ export default function UudistusPage() {
   return (
     <PageShell
       eyebrow="Palvelu"
-      title={
-        <>
-          Vanhojen sivujen <em className="hero-emphasis">uudistus.</em>
-        </>
-      }
+      title="Vanhojen sivujen uudistus."
       lead="Vanha sivusto päivitetään nykyaikaiseen muotoon ilman, että osoite tai tuttu sisältö katoaa."
       crumbs={[{ label: "Uudistus" }]}
       schema={schema}
@@ -55,7 +52,7 @@ export default function UudistusPage() {
       contactLead="Lähetä nykyisen sivustosi osoite. Katson sen läpi ja kerron, mitä kannattaa tehdä ja mitä se maksaa."
     >
       <PageSection eyebrow="Tarve" title="Milloin uudistus kannattaa">
-        <div className="glass-surface max-w-2xl rounded-3xl border p-7 sm:p-8">
+        <div className="max-w-2xl rounded-3xl border border-border bg-secondary/25 p-7 sm:p-8">
           <CheckList
             items={[
               "Sivusto näyttää vanhentuneelta",
@@ -69,13 +66,13 @@ export default function UudistusPage() {
 
       <PageSection eyebrow="Työ" title="Mitä uudistuksessa tehdään">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <div className="glass-surface rounded-3xl border p-7 sm:p-8">
+          <div className="rounded-3xl border border-border bg-secondary/25 p-7 sm:p-8">
             <CheckList
               items={[
                 "Käyn nykyisen sisällön läpi kanssasi",
                 "Rakennan uuden rakenteen ja ulkoasun",
                 "Ohjaan vanhat osoitteet uusille sivuille",
-                "Varmistan mobiilin, nopeuden ja perus-SEO:n",
+                "Varmistan mobiilin, nopeuden ja hakukoneiden perusteet",
                 "Julkaisen uuden sivuston ja opastan käyttöön",
               ]}
             />

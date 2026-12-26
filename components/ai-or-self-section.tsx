@@ -32,7 +32,7 @@ export function AiOrSelfSection() {
 
           <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end lg:gap-12">
             <h2 className="text-balance text-3xl font-medium leading-[1.12] text-foreground sm:text-4xl lg:text-5xl">
-              Miksi en tekisi sivuja itse <em className="hero-emphasis">tekoälyllä?</em>
+              Miksi en tekisi sivuja itse tekoälyllä?
             </h2>
             <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
               Voit tehdä. Tekoälyllä saa nykyään valmiit sivut alusta loppuun, jos on aikaa opetella ja hioa.
@@ -93,7 +93,7 @@ export function AiOrSelfSection() {
                   Käytämme tekoälyä itsekin. Maksat siitä, että tiedämme mitä pyytää, mitä korjata ja milloin sivu on valmis.
                 </p>
                 <div className="flex shrink-0 flex-col items-start gap-2">
-                  <RequestReviewButton label="Ilmainen kartoitus 0 €" className="w-full sm:w-auto" />
+                  <RequestReviewButton className="w-full sm:w-auto" />
                   <p className="text-xs text-muted-foreground">Ei sido mihinkään.</p>
                 </div>
               </div>

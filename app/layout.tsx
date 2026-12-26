@@ -32,15 +32,17 @@ export const metadata: Metadata = {
     template: '%s | Sivusi.com',
   },
   description:
-    'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
+    'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
   generator: 'JK',
   applicationName: 'Sivusi.com',
   keywords: [
     'nettisivut yrityksille',
     'verkkosivujen uudistus',
     'verkkosivut yritykselle',
-    'SEO',
-    'GEO',
+    'hakukoneoptimointi',
+    'hakukoneoptimointi (SEO)',
+    'tekoälyhaut',
+    'tekoälyhaut (GEO)',
     'verkkosivujen ylläpito',
     'Sivusi.com',
   ],
@@ -55,13 +57,13 @@ export const metadata: Metadata = {
     siteName: 'Sivusi.com',
     title: 'Nettisivut yrityksille | Sivusi.com',
     description:
-      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
+      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Nettisivut yrityksille | Sivusi.com',
     description:
-      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
+      'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
   },
   robots: {
     index: true,
@@ -97,7 +99,7 @@ const structuredData = {
       '@id': `${BASE_URL}/#organization`,
       name: 'Sivusi.com',
       description:
-        'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.',
+        'Sivusi.com tekee yrityksille uudet nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.',
       url: BASE_URL,
       email: 'mailto:joonas@sivusi.com',
       areaServed: { '@type': 'Country', name: 'Finland' },
@@ -105,8 +107,8 @@ const structuredData = {
       serviceType: [
         'Uudet nettisivut',
         'Verkkosivujen uudistus',
-        'SEO',
-        'GEO',
+        'Hakukoneoptimointi (SEO)',
+        'Tekoälyhaut (GEO)',
         'Verkkosivujen ylläpito',
       ],
       knowsLanguage: ['fi'],
@@ -116,7 +118,7 @@ const structuredData = {
       '@id': `${BASE_URL}/#website`,
       url: BASE_URL,
       name: 'Sivusi.com',
-      description: 'Nettisivut, uudistus, SEO, GEO ja ylläpito yrityksille.',
+      description: 'Nettisivut, uudistus, hakukoneoptimointi, tekoälyhaut ja ylläpito yrityksille.',
       publisher: { '@id': `${BASE_URL}/#organization` },
       inLanguage: 'fi',
     },

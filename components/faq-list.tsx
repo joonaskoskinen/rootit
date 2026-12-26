@@ -7,7 +7,7 @@ export type FaqItem = {
 
 export function FaqList({ items }: { items: FaqItem[] }) {
   return (
-    <div className="glass-surface overflow-hidden rounded-3xl border">
+    <div className="overflow-hidden rounded-3xl border border-border">
       {items.map((item) => (
         <details key={item.question} name="sivusi-faq" className="group border-b border-border last:border-b-0">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-base font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden sm:px-7">

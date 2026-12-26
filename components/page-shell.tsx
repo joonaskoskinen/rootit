@@ -20,6 +20,7 @@ export function PageShell({
   contactLead,
   contactCategory,
   showHeroActions = true,
+  showPricingLink = true,
 }: {
   eyebrow: string
   title: React.ReactNode
@@ -31,6 +32,7 @@ export function PageShell({
   contactLead?: string
   contactCategory?: string
   showHeroActions?: boolean
+  showPricingLink?: boolean
 }) {
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -91,13 +93,15 @@ export function PageShell({
             {showHeroActions && (
               <>
                 <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                  <RequestReviewButton label="Ilmainen kartoitus 0 €" className="w-full sm:w-auto" />
-                  <Link
-                    href="/hinnat"
-                    className="glass-surface inline-flex min-h-12 w-full items-center justify-center rounded-lg border px-5 text-sm font-medium text-foreground transition-colors hover:text-primary sm:w-auto"
-                  >
-                    Katso hinnat
-                  </Link>
+                  <RequestReviewButton className="w-full sm:w-auto" />
+                  {showPricingLink && (
+                    <Link
+                      href="/hinnat"
+                      className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border bg-secondary/30 px-5 text-sm font-medium text-foreground transition-colors hover:text-primary sm:w-auto"
+                    >
+                      Katso hinnat
+                    </Link>
+                  )}
                 </div>
                 <p className="mt-3 text-sm text-muted-foreground">Ei sido mihinkään.</p>
               </>

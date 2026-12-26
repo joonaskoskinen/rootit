@@ -23,15 +23,15 @@ export const SERVICES: ServiceSummary[] = [
   },
   {
     href: "/seo",
-    nav: "SEO",
-    title: "SEO",
-    description: "Hakukoneiden perusta kuntoon: rakenne, otsikot ja tekninen pohja.",
+    nav: "Hakukoneoptimointi",
+    title: "Hakukoneoptimointi",
+    description: "Otsikot, rakenne ja tekninen pohja kuntoon, jotta hakukoneet löytävät sivusi.",
   },
   {
     href: "/geo",
-    nav: "GEO",
-    title: "GEO",
-    description: "Sivuston tiedot selkeästi myös tekoälyhakuja varten.",
+    nav: "Tekoälyhaut",
+    title: "Tekoälyhaut",
+    description: "Sivuston tiedot selkeästi myös tekoälyn vastauksiin.",
   },
   {
     href: "/yllapito",
@@ -53,38 +53,42 @@ export const PACKAGES: Package[] = [
   {
     name: "Startti",
     price: "149 €",
-    features: ["1 sivu", "Mobiiliversio", "Lomake", "Perus-SEO"],
+    features: ["1 sivu", "Mobiiliversio ja lomake", "Hakukoneiden perusteet", "Julkaisu ja opastus"],
   },
   {
     name: "Yritys",
     price: "399 €",
     badge: "Suosituin",
     highlighted: true,
-    features: ["Jopa 5 sivua", "SEO- ja GEO-pohja"],
+    features: ["Jopa 5 sivua", "Hakukoneoptimointi ja tekoälyhaut"],
   },
   {
     name: "Laaja",
     price: "899 €",
-    features: ["Jopa 12 sivua", "Sisällönhallinta", "SEO- ja GEO-pohja"],
+    features: ["Jopa 12 sivua", "Sisällönhallinta", "Hakukoneoptimointi ja tekoälyhaut"],
   },
 ]
 
 export const EXTRAS = [
   "Sivujen uudistus alk. 299 €",
   "Ylläpito 19 €/kk",
-  "SEO 99 €/kk, GEO 99 €/kk, molemmat 149 €/kk",
+  "Hakukoneoptimointi 99 €/kk",
+  "Tekoälyhaut 99 €/kk",
+  "Molemmat yhdessä 149 €/kk",
 ]
+
+export const VAT_NOTE = "Hinnat alv 0 %. Yksityishenkilölle hintoihin lisätään alv 24 %."
 
 export const FAQ_ITEMS = [
   {
     question: "Mitä ilmainen kartoitus sisältää?",
     answer:
-      "Käyn sivustosi tai tarpeesi läpi ja kerron, mitä kannattaa tehdä ja mitä se maksaa. Kartoitus ei sido sinua mihinkään.",
+      "Käyn sivustosi tai tarpeesi läpi ja kerron, mitä kannattaa tehdä ensin ja mitä se maksaa. Saat lyhyen yhteenvedon sähköpostiisi, eikä kartoitus sido sinua mihinkään.",
   },
   {
     question: "Kuinka kauan sivuston tekeminen kestää?",
     answer:
-      "Aikataulu sovitaan aina etukäteen ennen kuin aloitan. Kerron heti, jos aikatauluusi ei ole realistista vastata.",
+      "Yhden sivun sivusto valmistuu yleensä 1–2 viikossa ja laajempi sivusto 3–5 viikossa. Sovimme aikataulun aina etukäteen ennen kuin aloitan.",
   },
   {
     question: "Voinko päivittää sivuston sisältöä itse?",
@@ -92,9 +96,19 @@ export const FAQ_ITEMS = [
       "Kyllä, jos haluat. Laaja-paketissa on sisällönhallinta. Muissa tapauksissa teen muutokset puolestasi.",
   },
   {
-    question: "Mitä GEO tarkoittaa?",
+    question: "Sisältyykö domain hintaan?",
     answer:
-      "GEO tarkoittaa sivuston valmistelua tekoälyn vastauksia varten. Rakennan sivulle selkeän sisällön ja rakenteen, josta tekoäly voi poimia yrityksesi oikeat tiedot.",
+      "Ei. Domain ja mahdolliset muut ulkopuoliset palvelut veloitetaan erikseen. Autan tarvittaessa domainin hankinnassa ja käyttöönotossa.",
+  },
+  {
+    question: "Onko hinta alv 0 %?",
+    answer:
+      "Hinnat on ilmoitettu arvonlisäverottomina. Yksityishenkilölle hintoihin lisätään alv 24 %.",
+  },
+  {
+    question: "Mitä tekoälyhaut tarkoittavat?",
+    answer:
+      "Tekoälyhaut ovat esimerkiksi ChatGPT:n tai Googlen tekoälyavustimen vastauksia, joissa tietoja haetaan suoraan sivustoilta. Rakennan sivulle selkeän sisällön ja rakenteen, josta tekoäly voi poimia yrityksesi oikeat tiedot.",
   },
   {
     question: "Onko ylläpito pakollinen?",

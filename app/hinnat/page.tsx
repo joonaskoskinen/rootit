@@ -2,17 +2,17 @@ import type { Metadata } from "next"
 import { PageShell } from "@/components/page-shell"
 import { PackageGrid } from "@/components/pricing-cards"
 import { Note, PageSection } from "@/components/page-section"
-import { SITE_URL } from "@/lib/site"
+import { SITE_URL, VAT_NOTE } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Hinnat",
   description:
-    "Sivusi.comin hinnasto: nettisivupaketit 149 €, 399 € ja 899 €, sivujen uudistus alk. 299 €, ylläpito 19 €/kk, SEO 99 €/kk ja GEO 99 €/kk.",
+    "Sivusi.comin hinnasto: nettisivupaketit 149 €, 399 € ja 899 €, sivujen uudistus alk. 299 €, ylläpito 19 €/kk, hakukoneoptimointi 99 €/kk ja tekoälyhaut 99 €/kk.",
   alternates: { canonical: "/hinnat" },
   openGraph: {
     title: "Hinnat | Sivusi.com",
     description:
-      "Nettisivupaketit 149 €, 399 € ja 899 €. Uudistus alk. 299 €. Ylläpito 19 €/kk. SEO 99 €/kk, GEO 99 €/kk.",
+      "Nettisivupaketit 149 €, 399 € ja 899 €. Uudistus alk. 299 €. Ylläpito 19 €/kk. Hakukoneoptimointi 99 €/kk, tekoälyhaut 99 €/kk.",
     url: "/hinnat",
     type: "website",
     locale: "fi_FI",
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 const priceRows = [
   { label: "Sivujen uudistus", price: "alk. 299 €", href: "/uudistus" },
   { label: "Ylläpito", price: "19 €/kk", href: "/yllapito" },
-  { label: "SEO", price: "99 €/kk", href: "/seo" },
-  { label: "GEO", price: "99 €/kk", href: "/geo" },
-  { label: "SEO ja GEO yhdessä", price: "149 €/kk", href: "/seo" },
+  { label: "Hakukoneoptimointi", price: "99 €/kk", href: "/seo" },
+  { label: "Tekoälyhaut", price: "99 €/kk", href: "/geo" },
+  { label: "Hakukoneoptimointi ja tekoälyhaut yhdessä", price: "149 €/kk", href: "/seo" },
 ]
 
 const schema = [
@@ -71,17 +71,17 @@ const schema = [
       },
       {
         "@type": "Offer",
-        name: "SEO",
+        name: "Hakukoneoptimointi",
         price: "99",
         priceCurrency: "EUR",
-        itemOffered: { "@type": "Service", name: "Hakukoneoptimointi" },
+        itemOffered: { "@type": "Service", name: "Hakukoneoptimointi (SEO)" },
       },
       {
         "@type": "Offer",
-        name: "GEO",
+        name: "Tekoälyhaut",
         price: "99",
         priceCurrency: "EUR",
-        itemOffered: { "@type": "Service", name: "GEO" },
+        itemOffered: { "@type": "Service", name: "Tekoälyhaut (GEO)" },
       },
     ],
   },
@@ -91,24 +91,23 @@ export default function HinnatPage() {
   return (
     <PageShell
       eyebrow="Hinnat"
-      title={
-        <>
-          Selkeät <em className="hero-emphasis">hinnat.</em>
-        </>
-      }
-      lead="Kaikki palvelut ja hinnat yhtenä listana. Hinnat alv 0 %."
+      title="Selkeät hinnat."
+      lead="Kaikki palvelut ja hinnat yhtenä listana. Kerron aina hinnan etukäteen ennen kuin aloitan."
       crumbs={[{ label: "Hinnat" }]}
       schema={schema}
+      showPricingLink={false}
       contactTitle="Mietitkö, mikä sopii sinulle?"
       contactLead="Kerro tarpeestasi. Suosittelen sopivaa pakettia ja kerron hinnan etukäteen."
     >
       <PageSection eyebrow="Nettisivut" title="Paketit">
         <PackageGrid />
-        <p className="mt-4 text-xs text-muted-foreground">Hinnat alv 0 %.</p>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {VAT_NOTE} Domain ja mahdolliset muut ulkopuoliset palvelut veloitetaan erikseen.
+        </p>
       </PageSection>
 
       <PageSection eyebrow="Muut palvelut" title="Uudistus, ylläpito ja näkyvyys">
-        <div className="glass-surface max-w-2xl overflow-hidden rounded-3xl border">
+        <div className="max-w-2xl overflow-hidden rounded-3xl border border-border">
           {priceRows.map((row) => (
             <a
               key={row.label}
@@ -123,12 +122,13 @@ export default function HinnatPage() {
       </PageSection>
 
       <PageSection eyebrow="Hinnoittelu" title="Miten hinta muodostuu">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           <Note>
             Kerron hinnan etukäteen ennen kuin aloitan. Jos työ vaatii jotain, mitä ei ole sovittu, kysyn
             ensin.
           </Note>
-          <Note>Ilmainen kartoitus 0 € ei sido mihinkään.</Note>
+          <Note>Ilmainen kartoitus ei sido mihinkään.</Note>
+          <Note>{VAT_NOTE}</Note>
         </div>
       </PageSection>
     </PageShell>

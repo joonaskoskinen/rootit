@@ -21,7 +21,7 @@ export function FaqSection() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">UKK</p>
             <h2 className="mt-5 text-balance text-4xl font-medium leading-tight text-foreground sm:text-5xl">
-              Usein <em className="hero-emphasis">kysytyt.</em>
+              Usein kysytyt.
             </h2>
             <p className="mt-5 max-w-xs text-base leading-relaxed text-muted-foreground">
               Lyhyet vastaukset yleisimpiin kysymyksiin.

@@ -9,8 +9,10 @@ export function PackageGrid({ className }: { className?: string }) {
         <article
           key={pkg.name}
           className={cn(
-            "glass-surface relative flex flex-col rounded-3xl border p-7 sm:p-8",
-            pkg.highlighted && "border-primary/60 ring-1 ring-primary/25",
+            "relative flex flex-col rounded-3xl border p-7 sm:p-8",
+            pkg.highlighted
+              ? "border-primary/60 bg-primary/[0.07] ring-1 ring-primary/25"
+              : "border-border bg-secondary/20",
           )}
         >
           <div className="flex items-center justify-between gap-3">

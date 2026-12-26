@@ -14,7 +14,7 @@ export function ContactSection({
   return (
     <section id="yhteys" className="scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
-        <div className="glass-surface relative overflow-hidden rounded-3xl border p-8 sm:p-12 lg:p-14">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-secondary/20 p-8 sm:p-12 lg:p-14">
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">

@@ -19,7 +19,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo id="footer-logo" />
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Nettisivut, vanhojen sivujen uudistus, SEO, GEO ja ylläpito yrityksille.
+              Nettisivut, vanhojen sivujen uudistus, hakukoneoptimointi, tekoälyhaut ja ylläpito yrityksille.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">Palvelen koko Suomessa.</p>
           </div>

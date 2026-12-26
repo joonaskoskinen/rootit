@@ -3,12 +3,12 @@ import { PageShell } from "@/components/page-shell"
 import { PackageGrid } from "@/components/pricing-cards"
 import { CheckList, PageSection } from "@/components/page-section"
 import { FaqList } from "@/components/faq-list"
-import { SITE_URL } from "@/lib/site"
+import { SITE_URL, VAT_NOTE } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Uudet nettisivut yrityksille",
   description:
-    "Uudet nettisivut yritykselle: selkeä rakenne, mobiiliversio, toimiva lomake ja perus-SEO. Paketit alkaen 149 €. Ilmainen kartoitus 0 €.",
+    "Uudet nettisivut yritykselle: selkeä rakenne, mobiiliversio, toimiva lomake ja hakukoneiden perusteet. Paketit alkaen 149 €. Ilmainen kartoitus.",
   alternates: { canonical: "/nettisivut" },
   openGraph: {
     title: "Uudet nettisivut yrityksille | Sivusi.com",
@@ -42,7 +42,8 @@ const schema = [
     "@type": "Service",
     name: "Uudet nettisivut",
     serviceType: "Verkkosivujen suunnittelu ja toteutus",
-    description: "Uudet nettisivut yrityksille: selkeä rakenne, mobiiliversio, lomake ja perus-SEO.",
+    description:
+      "Uudet nettisivut yrityksille: selkeä rakenne, mobiiliversio, lomake ja hakukoneiden perusteet.",
     provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "Finland" },
     offers: [
@@ -66,11 +67,7 @@ export default function NettisivutPage() {
   return (
     <PageShell
       eyebrow="Palvelu"
-      title={
-        <>
-          Uudet nettisivut <em className="hero-emphasis">yrityksille.</em>
-        </>
-      }
+      title="Uudet nettisivut yrityksille."
       lead="Teen sivuston, joka kertoo mitä teet ja tekee yhteydenotosta helppoa."
       crumbs={[{ label: "Nettisivut" }]}
       schema={schema}
@@ -79,14 +76,14 @@ export default function NettisivutPage() {
       contactLead="Kerro yrityksestäsi ja tavoitteestasi. Käyn tarpeesi läpi ja kerron, mitä suosittelen ja mitä se maksaa."
     >
       <PageSection eyebrow="Sisältö" title="Mitä saat">
-        <div className="glass-surface max-w-2xl rounded-3xl border p-7 sm:p-8">
+        <div className="max-w-2xl rounded-3xl border border-border bg-secondary/25 p-7 sm:p-8">
           <CheckList
             items={[
               "Selkeä rakenne ja mobiiliversio",
               "Toimiva yhteydenottolomake",
-              "Perus-SEO: otsikot, kuvaukset ja sivukartta",
+              "Hakukoneiden perusteet: otsikot, kuvaukset ja sivukartta",
               "Nopea lataus ja siisti ulkoasu",
-              "Domain, julkaisu ja opastus käyttöön",
+              "Julkaisu ja opastus käyttöön",
             ]}
           />
         </div>
@@ -98,7 +95,9 @@ export default function NettisivutPage() {
         lead="Voit myös pyytää tarjouksen oman tarpeen mukaan."
       >
         <PackageGrid />
-        <p className="mt-4 text-xs text-muted-foreground">Hinnat alv 0 %.</p>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {VAT_NOTE} Domain ja mahdolliset muut ulkopuoliset palvelut veloitetaan erikseen.
+        </p>
       </PageSection>
 
       <PageSection eyebrow="UKK" title="Usein kysytyt">

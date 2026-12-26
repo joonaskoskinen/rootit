@@ -10,7 +10,7 @@ export function ServicesOverview() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Palvelut</p>
             <h2 className="mt-5 max-w-xl text-balance text-4xl font-medium leading-tight text-foreground sm:text-5xl">
-              Nettisivut ja kaikki <em className="hero-emphasis">ympärille.</em>
+              Nettisivut ja kaikki ympärille.
             </h2>
           </div>
           <p className="max-w-xs text-base leading-relaxed text-muted-foreground">
@@ -18,7 +18,7 @@ export function ServicesOverview() {
           </p>
         </div>
 
-        <div className="glass-surface mt-12 overflow-hidden rounded-3xl border">
+        <div className="mt-12 overflow-hidden rounded-3xl border border-border">
           {SERVICES.map((service) => (
             <Link
               key={service.href}

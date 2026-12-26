@@ -51,7 +51,7 @@ export function CheckList({ items, className }: { items: string[]; className?: s
 
 export function Note({ children }: { children: React.ReactNode }) {
   return (
-    <div className="glass-surface rounded-2xl border p-6 text-sm leading-relaxed text-muted-foreground sm:p-7 sm:text-base">
+    <div className="rounded-2xl border border-border bg-secondary/25 p-6 text-sm leading-relaxed text-muted-foreground sm:p-7 sm:text-base">
       {children}
     </div>
   )

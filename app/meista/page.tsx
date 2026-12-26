@@ -6,11 +6,12 @@ import { SITE_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Meistä",
   description:
-    "Sivusi.com on suomalainen sivustopalvelu: nettisivut, uudistus, SEO, GEO ja ylläpito yrityksille koko Suomeen.",
+    "Sivusi.com on suomalainen sivustopalvelu: nettisivut, uudistus, hakukoneoptimointi, tekoälyhaut ja ylläpito yrityksille koko Suomeen.",
   alternates: { canonical: "/meista" },
   openGraph: {
     title: "Meistä | Sivusi.com",
-    description: "Nettisivut, uudistus, SEO, GEO ja ylläpito yrityksille koko Suomeen.",
+    description:
+      "Nettisivut, uudistus, hakukoneoptimointi, tekoälyhaut ja ylläpito yrityksille koko Suomeen.",
     url: "/meista",
     type: "website",
     locale: "fi_FI",
@@ -23,15 +24,15 @@ const schema = [
     "@type": "AboutPage",
     name: "Meistä",
     url: `${SITE_URL}/meista`,
-    description: "Sivusi.com tekee yrityksille nettisivut, uudistaa vanhat sivut ja tarjoaa SEO-, GEO- ja ylläpitopalvelut.",
+    description:
+      "Sivusi.com tekee yrityksille nettisivut, uudistaa vanhat sivut ja tarjoaa hakukoneoptimoinnin, tekoälyhakujen näkyvyyden ja ylläpitopalvelut.",
     mainEntity: { "@id": `${SITE_URL}/#organization` },
   },
 ]
 
 const companyDetails = [
   { label: "Nimi", value: "Sivusi.com" },
-  { label: "Y-tunnus", value: "[lisää Y-tunnus]" },
-  { label: "Kotipaikka", value: "[lisää kotipaikka]" },
+  { label: "Palvelualue", value: "Koko Suomi" },
   { label: "Sähköposti", value: "joonas@sivusi.com" },
   { label: "Verkkosivu", value: "sivusi.com" },
 ]
@@ -40,11 +41,7 @@ export default function MeistaPage() {
   return (
     <PageShell
       eyebrow="Meistä"
-      title={
-        <>
-          Nettisivut, joihin voit <em className="hero-emphasis">luottaa.</em>
-        </>
-      }
+      title="Nettisivut, joihin voit luottaa."
       lead="Sivusi.com on pieni suomalainen palvelu, joka tekee yrityksille nettisivut ja pitää niistä huolta."
       crumbs={[{ label: "Meistä" }]}
       schema={schema}
@@ -52,7 +49,7 @@ export default function MeistaPage() {
       contactLead="Kerro, mitä tarvitset. Vastaan itse yhteydenottoihin."
     >
       <PageSection eyebrow="Tekijä" title="Kuka sivuston tekee">
-        <div className="glass-surface max-w-2xl rounded-3xl border p-7 sm:p-8">
+        <div className="max-w-2xl rounded-3xl border border-border bg-secondary/25 p-7 sm:p-8">
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             Sivusi.comia pyörittää Joonas. Vastaan itse sivuprojekteista, yhteydenpidosta ja ylläpidosta.
             Palvelen koko Suomessa.
@@ -69,14 +66,14 @@ export default function MeistaPage() {
         </div>
       </PageSection>
 
-      <PageSection eyebrow="Palvelut" title="Mitä teemme">
-        <div className="glass-surface max-w-2xl rounded-3xl border p-7 sm:p-8">
+      <PageSection eyebrow="Palvelut" title="Mitä teen">
+        <div className="max-w-2xl rounded-3xl border border-border bg-secondary/25 p-7 sm:p-8">
           <CheckList
             items={[
               "Uudet nettisivut yrityksille",
               "Vanhojen sivujen uudistus",
-              "SEO eli hakukoneoptimointi",
-              "GEO eli valmistelu tekoälyhakuja varten",
+              "Hakukoneoptimointi",
+              "Tekoälyhaut eli näkyvyys tekoälyn vastauksissa",
               "Verkkosivujen ylläpito",
             ]}
           />
@@ -84,7 +81,7 @@ export default function MeistaPage() {
       </PageSection>
 
       <PageSection eyebrow="Yritystiedot" title="Yhteystiedot">
-        <div className="glass-surface max-w-2xl overflow-hidden rounded-3xl border">
+        <div className="max-w-2xl overflow-hidden rounded-3xl border border-border">
           <dl>
             {companyDetails.map((detail) => (
               <div

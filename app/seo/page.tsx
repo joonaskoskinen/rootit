@@ -5,12 +5,12 @@ import { CheckList, Note, PageSection } from "@/components/page-section"
 import { SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Hakukoneoptimointi (SEO) yrityksille",
+  title: "Hakukoneoptimointi yrityksille",
   description:
-    "SEO eli hakukoneoptimointi: tekninen pohja, otsikot, metatiedot, schema.org-merkinnät, sivukartta ja robots.txt kuntoon. 99 €/kk.",
+    "Hakukoneoptimointi (SEO) yritykselle: otsikot, kuvaukset, rakenne ja tekninen pohja kuntoon, jotta hakukoneet löytävät sivusi. 99 €/kk. Ilmainen kartoitus.",
   alternates: { canonical: "/seo" },
   openGraph: {
-    title: "Hakukoneoptimointi (SEO) yrityksille | Sivusi.com",
+    title: "Hakukoneoptimointi yrityksille | Sivusi.com",
     description: "Rakennan sivustollesi teknisen pohjan, jota hakukoneiden on helppo lukea. 99 €/kk.",
     url: "/seo",
     type: "website",
@@ -22,14 +22,15 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "SEO eli hakukoneoptimointi",
+    name: "Hakukoneoptimointi (SEO)",
     serviceType: "Hakukoneoptimointi",
-    description: "Tekninen SEO: otsikot, metatiedot, schema.org-merkinnät, sivukartta ja robots.txt.",
+    description:
+      "Tekninen hakukoneoptimointi: otsikot, kuvaukset, rakenne, schema.org-merkinnät, sivukartta ja robots.txt.",
     provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "Finland" },
     offers: {
       "@type": "Offer",
-      name: "SEO",
+      name: "Hakukoneoptimointi",
       price: "99",
       priceCurrency: "EUR",
       priceSpecification: {
@@ -46,26 +47,22 @@ export default function SeoPage() {
   return (
     <PageShell
       eyebrow="Palvelu"
-      title={
-        <>
-          SEO eli <em className="hero-emphasis">hakukoneoptimointi.</em>
-        </>
-      }
+      title="Hakukoneoptimointi."
       lead="Rakennan sivustollesi pohjan, jota hakukoneiden on helppo lukea."
-      crumbs={[{ label: "SEO" }]}
+      crumbs={[{ label: "Hakukoneoptimointi" }]}
       schema={schema}
-      contactCategory="SEO"
-      contactTitle="Katsotaanko sivustosi SEO?"
+      contactCategory="Hakukoneoptimointi"
+      contactTitle="Katsotaanko sivustosi hakukonekunto?"
       contactLead="Kerro sivustosi osoite. Käyn teknisen pohjan läpi ja kerron, mitä kannattaa korjata ensin."
     >
-      <PageSection eyebrow="Sisältö" title="Mitä SEO sisältää">
-        <div className="glass-surface max-w-2xl rounded-3xl border p-7 sm:p-8">
+      <PageSection eyebrow="Sisältö" title="Mitä hakukoneoptimointi sisältää">
+        <div className="max-w-2xl rounded-3xl border border-border bg-secondary/25 p-7 sm:p-8">
           <CheckList
             items={[
-              "Title- ja meta-kuvaukset joka sivulle",
+              "Otsikot ja kuvaukset jokaiselle sivulle",
               "Looginen otsikkorakenne",
-              "schema.org-merkinnät",
-              "sitemap.xml ja robots.txt",
+              "Hakukoneiden lukema rakenne (schema.org)",
+              "Sivukartta ja robots.txt",
               "Nopeus ja mobiilinäkymä",
               "Ehdotukset sisällön parantamiseksi",
             ]}
@@ -73,7 +70,7 @@ export default function SeoPage() {
         </div>
       </PageSection>
 
-      <PageSection eyebrow="Rehellisesti" title="Mitä SEO ei takaa">
+      <PageSection eyebrow="Rehellisesti" title="Mitä hakukoneoptimointi ei takaa">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <Note>
             <p>
@@ -84,12 +81,12 @@ export default function SeoPage() {
           </Note>
           <Note>
             <p className="text-3xl font-medium tracking-tight text-foreground">99 €/kk</p>
-            <p className="mt-3">GEO 99 €/kk. Molemmat yhdessä 149 €/kk.</p>
+            <p className="mt-3">Tekoälyhaut 99 €/kk. Molemmat yhdessä 149 €/kk.</p>
             <Link
               href="/geo"
               className="mt-5 inline-flex text-sm font-medium text-primary underline-offset-4 hover:underline"
             >
-              Tutustu GEO-palveluun
+              Tutustu tekoälyhakuihin
             </Link>
           </Note>
         </div>

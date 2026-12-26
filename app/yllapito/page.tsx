@@ -2,12 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { PageShell } from "@/components/page-shell"
 import { CheckList, Note, PageSection } from "@/components/page-section"
-import { SITE_URL } from "@/lib/site"
+import { SITE_URL, VAT_NOTE } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Verkkosivujen ylläpito yrityksille",
   description:
-    "Verkkosivujen ylläpito: päivitykset, varmuuskopiot, tietoturva ja pienet muutokset. 19 €/kk. Ilmainen kartoitus 0 €.",
+    "Verkkosivujen ylläpito: päivitykset, varmuuskopiot, tietoturva ja pienet muutokset. 19 €/kk. Ilmainen kartoitus.",
   alternates: { canonical: "/yllapito" },
   openGraph: {
     title: "Verkkosivujen ylläpito yrityksille | Sivusi.com",
@@ -46,11 +46,7 @@ export default function YllapitoPage() {
   return (
     <PageShell
       eyebrow="Palvelu"
-      title={
-        <>
-          Verkkosivujen <em className="hero-emphasis">ylläpito.</em>
-        </>
-      }
+      title="Verkkosivujen ylläpito."
       lead="Huolehdin sivustostasi, jotta sinun ei tarvitse miettiä päivityksiä tai rikkoutuneita lomakkeita."
       crumbs={[{ label: "Ylläpito" }]}
       schema={schema}
@@ -59,7 +55,7 @@ export default function YllapitoPage() {
       contactLead="Kerro, millainen sivusto sinulla on ja mitä haluat, että siitä huolehditaan."
     >
       <PageSection eyebrow="Sisältö" title="Mitä ylläpitoon sisältyy">
-        <div className="glass-surface max-w-2xl rounded-3xl border p-7 sm:p-8">
+        <div className="max-w-2xl rounded-3xl border border-border bg-secondary/25 p-7 sm:p-8">
           <CheckList
             items={[
               "Ohjelmiston ja lisäosien päivitykset",
@@ -82,7 +78,7 @@ export default function YllapitoPage() {
           </Note>
           <Note>
             <p className="text-3xl font-medium tracking-tight text-foreground">19 €/kk</p>
-            <p className="mt-3">Hinnat alv 0 %.</p>
+            <p className="mt-3">{VAT_NOTE}</p>
             <Link
               href="/hinnat"
               className="mt-5 inline-flex text-sm font-medium text-primary underline-offset-4 hover:underline"

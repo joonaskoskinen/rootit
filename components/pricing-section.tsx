@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { PackageGrid, ExtrasList } from "@/components/pricing-cards"
 import { RequestReviewButton } from "@/components/request-review-button"
+import { VAT_NOTE } from "@/lib/site"
 
 export function PricingSection() {
   return (
@@ -10,7 +11,7 @@ export function PricingSection() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Paketit</p>
             <h2 className="mt-5 text-balance text-4xl font-medium leading-tight text-foreground sm:text-5xl">
-              Selkeät <em className="hero-emphasis">hinnat.</em>
+              Selkeät hinnat.
             </h2>
           </div>
           <p className="max-w-xs text-base leading-relaxed text-muted-foreground">
@@ -20,16 +21,24 @@ export function PricingSection() {
 
         <PackageGrid className="mt-12" />
 
-        <div className="glass-surface mt-5 grid gap-6 rounded-3xl border p-7 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-          <ExtrasList />
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {VAT_NOTE} Domain ja mahdolliset muut ulkopuoliset palvelut veloitetaan erikseen.
+        </p>
+
+        <div className="mt-8 grid gap-6 rounded-3xl border border-border p-7 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Muut palvelut
+            </p>
+            <ExtrasList className="mt-4" />
+          </div>
           <div className="flex flex-col items-start gap-2">
-            <RequestReviewButton label="Ilmainen kartoitus 0 €" className="w-full sm:w-auto" />
+            <RequestReviewButton className="w-full sm:w-auto" />
             <p className="text-xs text-muted-foreground">Ei sido mihinkään.</p>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">Hinnat alv 0 %.</p>
+        <div className="mt-6 flex justify-end">
           <Link
             href="/hinnat"
             className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
