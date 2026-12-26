@@ -4,7 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
 
-const BASE_URL = 'https://rootit.fi'
+const BASE_URL = 'https://sivusi.com'
 
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-konuta', display: 'swap' })
 const instrumentSerif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-konuta-serif', display: 'swap' })
@@ -29,13 +29,13 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    template: '%s | rootIT',
+    default: 'Edullinen IT-tuki pienyrityksille | Sivusi.com',
+    template: '%s | Sivusi.com',
   },
   description:
     'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
   generator: 'JK',
-  applicationName: 'rootIT',
+  applicationName: 'Sivusi.com',
   keywords: [
     'IT-tuki pienyrityksille',
     'edullinen IT-tuki',
@@ -47,22 +47,22 @@ export const metadata: Metadata = {
     'etätuki',
     'verkkosivut pienyrityksille',
   ],
-  authors: [{ name: 'Rootit' }],
-  creator: 'Rootit',
+  authors: [{ name: 'Sivusi.com' }],
+  creator: 'Sivusi.com',
   metadataBase: new URL(BASE_URL),
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'fi_FI',
     url: '/',
-    siteName: 'rootIT',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
+    siteName: 'Sivusi.com',
+    title: 'Edullinen IT-tuki pienyrityksille | Sivusi.com',
     description:
       'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
+    title: 'Edullinen IT-tuki pienyrityksille | Sivusi.com',
     description:
       'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
   },
@@ -98,11 +98,11 @@ const structuredData = {
     {
       '@type': 'ProfessionalService',
       '@id': `${BASE_URL}/#organization`,
-      name: 'Rootit',
+      name: 'Sivusi.com',
       description:
-        'Rootit tarjoaa selkeää ja helposti lähestyttävää IT-apua pienyrityksille ja yrittäjille ilman kallista IT-sopimusta.',
+        'Sivusi.com tarjoaa selkeää ja helposti lähestyttävää IT-apua pienyrityksille ja yrittäjille ilman kallista IT-sopimusta.',
       url: BASE_URL,
-      email: 'mailto:joonas@rootit.fi',
+      email: 'mailto:joonas@sivusi.com',
       areaServed: { '@type': 'Country', name: 'Finland' },
       priceRange: '€€',
       serviceType: [
@@ -118,7 +118,7 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#website`,
       url: BASE_URL,
-      name: 'Rootit',
+      name: 'Sivusi.com',
       description: 'Selkeää IT-apua pienyrityksille ilman turhaa IT-sopimusta.',
       publisher: { '@id': `${BASE_URL}/#organization` },
       inLanguage: 'fi',

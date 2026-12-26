@@ -6,7 +6,7 @@ import { Footer } from '@/components/footer'
 import { RequestReviewButton } from '@/components/request-review-button'
 import { WebsiteRepairPage } from '@/components/website-repair-page'
 
-const BASE_URL = 'https://rootit.fi'
+const BASE_URL = 'https://sivusi.com'
 
 const services = {
   'verkkosivut-pienyritykselle': {
@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = services[slug as ServiceSlug]
   if (!service) return {}
   if (slug === 'verkkosivujen-korjaus') {
-    const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Rootit'
-    const description = 'Onko verkkosivustosi rikki tai hidas? Rootit selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
+    const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Sivusi.com'
+    const description = 'Onko verkkosivustosi rikki tai hidas? Sivusi.com selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
     return {
       title: { absolute: title },
       description,
@@ -52,12 +52,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
   return {
-    title: `${service.title} | Rootit`,
+    title: `${service.title} | Sivusi.com`,
     description: service.description,
-    keywords: [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Rootit'],
+    keywords: [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Sivusi.com'],
     alternates: { canonical: `${BASE_URL}/palvelut/${slug}` },
     openGraph: {
-      title: `${service.title} | Rootit`,
+      title: `${service.title} | Sivusi.com`,
       description: service.description,
       url: `${BASE_URL}/palvelut/${slug}`,
       type: 'website',
@@ -77,7 +77,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     '@type': 'Service',
     name: service.title,
     description: service.description,
-    provider: { '@type': 'ProfessionalService', name: 'Rootit', url: BASE_URL },
+    provider: { '@type': 'ProfessionalService', name: 'Sivusi.com', url: BASE_URL },
     areaServed: { '@type': 'Country', name: 'Finland' },
     url: `${BASE_URL}/palvelut/${slug}`,
   }
@@ -92,7 +92,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <ArrowLeft className="h-4 w-4" /> Takaisin etusivulle
           </Link>
           <header className="mt-12 max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Rootit-palvelu</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Sivusi.com-palvelu</p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">{service.title}</h1>
             <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{service.intro}</p>
           </header>

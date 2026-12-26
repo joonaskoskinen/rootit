@@ -292,13 +292,13 @@ export function ArticlesContent() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "Artikkelit | Rootit",
+            name: "Artikkelit | Sivusi.com",
             description: "Käytännön neuvoja verkkosivun toimivuuteen, nopeuteen ja siihen, että sivu tuo yhteydenottoja.",
-            url: "https://rootit.fi/artikkelit",
+            url: "https://sivusi.com/artikkelit",
             publisher: {
               "@type": "Organization",
-              name: "Rootit",
-              url: "https://rootit.fi"
+              name: "Sivusi.com",
+              url: "https://sivusi.com"
             },
             mainEntity: {
               "@type": "ItemList",

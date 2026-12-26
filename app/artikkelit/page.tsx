@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { ArticlesContent } from "@/components/articles-content"
 
 export const metadata: Metadata = {
-  title: "Artikkelit | Rootit - Käytännön neuvoja verkkosivuihin",
+  title: "Artikkelit | Sivusi.com - Käytännön neuvoja verkkosivuihin",
   description: "Ajankohtaisia vinkkejä ja oppaita verkkosivun toimivuuteen: WordPress-ongelmat, latausnopeus, domain, DNS, tietoturva ja se, miksi sivu ei tuo yhteydenottoja.",
   keywords: [
     "verkkosivujen vinkit",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     "verkkosivun konversio",
   ],
   openGraph: {
-    title: "Artikkelit | Rootit",
+    title: "Artikkelit | Sivusi.com",
     description: "Käytännön neuvoja verkkosivun toimivuuteen. WordPress, latausnopeus, domain, tietoturva ja konversio.",
     type: "website",
     locale: "fi_FI",
   },
   alternates: {
-    canonical: "https://rootit.fi/artikkelit",
+    canonical: "https://sivusi.com/artikkelit",
   },
 }
 

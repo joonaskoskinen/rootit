@@ -22,7 +22,7 @@ const steps = [
 
 export function WebsiteRepairPage() {
   return (
-    <div className="rootit-page flex min-h-screen flex-col">
+    <div className="sivusi-page flex min-h-screen flex-col">
       <Header contactHref="#kartoitus" />
       <main className="flex-1">
         <section className="mx-auto max-w-6xl px-5 pb-20 pt-12 sm:pb-28 sm:pt-20 lg:px-8">

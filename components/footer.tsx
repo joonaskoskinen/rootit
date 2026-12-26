@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
-            <svg viewBox="0 0 120 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="rootIT">
+            <svg viewBox="0 0 128 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="Sivusi.com">
               <circle cx="10" cy="16" r="4" fill="currentColor" opacity="0.9" />
               <circle cx="22" cy="8" r="3" fill="currentColor" opacity="0.7" />
               <circle cx="22" cy="24" r="3" fill="currentColor" opacity="0.7" />
@@ -24,7 +24,7 @@ export function Footer() {
                 fill="currentColor"
                 letterSpacing="-0.02em"
               >
-                root<tspan fontWeight="700" fill="url(#footerLogoGradient)">IT</tspan>
+                Sivusi<tspan fontWeight="700" fill="url(#footerLogoGradient)">.com</tspan>
               </text>
               <defs>
                 <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -42,22 +42,22 @@ export function Footer() {
           <div className="flex flex-col gap-3 text-sm">
             <span className="font-medium text-foreground">Yhteys</span>
             <a
-              href="mailto:joonas@rootit.fi"
+              href="mailto:joonas@sivusi.com"
               className="text-muted-foreground transition-colors hover:text-foreground"
             >
-              joonas@rootit.fi
+              joonas@sivusi.com
             </a>
             <a
-              href="https://rootit.fi"
+              href="https://sivusi.com"
               className="text-muted-foreground transition-colors hover:text-foreground"
             >
-              rootit.fi
+              sivusi.com
             </a>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} rootIT</p>
+          <p>© {year} Sivusi.com</p>
           <div className="flex gap-5">
             <Link href="/tietosuoja" className="transition-colors hover:text-foreground">
               Tietosuojaseloste

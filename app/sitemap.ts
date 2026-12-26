@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://rootit.fi'
+  const baseUrl = 'https://sivusi.com'
 
   const articles = [
     'wordpress-ei-toimi',

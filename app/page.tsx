@@ -8,7 +8,7 @@ import { Footer } from "@/components/footer"
 
 export default function Home(): React.JSX.Element {
   return (
-    <div className="rootit-page min-h-screen">
+    <div className="sivusi-page min-h-screen">
       <div>
       <Header />
       <main>

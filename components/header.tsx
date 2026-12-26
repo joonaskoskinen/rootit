@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 function Wordmark() {
   return (
-    <svg viewBox="0 0 120 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="rootIT">
+    <svg viewBox="0 0 128 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="Sivusi.com">
       {/* Root/node icon — connected nodes suggesting foundations */}
       <circle cx="10" cy="16" r="4" fill="currentColor" opacity="0.9" />
       <circle cx="22" cy="8" r="3" fill="currentColor" opacity="0.7" />
@@ -25,7 +25,7 @@ function Wordmark() {
         fill="currentColor"
         letterSpacing="-0.02em"
       >
-        root<tspan fontWeight="700" fill="url(#logoGradient)">IT</tspan>
+        Sivusi<tspan fontWeight="700" fill="url(#logoGradient)">.com</tspan>
       </text>
       <defs>
         <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -64,7 +64,7 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
-        <Link href="/" className="flex items-center" aria-label="Rootit etusivu">
+        <Link href="/" className="flex items-center" aria-label="Sivusi.com etusivu">
           <Wordmark />
         </Link>
 

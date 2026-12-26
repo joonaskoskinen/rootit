@@ -13,8 +13,8 @@ export function ArticleSchema({ title, description, url }: ArticleSchemaProps) {
     url,
     publisher: {
       "@type": "Organization",
-      name: "Rootit",
-      url: "https://rootit.fi",
+      name: "Sivusi.com",
+      url: "https://sivusi.com",
     },
     inLanguage: "fi-FI",
   }

@@ -171,11 +171,11 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
               <div className="relative flex flex-1 flex-col overflow-hidden px-5">
                   <div className="flex flex-1 flex-col justify-center px-1 pt-4">
                     <div className="phone-content-reveal mb-3 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                      rootIT
+                      Sivusi.com
                     </div>
                     <div className="phone-card-breathe rounded-2xl border border-white/10 bg-white/[0.06] p-4 shadow-lg">
                       <div className="flex items-center justify-between text-[8px] text-white/60">
-                        <span className="font-semibold">rootIT tuki</span>
+                        <span className="font-semibold">Sivusi.com tuki</span>
                         <span className="text-primary">IT-apu</span>
                       </div>
                       <div className="mt-3 rounded-xl bg-primary/15 p-3">

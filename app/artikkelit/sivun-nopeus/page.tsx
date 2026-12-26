@@ -7,17 +7,17 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin | Rootit",
+  title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin | Sivusi.com",
   description: "Hidas verkkosivu karkottaa kävijöitä ennen kuin he näkevät sisältöä. Katso yleisimmät syyt hitauteen ja mistä kannattaa aloittaa korjaus.",
   keywords: ["sivusto hidas", "latausnopeus", "verkkosivun nopeus", "sivu latautuu hitaasti", "Core Web Vitals", "kuvien optimointi"],
   alternates: {
-    canonical: "https://rootit.fi/artikkelit/sivun-nopeus",
+    canonical: "https://sivusi.com/artikkelit/sivun-nopeus",
   },
   openGraph: {
     title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin",
     description: "Hidas verkkosivu karkottaa kävijöitä ennen kuin he näkevät sisältöä. Katso yleisimmät syyt hitauteen ja mistä kannattaa aloittaa korjaus.",
-    url: "https://rootit.fi/artikkelit/sivun-nopeus",
-    siteName: "Rootit",
+    url: "https://sivusi.com/artikkelit/sivun-nopeus",
+    siteName: "Sivusi.com",
     locale: "fi_FI",
     type: "article",
   },
@@ -29,7 +29,7 @@ export default function SivunNopeusPage() {
       <ArticleSchema
         title="Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin"
         description="Hidas verkkosivu karkottaa kävijöitä ennen kuin he näkevät sisältöä. Katso yleisimmät syyt hitauteen ja mistä kannattaa aloittaa korjaus."
-        url="https://rootit.fi/artikkelit/sivun-nopeus"
+        url="https://sivusi.com/artikkelit/sivun-nopeus"
       />
       <Header />
       <main className="flex-1">

@@ -3,8 +3,8 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Tietosuojaseloste – Rootit",
-  description: "Rootitin tietosuojaseloste: mitä tietoja kerätään, mihin niitä käytetään ja miten voit käyttää oikeuksiasi.",
+  title: "Tietosuojaseloste – Sivusi.com",
+  description: "Sivusi.comin tietosuojaseloste: mitä tietoja kerätään, mihin niitä käytetään ja miten voit käyttää oikeuksiasi.",
   robots: { index: true, follow: true },
 }
 
@@ -26,7 +26,7 @@ export default function TietosuojaPage() {
       </h1>
       <p className="mt-3 text-sm text-muted-foreground">Päivitetty {lastUpdated}</p>
       <p className="mt-5 leading-relaxed text-muted-foreground">
-        Tässä selosteessa kerromme, mitä henkilötietoja Rootit kerää, mihin niitä käytetään,
+        Tässä selosteessa kerromme, mitä henkilötietoja Sivusi.com kerää, mihin niitä käytetään,
         kuinka kauan niitä säilytetään ja mitä oikeuksia sinulla on. Käsittelemme tietoja
         EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti.
       </p>
@@ -35,14 +35,14 @@ export default function TietosuojaPage() {
         <section>
           <h2 className="text-base font-semibold text-foreground">1. Rekisterinpitäjä</h2>
           <p className="mt-2">
-            Rootit
+            Sivusi.com
             <br />
             Sähköposti:{" "}
-            <a href="mailto:joonas@rootit.fi" className="text-primary hover:underline">
-              joonas@rootit.fi
+            <a href="mailto:joonas@sivusi.com" className="text-primary hover:underline">
+              joonas@sivusi.com
             </a>
             <br />
-            Verkkosivu: rootit.fi
+            Verkkosivu: sivusi.com
           </p>
           <p className="mt-2">
             Tietosuojaa koskevissa kysymyksissä voit olla yhteydessä yllä olevaan
@@ -142,8 +142,8 @@ export default function TietosuojaPage() {
           </ul>
           <p className="mt-3">
             Voit käyttää oikeuksiasi ottamalla yhteyttä osoitteeseen{" "}
-            <a href="mailto:joonas@rootit.fi" className="text-primary hover:underline">
-              joonas@rootit.fi
+            <a href="mailto:joonas@sivusi.com" className="text-primary hover:underline">
+              joonas@sivusi.com
             </a>
             . Jos katsot, että tietojasi käsitellään lainvastaisesti, voit tehdä valituksen
             tietosuojavaltuutetun toimistolle (tietosuoja.fi).

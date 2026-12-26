@@ -17,7 +17,7 @@ export function FaqSection() {
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">Vastauksia palvelusta ja hinnoittelusta.</p>
             <div className="glass-surface mt-8 w-full max-w-sm rounded-2xl border p-6">
               <p className="text-sm text-muted-foreground">Jäikö jokin mietityttämään?</p>
-              <a className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline" href="mailto:joonas@rootit.fi">Kysy suoraan <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+              <a className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline" href="mailto:joonas@sivusi.com">Kysy suoraan <ArrowUpRight className="size-4" aria-hidden="true" /></a>
             </div>
           </div>
           <div className="glass-surface rounded-3xl border px-5 py-2 sm:px-8">
