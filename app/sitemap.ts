@@ -1,46 +1,37 @@
-import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next"
+import { SITE } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://rootit.fi'
+  const baseUrl = SITE.url
+  const lastModified = new Date()
 
-  const articles = [
-    'wordpress-ei-toimi',
-    'sivun-nopeus',
-    'domain-ja-dns',
-    'verkkosivujen-tietoturva',
-    'sivu-ei-tuo-yhteydenottoja',
+  const servicePages = [
+    { path: "/nettisivut", priority: 0.9 },
+    { path: "/sivujen-uudistus", priority: 0.9 },
+    { path: "/seo", priority: 0.9 },
+    { path: "/geo", priority: 0.9 },
+    { path: "/yllapito", priority: 0.9 },
+  ]
+
+  const otherPages = [
+    { path: "/hinnat", priority: 0.8 },
+    { path: "/meista", priority: 0.5 },
+    { path: "/yhteystiedot", priority: 0.6 },
+    { path: "/tietosuojaseloste", priority: 0.2 },
   ]
 
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      lastModified,
+      changeFrequency: "weekly",
       priority: 1,
     },
-    ...['verkkosivut-pienyritykselle', 'verkkosivujen-yllapito', 'verkkosivujen-korjaus'].map((slug) => ({
-      url: `${baseUrl}/palvelut/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
+    ...[...servicePages, ...otherPages].map((page) => ({
+      url: `${baseUrl}${page.path}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: page.priority,
     })),
-    {
-      url: `${baseUrl}/artikkelit`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    ...articles.map((slug) => ({
-      url: `${baseUrl}/artikkelit/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
-    {
-      url: `${baseUrl}/tietosuoja`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ] 
+  ]
 }

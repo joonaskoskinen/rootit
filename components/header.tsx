@@ -1,53 +1,18 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
-import { RequestReviewButton, openReviewForm } from "@/components/request-review-button"
+import { Brand } from "@/components/brand"
+import { KartoitusButton } from "@/components/kartoitus-button"
+import { CTA_LABEL, CTA_SHORT_LABEL, MAIN_NAV } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-function Wordmark() {
-  return (
-    <svg viewBox="0 0 120 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="rootIT">
-      {/* Root/node icon — connected nodes suggesting foundations */}
-      <circle cx="10" cy="16" r="4" fill="currentColor" opacity="0.9" />
-      <circle cx="22" cy="8" r="3" fill="currentColor" opacity="0.7" />
-      <circle cx="22" cy="24" r="3" fill="currentColor" opacity="0.7" />
-      <path d="M13 14 L19 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M13 18 L19 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M22 11 L22 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-      <text
-        x="32"
-        y="22"
-        fontFamily="var(--font-sans), system-ui"
-        fontSize="18"
-        fontWeight="600"
-        fill="currentColor"
-        letterSpacing="-0.02em"
-      >
-        root<tspan fontWeight="700" fill="url(#logoGradient)">IT</tspan>
-      </text>
-      <defs>
-        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="oklch(0.76 0.13 178)" />
-          <stop offset="100%" stopColor="oklch(0.72 0.16 300)" />
-        </linearGradient>
-      </defs>
-    </svg>
-  )
-}
-
-const NAV = [
-  { href: "/#palvelut", label: "IT-tuki" },
-  { href: "/#verkkosivut", label: "Verkkosivut" },
-  { href: "/#hinnoittelu", label: "Hinnoittelu" },
-  { href: "/#miten-toimii", label: "Näin toimii" },
-  { href: "/#ukk", label: "UKK" },
-]
-
-export function Header({ contactHref }: { contactHref?: string } = {}) {
+export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8)
@@ -56,78 +21,92 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
+
   return (
     <header
       className={cn(
-        "glass-surface sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-2rem)] max-w-[1280px] rounded-[19px] border transition-colors duration-300",
-        isScrolled && "shadow-xl",
+        "sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300",
+        isScrolled ? "border-border bg-background/95" : "border-transparent bg-background/70",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
-        <Link href="/" className="flex items-center" aria-label="Rootit etusivu">
-          <Wordmark />
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 lg:h-[72px] lg:px-8">
+        <Link
+          href="/"
+          className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Brand />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Päänavigaatio">
-          {NAV.map((item) => (
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Päänavigaatio">
+          {MAIN_NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={cn(
+                "text-sm transition-colors hover:text-foreground",
+                pathname === item.href ? "font-medium text-foreground" : "text-muted-foreground",
+              )}
             >
-              {item.label}
+              {item.short ?? item.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          {contactHref ? (
-            <a href={contactHref} className="glass-primary hidden rounded-lg px-4 py-2 text-sm font-semibold md:inline-flex">Pyydä IT-apua</a>
-          ) : (
-            <RequestReviewButton withArrow={false} className="hidden !px-4 !py-2 md:inline-flex" />
-          )}
+          <KartoitusButton
+            label={CTA_SHORT_LABEL}
+            withArrow={false}
+            size="sm"
+            className="hidden lg:inline-flex"
+          />
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Valikko"
+            aria-label={menuOpen ? "Sulje valikko" : "Avaa valikko"}
             aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground/40 lg:hidden"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="border-t border-border bg-background lg:hidden">
           <nav
             className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4"
             aria-label="Mobiilinavigaatio"
           >
-            {NAV.map((item) => (
+            {MAIN_NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-base text-foreground transition-colors hover:bg-secondary"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={cn(
+                  "rounded-lg px-3 py-3 text-base transition-colors hover:bg-secondary",
+                  pathname === item.href ? "font-medium text-foreground" : "text-muted-foreground",
+                )}
               >
                 {item.label}
               </Link>
             ))}
-            {contactHref ? (
-              <a href={contactHref} onClick={() => setMenuOpen(false)} className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground">Pyydä IT-apua</a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  openReviewForm()
-                }}
-                className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
-              >
-                Pyydä IT-apua
-              </button>
-            )}
+            <Link
+              href="/yhteystiedot"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-lg px-3 py-3 text-base text-muted-foreground transition-colors hover:bg-secondary"
+            >
+              Yhteystiedot
+            </Link>
+            <KartoitusButton
+              label={CTA_LABEL}
+              className="mt-2 w-full"
+              onClick={() => setMenuOpen(false)}
+            />
           </nav>
         </div>
       )}

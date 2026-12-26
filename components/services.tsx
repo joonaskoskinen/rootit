@@ -1,75 +1,110 @@
 import Link from "next/link"
-import { ArrowRight, Globe, Laptop, Mail } from "lucide-react"
-import { RequestReviewButton } from "@/components/request-review-button"
+import { ArrowRight, ArrowUpRight, PanelsTopLeft, RefreshCw, Search, Sparkles, Wrench } from "lucide-react"
+import { KartoitusButton } from "@/components/kartoitus-button"
+import { CTA_SHORT_LABEL } from "@/lib/site"
 
-const services = [
+const SERVICES = [
   {
-    icon: Laptop,
-    title: "Arjen IT-tuki",
-    description: "Apua tietokoneen, ohjelmien ja laitteiden ongelmiin, juuri silloin kun sitä tarvitset.",
-    details: ["Windows", "Ohjelmat", "Laitteet"],
+    icon: PanelsTopLeft,
+    title: "Nettisivut",
+    description: "Nopeat ja selkeät sivut, jotka ohjaavat yhteydenottoihin.",
+    price: "alkaen 149 €",
+    href: "/nettisivut",
   },
   {
-    icon: Mail,
-    title: "Microsoft 365",
-    description: "Sähköposti, Outlook, Teams ja käyttäjätunnukset toimimaan sujuvasti.",
-    details: ["Outlook", "Teams", "OneDrive"],
+    icon: RefreshCw,
+    title: "Sivujen uudistus",
+    description: "Vanhat sivut nykyaikaisiksi: ilme, rakenne ja nopeus.",
+    price: "alkaen 299 €",
+    href: "/sivujen-uudistus",
   },
   {
-    icon: Globe,
-    title: "Verkkosivut",
-    description: "Selkeät verkkosivut, jotka kertovat yrityksestäsi ja palvelevat asiakkaitasi.",
-    details: ["Uudet sivut", "Uudistukset"],
-    id: "verkkosivut",
+    icon: Search,
+    title: "SEO",
+    description: "Löydyt Googlesta, kun asiakas etsii.",
+    price: "99 €/kk",
+    href: "/seo",
+  },
+  {
+    icon: Sparkles,
+    title: "GEO",
+    description: "Näkyvyys tekoälyn vastauksissa.",
+    price: "99 €/kk",
+    href: "/geo",
+  },
+  {
+    icon: Wrench,
+    title: "Ylläpito",
+    description: "Hosting, päivitykset ja pienet muutokset hoidettuna.",
+    price: "19 €/kk",
+    href: "/yllapito",
   },
 ]
 
 export function Services() {
   return (
     <section id="palvelut" className="scroll-mt-24 border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24 lg:px-8 lg:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-          <div className="max-w-3xl">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"><span className="size-2 rounded-full bg-primary" aria-hidden="true" />Palvelut</p>
-            <h2 className="mt-5 text-balance text-4xl font-medium leading-[1.08] text-foreground sm:text-5xl lg:text-6xl">Missä voin <em className="hero-emphasis">auttaa?</em></h2>
+          <div>
+            <p className="eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true" />
+              Palvelut
+            </p>
+            <h2 className="mt-5 max-w-2xl text-balance text-4xl font-semibold leading-[1.02] text-foreground sm:text-5xl lg:text-[3.5rem]">
+              Kaikki mitä sivustosi <em className="hero-emphasis">tarvitsee.</em>
+            </h2>
           </div>
-          <p className="max-w-xs text-base leading-relaxed text-muted-foreground">Apua tietokoneisiin, Microsoft 365:een ja yrityksesi verkkosivuihin.</p>
+          <p className="max-w-xs text-base leading-relaxed text-muted-foreground">
+            Suunnittelu, toteutus ja näkyvyys — yhdestä paikasta.
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {services.map(({ icon: Icon, title, description, details, id }) => (
-            <article key={title} id={id} className="glass-surface service-card group flex min-h-72 scroll-mt-24 flex-col rounded-2xl border p-7 sm:p-8">
-              <div className="flex size-12 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Icon className="size-5" strokeWidth={1.6} aria-hidden="true" /></div>
-              <h3 className="mt-10 text-2xl font-medium text-card-foreground">{title}</h3>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p>
-              <div className="mt-auto flex flex-wrap gap-2 pt-8">{details.map((detail) => <span key={detail} className="rounded-full border border-border bg-background/30 px-3 py-1 text-xs text-muted-foreground">{detail}</span>)}</div>
-              {id === "verkkosivut" && <Link href="/palvelut/verkkosivujen-korjaus" className="mt-6 inline-flex items-center gap-2 self-start text-sm font-medium text-accent hover:underline">Verkkosivujen korjaus <ArrowRight className="size-4" aria-hidden="true" /></Link>}
-            </article>
+        <ul className="mt-12 border-t border-foreground/15">
+          {SERVICES.map(({ icon: Icon, title, description, price, href }) => (
+            <li key={title} className="border-b border-foreground/15">
+              <Link
+                href={href}
+                className="group grid items-center gap-2 py-6 focus-visible:outline-none md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.35fr)_auto_auto] md:gap-8 md:py-7"
+              >
+                <span className="flex items-center gap-4">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Icon className="size-5" strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <span className="font-display text-2xl font-semibold tracking-[-0.02em] text-foreground">
+                    {title}
+                  </span>
+                </span>
+                <span className="pl-14 text-[0.95rem] leading-relaxed text-muted-foreground md:pl-0">
+                  {description}
+                </span>
+                <span className="pl-14 text-sm font-semibold tabular-nums text-foreground md:pl-0 md:text-right">
+                  {price}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="hidden size-9 items-center justify-center rounded-full border border-border text-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground md:flex"
+                >
+                  <ArrowUpRight className="size-4" />
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div id="hinnoittelu" className="glass-surface mt-16 scroll-mt-24 overflow-hidden rounded-3xl border p-7 sm:p-10 lg:mt-24 lg:p-12">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <div className="max-w-md">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Hinnoittelu</p>
-              <h2 className="mt-4 text-balance text-3xl font-medium leading-tight text-foreground sm:text-4xl">Mitä apu <em className="hero-emphasis">maksaa?</em></h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">Kerron hinnan tai hinta-arvion ennen työn aloittamista. Voit pyytää apua myös yksittäiseen ongelmaan ilman kuukausisopimusta.</p>
-              <RequestReviewButton label="Kysy lisää" variant="outline" className="mt-6" />
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:w-1/2">
-              <div className="flex flex-1 flex-col rounded-2xl border border-border bg-background/40 p-5 sm:p-6">
-                <p className="text-sm text-muted-foreground">Yksittäinen etätuki</p>
-                <p className="mt-4 text-4xl font-medium tracking-tight text-foreground">15 €</p>
-                <p className="mt-1 text-sm text-muted-foreground">/ 15 min + alv</p>
-              </div>
-              <div className="flex flex-1 flex-col rounded-2xl border border-primary/25 bg-primary/10 p-5 sm:p-6">
-                <p className="text-sm text-muted-foreground">Jatkuva perustason tuki</p>
-                <p className="mt-4 text-4xl font-medium tracking-tight text-accent">29 €</p>
-                <p className="mt-1 text-sm text-muted-foreground">/ kk + alv alkaen</p>
-              </div>
-            </div>
+        <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground">
+            Et tiedä, mitä tarvitset? Se selviää ilmaisessa kartoituksessa.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link
+              href="/hinnat"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+            >
+              Kaikki hinnat <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <KartoitusButton label={CTA_SHORT_LABEL} size="sm" />
           </div>
-          <p className="mt-8 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">Jatkuvan tuen sisällöstä sovitaan erikseen, eikä se sisällä rajatonta tukea.</p>
         </div>
       </div>
     </section>

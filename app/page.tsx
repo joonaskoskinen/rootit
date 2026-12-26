@@ -1,25 +1,25 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { Services } from "@/components/services"
-import { BeforeAfter } from "@/components/before-after"
+import { WhySivusi } from "@/components/why-sivusi"
+import { ProcessSection } from "@/components/process-section"
 import { FaqSection } from "@/components/faq-section"
 import { FinalCta } from "@/components/final-cta"
 import { Footer } from "@/components/footer"
 
 export default function Home(): React.JSX.Element {
   return (
-    <div className="rootit-page min-h-screen">
-      <div>
+    <div className="sivusi-page flex min-h-screen flex-col">
       <Header />
-      <main>
+      <main className="flex-1">
         <Hero />
         <Services />
-        <BeforeAfter />
+        <WhySivusi />
+        <ProcessSection />
         <FaqSection />
         <FinalCta />
       </main>
       <Footer />
-      </div>
     </div>
   )
 }

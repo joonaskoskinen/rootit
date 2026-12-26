@@ -1,68 +1,69 @@
 import Link from "next/link"
+import { Brand } from "@/components/brand"
+import { COMPANY_NAV, SERVICES_NAV, SITE } from "@/lib/site"
 
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-border bg-background" role="contentinfo">
-      <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8">
+    <footer className="border-t border-border bg-background text-paper" role="contentinfo">
+      <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
-            <svg viewBox="0 0 120 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="rootIT">
-              <circle cx="10" cy="16" r="4" fill="currentColor" opacity="0.9" />
-              <circle cx="22" cy="8" r="3" fill="currentColor" opacity="0.7" />
-              <circle cx="22" cy="24" r="3" fill="currentColor" opacity="0.7" />
-              <path d="M13 14 L19 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M13 18 L19 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M22 11 L22 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-              <text
-                x="32"
-                y="22"
-                fontFamily="var(--font-sans), system-ui"
-                fontSize="18"
-                fontWeight="600"
-                fill="currentColor"
-                letterSpacing="-0.02em"
-              >
-                root<tspan fontWeight="700" fill="url(#footerLogoGradient)">IT</tspan>
-              </text>
-              <defs>
-                <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="oklch(0.76 0.13 178)" />
-                  <stop offset="100%" stopColor="oklch(0.72 0.16 300)" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              IT-apua pienyrityksille tietokoneiden, sähköpostin, Microsoft 365:n ja ohjelmien kanssa.
+            <Brand className="text-paper" />
+            <p className="mt-4 text-sm leading-relaxed text-paper/60">
+              Nettisivut, sivujen uudistus, SEO, GEO ja ylläpito. Sivut, jotka tekevät työnsä.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">Palvelen koko Suomessa etänä.</p>
           </div>
 
-          <div className="flex flex-col gap-3 text-sm">
-            <span className="font-medium text-foreground">Yhteys</span>
-            <a
-              href="mailto:joonas@rootit.fi"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              joonas@rootit.fi
-            </a>
-            <a
-              href="https://rootit.fi"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              rootit.fi
-            </a>
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            <div className="flex flex-col gap-3 text-sm">
+              <span className="font-medium text-paper">Palvelut</span>
+              {SERVICES_NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-paper/60 transition-colors hover:text-paper"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-3 text-sm">
+              <span className="font-medium text-paper">Sivusto</span>
+              {COMPANY_NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-paper/60 transition-colors hover:text-paper"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-3 text-sm">
+              <span className="font-medium text-paper">Yhteys</span>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="text-paper/60 transition-colors hover:text-paper"
+              >
+                {SITE.email}
+              </a>
+              <Link
+                href="/#kartoitus"
+                className="text-paper/60 transition-colors hover:text-paper"
+              >
+                Ilmainen kartoitus
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} rootIT</p>
-          <div className="flex gap-5">
-            <Link href="/tietosuoja" className="transition-colors hover:text-foreground">
-              Tietosuojaseloste
-            </Link>
-          </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-paper/10 pt-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} Sivusi.com</p>
+          <p>Ilmainen kartoitus 0 €, ei sido mihinkään.</p>
         </div>
       </div>
     </footer>
