@@ -1,42 +1,76 @@
 import { ImageResponse } from "next/og"
+import { SITE } from "@/lib/site"
 
-export const alt = "rootIT – verkkosivut, jotka kasvavat mukana"
+export const alt = "Sivusi.com – nettisivut, SEO ja GEO pk-yrityksille"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-export default function OpenGraphImage() {
+export default function OpengraphImage() {
   return new ImageResponse(
-    <div
-      style={{
-        height: "100%",
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: "72px 80px",
-        background: "radial-gradient(circle at 0% 0%, rgba(114, 228, 203, 0.16), transparent 34%), #05080f",
-        color: "#f4f7fb",
-        fontFamily: "sans-serif",
-      }}
-    >
-      <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>
-        <span>root</span><span style={{ color: "#72e4cb" }}>IT</span>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 900 }}>
-        <div style={{ display: "flex", fontSize: 64, lineHeight: 1.08, fontWeight: 700 }}>
-          Verkkosivut, jotka kasvavat mukana.
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "72px",
+          background: "linear-gradient(135deg, #0b1416 0%, #101b1f 55%, #141a2b 100%)",
+          color: "#eef6f5",
+          fontFamily: "sans-serif",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div
+            style={{
+              width: 20,
+              height: 20,
+              borderRadius: 999,
+              background: "#3dd6c7",
+              boxShadow: "0 0 24px rgba(61,214,199,0.7)",
+            }}
+          />
+          <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: -0.5 }}>Sivusi.com</div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#aeb8c8" }}>
-          Ylläpito ja pienet muutokset samassa palvelussa.
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div
+            style={{
+              fontSize: 76,
+              fontWeight: 500,
+              lineHeight: 1.05,
+              letterSpacing: -2,
+              maxWidth: 960,
+            }}
+          >
+            Nettisivut, jotka tekevät työnsä.
+          </div>
+          <div style={{ fontSize: 32, color: "#a7bcba", maxWidth: 900 }}>
+            Nettisivut, sivujen uudistus, SEO ja GEO pk-yrityksille.
+          </div>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              padding: "14px 26px",
+              borderRadius: 14,
+              border: "1px solid rgba(157,241,231,0.4)",
+              background: "rgba(61,214,199,0.14)",
+              fontSize: 28,
+              fontWeight: 600,
+              color: "#9df1e7",
+            }}
+          >
+            Ilmainen kartoitus 0 €
+          </div>
+          <div style={{ fontSize: 26, color: "#a7bcba" }}>{SITE.url.replace("https://", "")}</div>
         </div>
       </div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", fontSize: 22, color: "#72e4cb" }}>rootit.fi</div>
-        <div style={{ display: "flex", borderRadius: 12, padding: "16px 24px", background: "#f7b49b", color: "#241711", fontSize: 22, fontWeight: 700 }}>
-          Pyydä ilmainen sivustoarvio
-        </div>
-      </div>
-    </div>,
-    { ...size },
+    ),
+    size,
   )
 }

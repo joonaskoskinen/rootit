@@ -1,70 +1,76 @@
-import type { Metadata, Viewport } from 'next'
-import { Caveat, DM_Sans, Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import { LanguageProvider } from '@/lib/language-context'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Caveat, DM_Sans, Instrument_Serif, Inter, Space_Grotesk } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import { SITE } from "@/lib/site"
+import "./globals.css"
 
-const BASE_URL = 'https://rootit.fi'
+const BASE_URL = SITE.url
 
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-konuta', display: 'swap' })
-const instrumentSerif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-konuta-serif', display: 'swap' })
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-konuta", display: "swap" })
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-konuta-serif",
+  display: "swap",
+})
 
 const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 })
 
 const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-heading',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
 })
 
 const caveat = Caveat({
-  subsets: ['latin'],
-  variable: '--font-handwriting',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-handwriting",
+  display: "swap",
 })
+
+const defaultTitle = "Nettisivut, SEO ja GEO pk-yrityksille | Sivusi.com"
 
 export const metadata: Metadata = {
   title: {
-    default: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    template: '%s | rootIT',
+    default: defaultTitle,
+    template: "%s | Sivusi.com",
   },
-  description:
-    'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
-  generator: 'JK',
-  applicationName: 'rootIT',
+  description: SITE.description,
+  applicationName: SITE.name,
   keywords: [
-    'IT-tuki pienyrityksille',
-    'edullinen IT-tuki',
-    'IT-apu yrittäjälle',
-    'Microsoft 365 -apu',
-    'Outlook-apu',
-    'sähköpostiongelmat',
-    'Windows-tuki',
-    'etätuki',
-    'verkkosivut pienyrityksille',
+    "nettisivut pk-yrityksille",
+    "nettisivujen suunnittelu",
+    "sivujen uudistus",
+    "hakukoneoptimointi",
+    "SEO",
+    "GEO",
+    "generative engine optimization",
+    "tekoälynäkyvyys",
+    "nettisivujen ylläpito",
+    "ilmainen kartoitus",
   ],
-  authors: [{ name: 'Rootit' }],
-  creator: 'Rootit',
+  authors: [{ name: SITE.name, url: BASE_URL }],
+  creator: SITE.name,
+  publisher: SITE.name,
   metadataBase: new URL(BASE_URL),
-  alternates: { canonical: '/' },
+  alternates: { canonical: "/" },
   openGraph: {
-    type: 'website',
-    locale: 'fi_FI',
-    url: '/',
-    siteName: 'rootIT',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+    type: "website",
+    locale: "fi_FI",
+    url: "/",
+    siteName: SITE.name,
+    title: defaultTitle,
+    description: SITE.description,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: SITE.description,
   },
   robots: {
     index: true,
@@ -72,56 +78,59 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-    apple: '/icon.svg',
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: "/icon.svg",
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#080d0f',
-  width: 'device-width',
+  themeColor: "#080d0f",
+  width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  viewportFit: 'cover',
+  viewportFit: "cover",
 }
 
 const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      '@type': 'ProfessionalService',
-      '@id': `${BASE_URL}/#organization`,
-      name: 'Rootit',
-      description:
-        'Rootit tarjoaa selkeää ja helposti lähestyttävää IT-apua pienyrityksille ja yrittäjille ilman kallista IT-sopimusta.',
+      "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
+      name: SITE.name,
+      alternateName: SITE.shortName,
+      description: SITE.description,
       url: BASE_URL,
-      email: 'mailto:joonas@rootit.fi',
-      areaServed: { '@type': 'Country', name: 'Finland' },
-      priceRange: '€€',
-      serviceType: [
-        'IT-tuki pienyrityksille',
-        'Microsoft 365 -apu',
-        'Sähköposti- ja Outlook-apu',
-        'Windows-tuki',
-        'Verkkosivujen toteutus',
+      email: SITE.email,
+      logo: {
+        "@type": "ImageObject",
+        url: `${BASE_URL}/icon.svg`,
+      },
+      areaServed: { "@type": "Country", name: "Finland" },
+      knowsLanguage: ["fi"],
+      knowsAbout: [
+        "Nettisivujen suunnittelu",
+        "Nettisivujen uudistus",
+        "Hakukoneoptimointi (SEO)",
+        "Generative Engine Optimization (GEO)",
+        "Nettisivujen ylläpito",
       ],
-      knowsLanguage: ['fi'],
     },
     {
-      '@type': 'WebSite',
-      '@id': `${BASE_URL}/#website`,
+      "@type": "WebSite",
+      "@id": `${BASE_URL}/#website`,
       url: BASE_URL,
-      name: 'Rootit',
-      description: 'Selkeää IT-apua pienyrityksille ilman turhaa IT-sopimusta.',
-      publisher: { '@id': `${BASE_URL}/#organization` },
-      inLanguage: 'fi',
+      name: SITE.name,
+      description: SITE.description,
+      publisher: { "@id": `${BASE_URL}/#organization` },
+      inLanguage: "fi",
     },
   ],
 }
@@ -139,8 +148,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} ${dmSans.variable} ${instrumentSerif.variable} font-sans`}>
-        <LanguageProvider>{children}</LanguageProvider>
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} ${dmSans.variable} ${instrumentSerif.variable} font-sans`}
+      >
+        {children}
         <Analytics />
       </body>
     </html>
