@@ -1,32 +1,35 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "Tietosuojaseloste – Rootit",
-  description: "Rootitin tietosuojaseloste: mitä tietoja kerätään, mihin niitä käytetään ja miten voit käyttää oikeuksiasi.",
+  title: "Tietosuojaseloste",
+  description: "Sivusi.comin tietosuojaseloste: mitä tietoja kerätään, mihin niitä käytetään ja miten voit käyttää oikeuksiasi.",
   robots: { index: true, follow: true },
 }
 
-const lastUpdated = "16.8.2026"
-
+const lastUpdated = "29.12.2026"
 export default function TietosuojaPage() {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-20 lg:px-8">
+    <div className="flex min-h-screen flex-col bg-background">
+      <Header />
+      <main id="sisalto" className="legal-page mx-auto w-full max-w-2xl flex-1 px-5 pb-24 pt-28 sm:pt-32 lg:px-8">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="link-quiet inline-flex items-center gap-2 text-sm"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="size-4" aria-hidden="true" />
         Takaisin etusivulle
       </Link>
 
-      <h1 className="mt-8 text-3xl font-semibold tracking-tight text-foreground text-balance">
+      <h1 className="mt-8 text-4xl leading-tight text-foreground text-balance sm:text-5xl">
         Tietosuojaseloste
       </h1>
       <p className="mt-3 text-sm text-muted-foreground">Päivitetty {lastUpdated}</p>
       <p className="mt-5 leading-relaxed text-muted-foreground">
-        Tässä selosteessa kerromme, mitä henkilötietoja Rootit kerää, mihin niitä käytetään,
+        Tässä selosteessa kerromme, mitä henkilötietoja Sivusi.com kerää, mihin niitä käytetään,
         kuinka kauan niitä säilytetään ja mitä oikeuksia sinulla on. Käsittelemme tietoja
         EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti.
       </p>
@@ -35,14 +38,14 @@ export default function TietosuojaPage() {
         <section>
           <h2 className="text-base font-semibold text-foreground">1. Rekisterinpitäjä</h2>
           <p className="mt-2">
-            Rootit
+            Sivusi.com
             <br />
             Sähköposti:{" "}
-            <a href="mailto:joonas@rootit.fi" className="text-primary hover:underline">
-              joonas@rootit.fi
+            <a href="mailto:joonas@sivusi.com" className="text-accent hover:underline">
+              joonas@sivusi.com
             </a>
             <br />
-            Verkkosivu: rootit.fi
+            Verkkosivu: sivusi.com
           </p>
           <p className="mt-2">
             Tietosuojaa koskevissa kysymyksissä voit olla yhteydessä yllä olevaan
@@ -54,7 +57,7 @@ export default function TietosuojaPage() {
           <h2 className="text-base font-semibold text-foreground">2. Mitä tietoja keräämme</h2>
           <p className="mt-2">
             Keräämme vain ne tiedot, jotka annat itse ottaessasi yhteyttä tai pyytäessäsi
-            ilmaista sivustoarviota:
+            ilmaista sivustoarviota tai tarjousta:
           </p>
           <ul className="mt-3 space-y-1.5 pl-5">
             <li className="list-disc">sähköpostiosoite</li>
@@ -142,8 +145,8 @@ export default function TietosuojaPage() {
           </ul>
           <p className="mt-3">
             Voit käyttää oikeuksiasi ottamalla yhteyttä osoitteeseen{" "}
-            <a href="mailto:joonas@rootit.fi" className="text-primary hover:underline">
-              joonas@rootit.fi
+            <a href="mailto:joonas@sivusi.com" className="text-accent hover:underline">
+              joonas@sivusi.com
             </a>
             . Jos katsot, että tietojasi käsitellään lainvastaisesti, voit tehdä valituksen
             tietosuojavaltuutetun toimistolle (tietosuoja.fi).
@@ -159,6 +162,8 @@ export default function TietosuojaPage() {
           </p>
         </section>
       </div>
-    </main>
+      </main>
+      <Footer />
+    </div>
   )
 }

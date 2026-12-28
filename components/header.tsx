@@ -1,136 +1,303 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
-import { useEffect, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
+import { ArrowRight, Menu, X } from "lucide-react"
 import { RequestReviewButton, openReviewForm } from "@/components/request-review-button"
 import { cn } from "@/lib/utils"
 
-function Wordmark() {
-  return (
-    <svg viewBox="0 0 120 32" fill="none" className="h-7 w-auto text-foreground" role="img" aria-label="rootIT">
-      {/* Root/node icon — connected nodes suggesting foundations */}
-      <circle cx="10" cy="16" r="4" fill="currentColor" opacity="0.9" />
-      <circle cx="22" cy="8" r="3" fill="currentColor" opacity="0.7" />
-      <circle cx="22" cy="24" r="3" fill="currentColor" opacity="0.7" />
-      <path d="M13 14 L19 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M13 18 L19 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M22 11 L22 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-      <text
-        x="32"
-        y="22"
-        fontFamily="var(--font-sans), system-ui"
-        fontSize="18"
-        fontWeight="600"
-        fill="currentColor"
-        letterSpacing="-0.02em"
-      >
-        root<tspan fontWeight="700" fill="url(#logoGradient)">IT</tspan>
-      </text>
-      <defs>
-        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="oklch(0.76 0.13 178)" />
-          <stop offset="100%" stopColor="oklch(0.72 0.16 300)" />
-        </linearGradient>
-      </defs>
-    </svg>
-  )
-}
-
 const NAV = [
-  { href: "/#palvelut", label: "IT-tuki" },
-  { href: "/#verkkosivut", label: "Verkkosivut" },
-  { href: "/#hinnoittelu", label: "Hinnoittelu" },
-  { href: "/#miten-toimii", label: "Näin toimii" },
-  { href: "/#ukk", label: "UKK" },
+  { id: "palvelut", href: "/#palvelut", label: "Palvelut" },
+  { id: "hinnoittelu", href: "/#hinnoittelu", label: "Hinnat" },
+  { id: "miten-toimii", href: "/#miten-toimii", label: "Näin toimii" },
+  { id: "ukk", href: "/#ukk", label: "UKK" },
+  { id: "artikkelit", href: "/artikkelit", label: "Artikkelit" },
 ]
 
+const SECTION_IDS = ["palvelut", "hinnoittelu", "miten-toimii", "ukk"]
+
 export function Header({ contactHref }: { contactHref?: string } = {}) {
-  const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+  const isHome = pathname === "/"
+
+  const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [section, setSection] = useState<string | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const progressRef = useRef<HTMLDivElement>(null)
+  const lastScrollY = useRef(0)
+  const navRef = useRef<HTMLElement>(null)
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false })
+
+  const active = isHome ? section : pathname.startsWith("/artikkelit") ? "artikkelit" : null
+
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener("scroll", onScroll)
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    let frame = 0
+    let idleTimer: ReturnType<typeof setTimeout> | undefined
+
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`
+
+      setScrolled(y > 24)
+
+      const delta = y - lastScrollY.current
+      lastScrollY.current = y
+
+      if (y < 120) {
+        setHidden(false)
+      } else if (delta > 6) {
+        setHidden(true)
+        clearTimeout(idleTimer)
+        idleTimer = setTimeout(() => setHidden(false), 280)
+      } else if (delta < -6) {
+        clearTimeout(idleTimer)
+        setHidden(false)
+      }
+
+      if (isHome) {
+        let current: string | null = null
+        for (const id of SECTION_IDS) {
+          const element = document.getElementById(id)
+          if (element && element.getBoundingClientRect().top <= 150) current = id
+        }
+        setSection(current)
+      }
+    }
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      clearTimeout(idleTimer)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [isHome])
+
+  useEffect(() => {
+    const measure = () => {
+      const nav = navRef.current
+      const link = active ? linkRefs.current[active] : null
+      if (!nav || !link) {
+        setIndicator((prev) => (prev.ready ? { ...prev, ready: false } : prev))
+        return
+      }
+      const navRect = nav.getBoundingClientRect()
+      const linkRect = link.getBoundingClientRect()
+      const next = { left: linkRect.left - navRect.left, width: linkRect.width, ready: true }
+      setIndicator((prev) =>
+        prev.left === next.left && prev.width === next.width && prev.ready ? prev : next,
+      )
+    }
+
+    measure()
+    window.addEventListener("resize", measure)
+    document.fonts?.ready.then(measure).catch(() => {})
+    return () => window.removeEventListener("resize", measure)
+  }, [active, pathname])
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+
+    const getFocusable = () =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>(
+          "header a, header button, #mobile-menu a, #mobile-menu button",
+        ),
+      ).filter((element) => element.offsetParent !== null)
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+        return
+      }
+      if (event.key !== "Tab") return
+      const items = getFocusable()
+      if (!items.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    const firstLink = document.querySelector<HTMLElement>("#mobile-menu a")
+    firstLink?.focus()
+    window.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener("keydown", onKeyDown)
+    }
+  }, [menuOpen])
 
   return (
-    <header
-      className={cn(
-        "glass-surface sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-2rem)] max-w-[1280px] rounded-[19px] border transition-colors duration-300",
-        isScrolled && "shadow-xl",
-      )}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
-        <Link href="/" className="flex items-center" aria-label="Rootit etusivu">
-          <Wordmark />
-        </Link>
+    <>
+      <a href="#sisalto" className="skip-link">
+        Siirry sisältöön
+      </a>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color,backdrop-filter] duration-300 ease-out",
+          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
+          scrolled || menuOpen
+            ? "border-border bg-background/90 backdrop-blur-md"
+            : "border-transparent bg-transparent",
+        )}
+      >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="Sivusi.com etusivu">
+            <Image
+              src="/sivusi-logo.png"
+              alt="Sivusi.com"
+              width={1181}
+              height={284}
+              priority
+              className="h-7 w-auto sm:h-8"
+            />
+          </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Päänavigaatio">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          <nav ref={navRef} className="relative hidden items-center gap-1 md:flex" aria-label="Päänavigaatio">
+            {NAV.map((item) => {
+              const isActive = active === item.id
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  ref={(node) => {
+                    linkRefs.current[item.id] = node
+                  }}
+                  aria-current={isActive ? "location" : undefined}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-sm transition-colors duration-200",
+                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute bottom-0 left-0 h-px bg-accent transition-[transform,width,opacity] duration-300 ease-out",
+                indicator.ready ? "opacity-100" : "opacity-0",
+              )}
+              style={{
+                width: `${Math.max(0, indicator.width - 24)}px`,
+                transform: `translateX(${indicator.left + 12}px)`,
+              }}
+            />
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden md:block">
+              {contactHref ? (
+                <a href={contactHref} className="btn btn-primary btn-sm">
+                  Pyydä tarjous
+                </a>
+              ) : (
+                <RequestReviewButton label="Pyydä tarjous" withArrow={false} className="btn btn-primary btn-sm" />
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((value) => !value)}
+              aria-label={menuOpen ? "Sulje valikko" : "Avaa valikko"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="inline-flex size-10 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:bg-secondary md:hidden"
             >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          {contactHref ? (
-            <a href={contactHref} className="glass-primary hidden rounded-lg px-4 py-2 text-sm font-semibold md:inline-flex">Pyydä IT-apua</a>
-          ) : (
-            <RequestReviewButton withArrow={false} className="hidden !px-4 !py-2 md:inline-flex" />
-          )}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Valikko"
-            aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground md:hidden"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+              {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
-      </div>
+
+        <div className="absolute inset-x-0 -bottom-px h-[2px]" aria-hidden="true">
+          <div
+            ref={progressRef}
+            className={cn(
+              "h-full origin-left bg-accent transition-opacity duration-300",
+              scrolled ? "opacity-100" : "opacity-0",
+            )}
+            style={{ transform: "scaleX(0)" }}
+          />
+        </div>
+      </header>
 
       {menuOpen && (
-        <div className="border-t border-border bg-background md:hidden">
-          <nav
-            className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4"
-            aria-label="Mobiilinavigaatio"
-          >
-            {NAV.map((item) => (
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Valikko"
+          className="fixed inset-0 z-40 flex flex-col bg-background pt-16 md:hidden"
+        >
+          <nav className="flex flex-1 flex-col justify-center overflow-y-auto px-6 pb-10" aria-label="Mobiilinavigaatio">
+            {NAV.map((item, index) => (
               <Link
-                key={item.href}
+                key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-base text-foreground transition-colors hover:bg-secondary"
+                className="menu-link flex items-baseline justify-between border-b border-border py-4 font-serif text-4xl text-foreground"
+                style={{ animationDelay: `${80 + index * 55}ms` }}
               >
                 {item.label}
+                <span className="font-sans text-[0.65rem] font-medium tracking-[0.2em] text-muted-foreground">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
               </Link>
             ))}
-            {contactHref ? (
-              <a href={contactHref} onClick={() => setMenuOpen(false)} className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground">Pyydä IT-apua</a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  openReviewForm()
-                }}
-                className="mt-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-foreground"
-              >
-                Pyydä IT-apua
-              </button>
-            )}
+            <div
+              className="menu-link mt-8 flex flex-col gap-4"
+              style={{ animationDelay: `${80 + NAV.length * 55}ms` }}
+            >
+              {contactHref ? (
+                <a href={contactHref} onClick={() => setMenuOpen(false)} className="btn btn-primary w-full">
+                  Pyydä tarjous
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    openReviewForm()
+                  }}
+                  className="btn btn-primary w-full"
+                >
+                  Pyydä tarjous
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+              )}
+              <a href="mailto:joonas@sivusi.com" className="text-center text-sm text-muted-foreground">
+                joonas@sivusi.com
+              </a>
+            </div>
           </nav>
         </div>
       )}
-    </header>
+    </>
   )
 }

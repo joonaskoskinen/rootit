@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://rootit.fi'
+  const baseUrl = 'https://sivusi.com'
 
   const articles = [
     'wordpress-ei-toimi',
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
-    ...['verkkosivut-pienyritykselle', 'verkkosivujen-yllapito', 'verkkosivujen-korjaus'].map((slug) => ({
+    ...['verkkosivut-pienyritykselle', 'verkkosivujen-uudistus', 'verkkosivujen-yllapito', 'verkkosivujen-korjaus'].map((slug) => ({
       url: `${baseUrl}/palvelut/${slug}`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,

@@ -25,7 +25,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [description, setDescription] = useState("")
-  const [category, setCategory] = useState("Muu IT-ongelma")
+  const [category, setCategory] = useState("Uudet verkkosivut")
   const [error, setError] = useState<string | null>(null)
   const [currentTime, setCurrentTime] = useState<string>("")
   useImperativeHandle(ref, () => ({
@@ -36,7 +36,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     const handleOpenForm = (event: Event) => {
       const detail = (event as CustomEvent<{ problem?: unknown; category?: unknown }>).detail
       if (typeof detail?.problem === "string") setDescription(detail.problem)
-      setCategory(detail?.category === "Verkkosivut" ? "Verkkosivut" : "Muu IT-ongelma")
+      setCategory(typeof detail?.category === "string" ? detail.category : "Uudet verkkosivut")
       setShowForm(true)
     }
     window.addEventListener("openConsultationForm", handleOpenForm)
@@ -87,7 +87,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
     const formData = new FormData(e.currentTarget)
     const data = {
-      name: "Puhelinmockupin tukipyyntö",
+      name: "Yhteydenotto sivustolta (puhelin)",
       company: "",
       email: formData.get("email") as string,
       category: formData.get("category") as string,
@@ -183,15 +183,15 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
               <div className="relative flex flex-1 flex-col overflow-hidden px-5">
                   <div className="flex flex-1 flex-col justify-center px-1 pt-4">
                     <div className="phone-content-reveal mb-3 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                      rootIT
+                      sivusi.com
                     </div>
                     <div className="phone-card-breathe rounded-2xl border border-white/10 bg-white/[0.06] p-4 shadow-lg">
                       <div className="flex items-center justify-between text-[8px] text-white/60">
-                        <span className="font-semibold">rootIT tuki</span>
-                        <span className="text-primary">IT-apu</span>
+                        <span className="font-semibold">Sivusi.com</span>
+                        <span className="text-primary">Verkkosivut</span>
                       </div>
                       <div className="mt-3 rounded-xl bg-primary/15 p-3">
-                        <p className="phone-content-reveal phone-content-reveal-delay text-[15px] font-semibold leading-tight">Hei! Miten voin auttaa?</p>
+                        <p className="phone-content-reveal phone-content-reveal-delay text-[15px] font-semibold leading-tight">Hei! Millaiset sivut tarvitset?</p>
                         <div className="phone-line-shimmer mt-3 h-1.5 w-2/3 rounded-full bg-white/20" />
                         <div className="phone-line-shimmer phone-line-shimmer-delay mt-2 h-1.5 w-1/2 rounded-full bg-white/10" />
                       </div>
@@ -247,8 +247,8 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                       >
                         <div className="space-y-2">
                           <div className="space-y-1">
-                            <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Mihin tarvitset apua?</label>
-                            <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Tietokone tai Windows</option><option>Sähköposti tai Outlook</option><option>Microsoft 365 tai Teams</option><option>Käyttäjätunnukset tai käyttöoikeudet</option><option value="Verkkosivut">Uudet verkkosivut</option><option>Verkkosivujen uudistus</option><option>Muu IT-ongelma</option></select>
+                            <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Millaiset sivut tarvitset?</label>
+                            <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Uudet verkkosivut</option><option>Verkkosivujen uudistus</option><option>Ylläpito ja päivitykset</option><option>Rikki olevan sivuston korjaus</option><option>Muu kysymys</option></select>
                           </div>
                           <div className="space-y-1">
                             <label htmlFor="phone-email" className="text-[11px] font-medium text-muted-foreground">
@@ -289,7 +289,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
             rows={2}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            placeholder="Kerro lyhyesti, miten voin auttaa."
+            placeholder="Kerro lyhyesti, millaiset sivut tarvitset."
             className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           />
                           </div>
@@ -339,8 +339,8 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
             )}
             aria-hidden="true"
           >
-            <div className="phone-chip-float flex items-center gap-2 rounded-full border border-white/10 bg-[#0d1418]/90 px-3 py-1.5 text-[10px] font-medium text-white/85 shadow-[0_14px_28px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md">
-              <span className="size-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(61,214,199,0.8)]" />
+            <div className="phone-chip-float flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-medium text-foreground shadow-[0_14px_28px_-16px_rgba(0,0,0,0.9)]">
+              <span className="size-1.5 rounded-full bg-accent" />
               Vastaus saman päivän aikana
             </div>
           </div>

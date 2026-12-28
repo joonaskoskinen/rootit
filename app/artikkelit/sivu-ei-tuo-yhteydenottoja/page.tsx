@@ -7,17 +7,17 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Miksi kotisivu ei tuo yhteydenottoja? 6 yleistä syytä | Rootit",
+  title: "Miksi kotisivu ei tuo yhteydenottoja? 6 yleistä syytä",
   description: "Sivulla on kävijöitä, mutta yhteydenottoja ei tule? Käy läpi kuusi yleisintä syytä, jotka estävät kävijää ottamasta yhteyttä.",
   keywords: ["kotisivu ei tuo asiakkaita", "verkkosivu ei toimi", "call to action", "sivun konversio", "yhteydenottolomake", "verkkosivun toimivuus"],
   alternates: {
-    canonical: "https://rootit.fi/artikkelit/sivu-ei-tuo-yhteydenottoja",
+    canonical: "https://sivusi.com/artikkelit/sivu-ei-tuo-yhteydenottoja",
   },
   openGraph: {
     title: "Miksi kotisivu ei tuo yhteydenottoja? 6 yleistä syytä",
     description: "Sivulla on kävijöitä, mutta yhteydenottoja ei tule? Käy läpi kuusi yleisintä syytä, jotka estävät kävijää ottamasta yhteyttä.",
-    url: "https://rootit.fi/artikkelit/sivu-ei-tuo-yhteydenottoja",
-    siteName: "Rootit",
+    url: "https://sivusi.com/artikkelit/sivu-ei-tuo-yhteydenottoja",
+    siteName: "Sivusi.com",
     locale: "fi_FI",
     type: "article",
   },
@@ -29,11 +29,11 @@ export default function SivuEiTuoYhteydenottojaPage() {
       <ArticleSchema
         title="Miksi kotisivu ei tuo yhteydenottoja? 6 yleistä syytä"
         description="Sivulla on kävijöitä, mutta yhteydenottoja ei tule? Käy läpi kuusi yleisintä syytä, jotka estävät kävijää ottamasta yhteyttä."
-        url="https://rootit.fi/artikkelit/sivu-ei-tuo-yhteydenottoja"
+        url="https://sivusi.com/artikkelit/sivu-ei-tuo-yhteydenottoja"
       />
       <Header />
       <main className="flex-1">
-        <article className="container mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <article className="mx-auto w-full max-w-3xl px-5 pb-20 pt-28 sm:pt-32 lg:px-8">
           <Link
             href="/artikkelit"
             className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"

@@ -7,17 +7,17 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Domain ja DNS: mitä ne tarkoittavat ja miksi ne ratkaisevat | Rootit",
+  title: "Domain ja DNS: mitä ne tarkoittavat ja miksi ne ratkaisevat",
   description: "Mikä on domain ja mitä DNS tekee? Selkeä opas verkkosivun osoitteeseen, asetuksiin ja yleisiin ongelmiin.",
   keywords: ["domain", "DNS", "verkkotunnus", "DNS-asetukset", "MX-tietue", "A-tietue", "CNAME", "verkkosivun osoite"],
   alternates: {
-    canonical: "https://rootit.fi/artikkelit/domain-ja-dns",
+    canonical: "https://sivusi.com/artikkelit/domain-ja-dns",
   },
   openGraph: {
     title: "Domain ja DNS: mitä ne tarkoittavat ja miksi ne ratkaisevat",
     description: "Mikä on domain ja mitä DNS tekee? Selkeä opas verkkosivun osoitteeseen, asetuksiin ja yleisiin ongelmiin.",
-    url: "https://rootit.fi/artikkelit/domain-ja-dns",
-    siteName: "Rootit",
+    url: "https://sivusi.com/artikkelit/domain-ja-dns",
+    siteName: "Sivusi.com",
     locale: "fi_FI",
     type: "article",
   },
@@ -29,11 +29,11 @@ export default function DomainJaDnsPage() {
       <ArticleSchema
         title="Domain ja DNS: mitä ne tarkoittavat ja miksi ne ratkaisevat"
         description="Mikä on domain ja mitä DNS tekee? Selkeä opas verkkosivun osoitteeseen, asetuksiin ja yleisiin ongelmiin."
-        url="https://rootit.fi/artikkelit/domain-ja-dns"
+        url="https://sivusi.com/artikkelit/domain-ja-dns"
       />
       <Header />
       <main className="flex-1">
-        <article className="container mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <article className="mx-auto w-full max-w-3xl px-5 pb-20 pt-28 sm:pt-32 lg:px-8">
           <Link 
             href="/artikkelit" 
             className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -58,7 +58,7 @@ export default function DomainJaDnsPage() {
 
             <h2 className="mt-12 text-2xl font-semibold">Mitä domain tarkoittaa?</h2>
             <p>
-              Domain on verkkosivun nimi eli osoite, jonka kirjoitat selaimeen, kuten rootit.fi. Se on käyttäjälle näkyvä tunniste, jonka avulla sivusto on helppo löytää ja muistaa.
+              Domain on verkkosivun nimi eli osoite, jonka kirjoitat selaimeen, kuten sivusi.com. Se on käyttäjälle näkyvä tunniste, jonka avulla sivusto on helppo löytää ja muistaa.
             </p>
             <p>
               Domain itsessään ei kuitenkaan vielä sisällä sivuston sisältöä tai tiedostoja. Se on vähän kuin yrityksen nimi ja postiosoite samassa paketissa.

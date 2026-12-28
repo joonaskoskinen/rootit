@@ -87,7 +87,7 @@ const translations = {
     "demo.cta": "Kysy lisää demovaiheesta",
 
     // Trust / Why rootIT section - new trust points, less repetition
-    "why.title": "Miksi rootIT?",
+    "why.title": "Miksi Sivusi.com?",
     "why.subtitle": "IT-apua sopivassa koossa - ilman turhaa byrokratiaa.",
     "why1.title": "Yksi yhteyshenkilö",
     "why1.desc": "Puhut suoraan minulle alusta loppuun. Ei tikettijärjestelmiä.",
@@ -216,11 +216,11 @@ const translations = {
     "footer.terms": "Ehdot",
     "footer.slogan": "IT-apua ilman turhaa säätöä.",
     "footer.contact": "Yhteystiedot",
-    "footer.email": "joonas@rootit.fi",
+    "footer.email": "joonas@sivusi.com",
     "footer.location": "Etäpalvelu koko Suomeen",
 
     // Phone mockup
-    "phone.title": "rootIT tuki",
+    "phone.title": "Sivusi.com",
     "phone.task1": "Yhteydenottolomake kuntoon",
     "phone.task1.status": "Käynnissä",
     "phone.task2": "Etusivun päivitys",
@@ -358,7 +358,7 @@ const translations = {
     "demo.cta": "Ask more about demo phase",
 
     // Trust / Why rootIT section
-    "why.title": "Why rootIT?",
+    "why.title": "Why Sivusi.com?",
     "why.subtitle": "IT help sized right - without unnecessary bureaucracy.",
     "why1.title": "One contact person",
     "why1.desc": "You talk directly to me from start to finish. No ticket systems.",
@@ -487,11 +487,11 @@ const translations = {
     "footer.terms": "Terms",
     "footer.slogan": "IT help without the hassle.",
     "footer.contact": "Contact",
-    "footer.email": "joonas@rootit.fi",
+    "footer.email": "joonas@sivusi.com",
     "footer.location": "Remote service across Finland",
 
     // Phone mockup
-    "phone.title": "rootIT support",
+    "phone.title": "Sivusi.com",
     "phone.task1": "Fix contact form",
     "phone.task1.status": "In progress",
     "phone.task2": "Homepage update",

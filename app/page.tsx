@@ -8,10 +8,9 @@ import { Footer } from "@/components/footer"
 
 export default function Home(): React.JSX.Element {
   return (
-    <div className="rootit-page min-h-screen">
-      <div>
+    <div className="relative min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="sisalto">
         <Hero />
         <Services />
         <BeforeAfter />
@@ -19,7 +18,6 @@ export default function Home(): React.JSX.Element {
         <FinalCta />
       </main>
       <Footer />
-      </div>
     </div>
   )
 }
