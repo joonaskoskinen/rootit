@@ -7,17 +7,17 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin | Rootit",
+  title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin",
   description: "Hidas verkkosivu karkottaa kävijöitä ennen kuin he näkevät sisältöä. Katso yleisimmät syyt hitauteen ja mistä kannattaa aloittaa korjaus.",
   keywords: ["sivusto hidas", "latausnopeus", "verkkosivun nopeus", "sivu latautuu hitaasti", "Core Web Vitals", "kuvien optimointi"],
   alternates: {
-    canonical: "https://rootit.fi/artikkelit/sivun-nopeus",
+    canonical: "https://sivusi.com/artikkelit/sivun-nopeus",
   },
   openGraph: {
     title: "Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin",
     description: "Hidas verkkosivu karkottaa kävijöitä ennen kuin he näkevät sisältöä. Katso yleisimmät syyt hitauteen ja mistä kannattaa aloittaa korjaus.",
-    url: "https://rootit.fi/artikkelit/sivun-nopeus",
-    siteName: "Rootit",
+    url: "https://sivusi.com/artikkelit/sivun-nopeus",
+    siteName: "Sivusi.com",
     locale: "fi_FI",
     type: "article",
   },
@@ -29,11 +29,11 @@ export default function SivunNopeusPage() {
       <ArticleSchema
         title="Miksi sivusto on hidas? Näin latausnopeus vaikuttaa asiakkaisiin"
         description="Hidas verkkosivu karkottaa kävijöitä ennen kuin he näkevät sisältöä. Katso yleisimmät syyt hitauteen ja mistä kannattaa aloittaa korjaus."
-        url="https://rootit.fi/artikkelit/sivun-nopeus"
+        url="https://sivusi.com/artikkelit/sivun-nopeus"
       />
       <Header />
       <main className="flex-1">
-        <article className="container mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <article className="mx-auto w-full max-w-3xl px-5 pb-20 pt-28 sm:pt-32 lg:px-8">
           <Link
             href="/artikkelit"
             className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"

@@ -1,70 +1,60 @@
 import type { Metadata, Viewport } from 'next'
-import { Caveat, DM_Sans, Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google'
+import { DM_Sans, Instrument_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/language-context'
+import { ContactDialog } from '@/components/contact-dialog'
 import './globals.css'
 
-const BASE_URL = 'https://rootit.fi'
+const BASE_URL = 'https://sivusi.com'
+const SITE_NAME = 'Sivusi.com'
+const SITE_TITLE = 'Verkkosivut ja verkkosivujen uudistus | Sivusi.com'
+const SITE_DESCRIPTION =
+  'Sivusi.com suunnittelee ja toteuttaa verkkosivut sekä uudistaa vanhentuneet sivustot nykyaikaisiksi. Selkeä hinnoittelu ja suora yhteys tekijään.'
 
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-konuta', display: 'swap' })
-const instrumentSerif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-konuta-serif', display: 'swap' })
-
-const inter = Inter({
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' })
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-heading',
-  display: 'swap',
-})
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  variable: '--font-handwriting',
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
   title: {
-    default: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    template: '%s | rootIT',
+    default: SITE_TITLE,
+    template: '%s | Sivusi.com',
   },
-  description:
-    'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+  description: SITE_DESCRIPTION,
   generator: 'JK',
-  applicationName: 'rootIT',
+  applicationName: SITE_NAME,
   keywords: [
-    'IT-tuki pienyrityksille',
-    'edullinen IT-tuki',
-    'IT-apu yrittäjälle',
-    'Microsoft 365 -apu',
-    'Outlook-apu',
-    'sähköpostiongelmat',
-    'Windows-tuki',
-    'etätuki',
     'verkkosivut pienyrityksille',
+    'verkkosivujen uudistus',
+    'uudet verkkosivut',
+    'verkkosivujen suunnittelu',
+    'verkkosivujen toteutus',
+    'verkkosivujen ylläpito',
+    'verkkosivujen korjaus',
+    'kotisivut yritykselle',
+    'edulliset verkkosivut',
   ],
-  authors: [{ name: 'Rootit' }],
-  creator: 'Rootit',
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
   metadataBase: new URL(BASE_URL),
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'fi_FI',
     url: '/',
-    siteName: 'rootIT',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Edullinen IT-tuki pienyrityksille | Rootit',
-    description:
-      'Helposti lähestyttävää IT-apua pienyrityksille. Apua Microsoft 365:n, sähköpostin, tietokoneiden ja arjen IT-ongelmien kanssa. Selkeä hinnoittelu.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -78,13 +68,13 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-    apple: '/icon.svg',
+    icon: [{ url: '/sivusi-icon.png', type: 'image/png', sizes: '256x256' }],
+    apple: '/sivusi-icon.png',
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#080d0f',
+  themeColor: '#101012',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -98,19 +88,18 @@ const structuredData = {
     {
       '@type': 'ProfessionalService',
       '@id': `${BASE_URL}/#organization`,
-      name: 'Rootit',
+      name: SITE_NAME,
       description:
-        'Rootit tarjoaa selkeää ja helposti lähestyttävää IT-apua pienyrityksille ja yrittäjille ilman kallista IT-sopimusta.',
+        'Sivusi.com suunnittelee ja toteuttaa verkkosivut ja uudistaa vanhentuneet verkkosivut nykyaikaisiksi pienyrityksille ja yrittäjille.',
       url: BASE_URL,
-      email: 'mailto:joonas@rootit.fi',
+      email: 'mailto:joonas@sivusi.com',
       areaServed: { '@type': 'Country', name: 'Finland' },
       priceRange: '€€',
       serviceType: [
-        'IT-tuki pienyrityksille',
-        'Microsoft 365 -apu',
-        'Sähköposti- ja Outlook-apu',
-        'Windows-tuki',
-        'Verkkosivujen toteutus',
+        'Verkkosivujen suunnittelu ja toteutus',
+        'Verkkosivujen uudistus',
+        'Verkkosivujen ylläpito',
+        'Verkkosivujen korjaus',
       ],
       knowsLanguage: ['fi'],
     },
@@ -118,8 +107,8 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#website`,
       url: BASE_URL,
-      name: 'Rootit',
-      description: 'Selkeää IT-apua pienyrityksille ilman turhaa IT-sopimusta.',
+      name: SITE_NAME,
+      description: 'Verkkosivut ja verkkosivujen uudistus pienyrityksille.',
       publisher: { '@id': `${BASE_URL}/#organization` },
       inLanguage: 'fi',
     },
@@ -139,8 +128,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} ${dmSans.variable} ${instrumentSerif.variable} font-sans`}>
-        <LanguageProvider>{children}</LanguageProvider>
+      <body className={`${dmSans.variable} ${instrumentSerif.variable} font-sans`}>
+        <LanguageProvider>
+          {children}
+          <ContactDialog />
+        </LanguageProvider>
         <Analytics />
       </body>
     </html>

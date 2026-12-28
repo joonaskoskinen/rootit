@@ -6,7 +6,7 @@ import { Footer } from '@/components/footer'
 import { RequestReviewButton } from '@/components/request-review-button'
 import { WebsiteRepairPage } from '@/components/website-repair-page'
 
-const BASE_URL = 'https://rootit.fi'
+const BASE_URL = 'https://sivusi.com'
 
 const services = {
   'verkkosivut-pienyritykselle': {
@@ -14,6 +14,12 @@ const services = {
     description: 'Selkeät, modernit ja mobiiliystävälliset verkkosivut yrityksille, yhdistyksille ja asiantuntijoille.',
     intro: 'Yrityksesi tarvitsee verkkosivut, jotka kertovat nopeasti mitä tarjoat ja miten sinuun saa yhteyden. Rakennan sivuston, joka näyttää hyvältä, toimii puhelimella ja on helppo pitää ajan tasalla.',
     points: ['Selkeä rakenne ja tekstit', 'Mobiiliystävällinen toteutus', 'Yhteydenottoon ohjaavat sivut', 'Tekninen ylläpito saatavilla'],
+  },
+  'verkkosivujen-uudistus': {
+    title: 'Verkkosivujen uudistus',
+    description: 'Vanhentuneiden verkkosivujen uudistus nykyaikaisiksi: uusi ilme, selkeämpi rakenne ja sujuvampi käyttö.',
+    intro: 'Vanhat sivut voivat antaa yrityksestäsi väärän kuvan. Uudistan nykyiset verkkosivusi nykyaikaisiksi ja selkeämmiksi, jotta kävijä ymmärtää heti mitä tarjoat ja löytää tiensä yhteydenottoon.',
+    points: ['Uusi ilme ja selkeämpi rakenne', 'Mobiiliystävällinen ja nopea toteutus', 'Nykyisen sisällön hyödyntäminen', 'Tekninen käyttöönotto ja julkaisu'],
   },
   'verkkosivujen-yllapito': {
     title: 'Verkkosivujen ylläpito',
@@ -40,8 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = services[slug as ServiceSlug]
   if (!service) return {}
   if (slug === 'verkkosivujen-korjaus') {
-    const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Rootit'
-    const description = 'Onko verkkosivustosi rikki tai hidas? Rootit selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
+    const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Sivusi.com'
+    const description = 'Onko verkkosivustosi rikki tai hidas? Sivusi.com selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
     return {
       title: { absolute: title },
       description,
@@ -52,12 +58,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
   return {
-    title: `${service.title} | Rootit`,
+    title: { absolute: `${service.title} | Sivusi.com` },
     description: service.description,
-    keywords: [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Rootit'],
+    keywords: [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Sivusi.com'],
     alternates: { canonical: `${BASE_URL}/palvelut/${slug}` },
     openGraph: {
-      title: `${service.title} | Rootit`,
+      title: `${service.title} | Sivusi.com`,
       description: service.description,
       url: `${BASE_URL}/palvelut/${slug}`,
       type: 'website',
@@ -77,7 +83,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     '@type': 'Service',
     name: service.title,
     description: service.description,
-    provider: { '@type': 'ProfessionalService', name: 'Rootit', url: BASE_URL },
+    provider: { '@type': 'ProfessionalService', name: 'Sivusi.com', url: BASE_URL },
     areaServed: { '@type': 'Country', name: 'Finland' },
     url: `${BASE_URL}/palvelut/${slug}`,
   }
@@ -86,31 +92,43 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <div className="flex min-h-screen flex-col bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Header />
-      <main className="flex-1">
-        <article className="mx-auto max-w-4xl px-5 py-20 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" /> Takaisin etusivulle
+      <main id="sisalto" className="flex-1">
+        <article className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:pt-32 lg:px-8">
+          <Link href="/#palvelut" className="link-quiet inline-flex items-center gap-2 text-sm">
+            <ArrowLeft className="size-4" aria-hidden="true" /> Kaikki palvelut
           </Link>
-          <header className="mt-12 max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Rootit-palvelu</p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">{service.title}</h1>
-            <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{service.intro}</p>
+          <header className="mt-10 max-w-3xl">
+            <p className="eyebrow">Palvelu</p>
+            <h1 className="mt-6 text-balance text-5xl leading-[0.98] text-foreground sm:text-6xl">{service.title}</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{service.intro}</p>
           </header>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.7fr]">
+          <div className="mt-14 grid gap-10 border-t border-border pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <section>
-              <h2 className="text-2xl font-semibold text-foreground">Mitä palveluun kuuluu?</h2>
-              <ul className="mt-6 space-y-4">
-                {service.points.map((point) => <li key={point} className="flex items-start gap-3 text-muted-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{point}</li>)}
+              <h2 className="text-3xl leading-tight text-foreground">Mitä palveluun kuuluu?</h2>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {service.points.map((point) => (
+                  <li key={point} className="flex items-start gap-3 rounded-xl border border-border bg-card p-5 text-[0.95rem] leading-relaxed text-foreground">
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
               </ul>
             </section>
-            <aside className="rounded-2xl border border-border bg-card p-7">
-              <h2 className="text-xl font-semibold text-foreground">Aloita maksuttomalla arviolla</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Kerron suoraan, mikä ratkaisu sopii tilanteeseesi: jatkuva palvelu tai yksittäinen korjaus.</p>
-              <div className="mt-6"><RequestReviewButton label="Pyydä ilmainen arvio" /></div>
+            <aside className="surface h-fit rounded-2xl p-7 sm:p-8">
+              <p className="eyebrow">Seuraava askel</p>
+              <h2 className="mt-5 text-3xl leading-tight text-foreground">Pyydä maksuton arvio</h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Kerron suoraan, mikä ratkaisu sopii tilanteeseesi: jatkuva palvelu tai yksittäinen korjaus.</p>
+              <div className="mt-7">
+                <RequestReviewButton label="Pyydä ilmainen arvio" className="w-full" />
+              </div>
+              <p className="mt-4 text-xs text-muted-foreground">Vastaan yleensä vuorokauden sisällä.</p>
             </aside>
           </div>
-          <div className="mt-14 border-t border-border pt-8">
-            <Link href="/artikkelit" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">Lue verkkosivuaiheisia artikkeleita <ArrowRight className="h-4 w-4" /></Link>
+          <div className="mt-16 border-t border-border pt-8">
+            <Link href="/artikkelit" className="group inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent">
+              Lue verkkosivuaiheisia artikkeleita
+              <ArrowRight className="arrow-slide size-4" aria-hidden="true" />
+            </Link>
           </div>
         </article>
       </main>
