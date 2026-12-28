@@ -43,9 +43,10 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     return () => window.removeEventListener("openConsultationForm", handleOpenForm)
   }, [])
 
-  // Subtle pointer tilt
+  // Pointer-driven 3D tilt + normalized pointer position for parallax layers
   const tiltRef = useRef<HTMLDivElement>(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const [pointer, setPointer] = useState({ x: 0, y: 0 })
   const [isHovering, setIsHovering] = useState(false)
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -55,7 +56,9 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     const rect = el.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width
     const py = (e.clientY - rect.top) / rect.height
-    setTilt({ x: (0.5 - py) * 3, y: (px - 0.5) * 4 })
+    const clamp = (value: number) => Math.max(-1, Math.min(1, value))
+    setPointer({ x: clamp((px - 0.5) * 2), y: clamp((py - 0.5) * 2) })
+    setTilt({ x: (0.5 - py) * 5.5, y: (px - 0.5) * 7 })
   }
   const handlePointerEnter = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return
@@ -64,6 +67,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const handlePointerLeave = () => {
     setIsHovering(false)
     setTilt({ x: 0, y: 0 })
+    setPointer({ x: 0, y: 0 })
   }
 
   useEffect(() => {
@@ -114,6 +118,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
   return (
     <div className="relative w-full max-w-[320px] [perspective:1400px] sm:max-w-[350px]">
+      <div className={cn("phone-sway relative [transform-style:preserve-3d]", isHovering && "is-hovering")}>
       <div
         ref={tiltRef}
         onPointerMove={handlePointerMove}
@@ -121,10 +126,13 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
         onPointerLeave={handlePointerLeave}
         className="phone-tilt relative transition-transform duration-200 ease-out [transform-style:preserve-3d] will-change-transform"
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${isHovering ? 1.005 : 1})`,
-        }}
+          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${isHovering ? 1.015 : 1})`,
+          "--px": pointer.x,
+          "--py": pointer.y,
+        } as React.CSSProperties}
       >
-        <div className="animate-phone-float">
+        <div className="phone-aura" aria-hidden="true" />
+        <div className="animate-phone-float relative [transform-style:preserve-3d]">
           {/* iPhone-style frame */}
           <div
             className="relative w-full rounded-[2.2rem] bg-gradient-to-br from-[#6d7076] via-[#24262b] to-[#111216] p-[3px] shadow-[0_22px_32px_-24px_rgba(5,8,18,0.7),inset_0_0_0_1px_rgba(255,255,255,0.28)] transition-[box-shadow] duration-500 ease-out hover:shadow-[0_25px_38px_-26px_rgba(5,8,18,0.78),inset_0_0_0_1px_rgba(255,255,255,0.34)] sm:rounded-[2.5rem] sm:p-[4px]"
@@ -152,7 +160,11 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     <source src="/phone-mockup-video.mp4" type="video/mp4" />
   </video>
   <div className="pointer-events-none absolute inset-0 bg-[#0b0d13]/70" aria-hidden="true" />
-  <div className="relative z-10 flex min-h-[600px] flex-1 flex-col sm:min-h-[640px]">
+  <div className="phone-sheen" aria-hidden="true" />
+  <div className="phone-glare" aria-hidden="true">
+    <div className="phone-glare-sweep" />
+  </div>
+  <div className="phone-depth relative z-10 flex min-h-[600px] flex-1 flex-col sm:min-h-[640px]">
   {/* Status bar */}
               <div className="flex items-center justify-between px-6 pt-2.5 text-[10px] font-medium text-white/60 sm:pt-3">
                 <span>{currentTime || "9.41"}</span>
@@ -319,9 +331,22 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
               </div>
             </div>
           </div>
+          </div>
+          <div
+            className={cn(
+              "phone-chip-depth pointer-events-none absolute -left-3 bottom-24 z-20 transition-opacity duration-300 sm:-left-5",
+              showForm && "opacity-0",
+            )}
+            aria-hidden="true"
+          >
+            <div className="phone-chip-float flex items-center gap-2 rounded-full border border-white/10 bg-[#0d1418]/90 px-3 py-1.5 text-[10px] font-medium text-white/85 shadow-[0_14px_28px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md">
+              <span className="size-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(61,214,199,0.8)]" />
+              Vastaus saman päivän aikana
+            </div>
+          </div>
         </div>
       </div>
+      </div>
     </div>
-  </div>
   )
 })
