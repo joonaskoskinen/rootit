@@ -4,13 +4,6 @@ import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function openReviewForm(problem?: string, category?: string) {
-  const mockup = document.getElementById("consultation-mockup")
-  if (mockup) {
-    const detail = problem || category ? { problem, category } : undefined
-    mockup.scrollIntoView({ behavior: "smooth", block: "center" })
-    setTimeout(() => window.dispatchEvent(new CustomEvent("openConsultationForm", { detail })), 500)
-    return
-  }
   window.dispatchEvent(new CustomEvent("openContactDialog", { detail: { problem, category } }))
 }
 

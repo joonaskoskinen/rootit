@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { RequestReviewButton } from "@/components/request-review-button"
 import { PhoneMockup } from "@/components/phone-mockup"
+import { PRICING } from "@/lib/site-config"
 
 export function Hero() {
   return (
@@ -34,11 +35,14 @@ export function Hero() {
               Tutustu palveluihin
             </Link>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">Yhteydenotto ei sido sinua tilaamaan. Palaamme asiaan vuorokauden sisällä.</p>
+          <p className="mt-5 text-sm text-foreground">
+            Verkkosivut alkaen <span className="font-medium">{PRICING.websites.from} €</span> + alv
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">Yhteydenotto ei sido sinua tilaamaan. Palaamme asiaan vuorokauden sisällä.</p>
         </div>
 
         <div id="consultation-mockup" className="order-2 flex justify-center md:justify-end">
-          <div className="w-full max-w-[min(290px,calc(100vw-2rem))] sm:max-w-[300px] lg:max-w-[340px]">
+          <div className="w-full max-w-[min(250px,calc(100vw-2rem))] sm:max-w-[300px] lg:max-w-[340px]">
             <PhoneMockup />
           </div>
         </div>

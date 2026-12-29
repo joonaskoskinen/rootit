@@ -163,7 +163,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
             {/* Screen */}
             <div
-              className="relative flex min-h-[600px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]"
+              className="relative flex min-h-[480px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]"
               aria-label="Puhelinmockup"
             >
               {/* Dynamic Island */}
@@ -192,7 +192,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
                 <div className="phone-glare-sweep" />
               </div>
 
-              <div className="phone-depth relative z-10 flex min-h-[600px] flex-1 flex-col sm:min-h-[640px]">
+              <div className="phone-depth relative z-10 flex min-h-[480px] flex-1 flex-col sm:min-h-[640px]">
                 {/* Status bar */}
                 <div
                   className="flex items-center justify-between px-6 pt-2.5 text-[10px] font-medium text-white/60 sm:pt-3"
