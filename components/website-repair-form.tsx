@@ -36,7 +36,7 @@ export function WebsiteRepairForm() {
       <div role="status" className="success-reveal rounded-2xl border border-border bg-background/40 p-7">
         <CheckCircle2 className="success-check mb-4 size-8 text-accent" aria-hidden="true" />
         <h3 className="text-xl font-medium text-foreground">Kiitos yhteydenotosta!</h3>
-        <p className="mt-3 leading-relaxed text-muted-foreground">Palaamme asiaan mahdollisimman pian.</p>
+        <p className="mt-3 leading-relaxed text-muted-foreground">Palaamme asiaan vuorokauden sisällä.</p>
       </div>
     )
   }
@@ -98,7 +98,7 @@ export function WebsiteRepairForm() {
         )}
       </button>
       <p className="text-sm leading-relaxed text-muted-foreground">
-        Yhteydenotto ei sido sinua mihinkään. Palaamme asiaan mahdollisimman pian.
+        Yhteydenotto ei sido sinua mihinkään. Palaamme asiaan vuorokauden sisällä.
       </p>
     </form>
   )

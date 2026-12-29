@@ -101,7 +101,7 @@ export function Services() {
             </h2>
           </div>
           <p className="max-w-xs text-base leading-relaxed text-muted-foreground">
-            Uudet verkkosivut, vanhojen uudistus ja pitova ylläpito.
+            Uudet verkkosivut, vanhojen uudistus ja jatkuva ylläpito.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export function Services() {
               <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-8 text-xs text-muted-foreground">
                 {details.map((detail, detailIndex) => (
                   <span key={detail} className="flex items-center gap-2">
-                    {detailIndex > 0 && <span className="text-muted-foreground/40" aria-hidden="true">/</span>}
+                    {detailIndex > 0 && <span className="text-muted-foreground/70" aria-hidden="true">/</span>}
                     {detail}
                   </span>
                 ))}
