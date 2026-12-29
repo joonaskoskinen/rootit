@@ -197,6 +197,7 @@ export function ArticlesContent() {
                 position: index + 1,
                 name: article.title,
                 description: article.description,
+                url: `https://sivusi.com${article.href}`,
               })),
             },
           }),

@@ -1,46 +1,40 @@
 import type { MetadataRoute } from 'next'
+import { ARTICLES, SERVICES, SITE_URL } from '@/lib/site-config'
+
+const LAST_MODIFIED = new Date('2026-12-29')
+const ARTICLE_MODIFIED = new Date('2026-12-28')
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://sivusi.com'
-
-  const articles = [
-    'wordpress-ei-toimi',
-    'sivun-nopeus',
-    'domain-ja-dns',
-    'verkkosivujen-tietoturva',
-    'sivu-ei-tuo-yhteydenottoja',
-  ]
-
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified: LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 1,
     },
-    ...['verkkosivut-pienyritykselle', 'verkkosivujen-uudistus', 'verkkosivujen-yllapito', 'verkkosivujen-korjaus'].map((slug) => ({
-      url: `${baseUrl}/palvelut/${slug}`,
-      lastModified: new Date(),
+    ...Object.keys(SERVICES).map((slug) => ({
+      url: `${SITE_URL}/palvelut/${slug}`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
     {
-      url: `${baseUrl}/artikkelit`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/artikkelit`,
+      lastModified: ARTICLE_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
-    ...articles.map((slug) => ({
-      url: `${baseUrl}/artikkelit/${slug}`,
-      lastModified: new Date(),
+    ...ARTICLES.map((article) => ({
+      url: `${SITE_URL}/artikkelit/${article.slug}`,
+      lastModified: ARTICLE_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     {
-      url: `${baseUrl}/tietosuoja`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/tietosuoja`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
-  ] 
+  ]
 }

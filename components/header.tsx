@@ -160,14 +160,16 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color,backdrop-filter] duration-300 ease-out",
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
-          scrolled || menuOpen
-            ? "border-border bg-background/90 backdrop-blur-md"
-            : "border-transparent bg-transparent",
+          "fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-300 ease-out sm:px-5 sm:pt-4",
+          hidden && !menuOpen ? "-translate-y-[calc(100%+0.75rem)]" : "translate-y-0",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 lg:px-8">
+        <div
+          className={cn(
+            "liquid-glass relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full pl-5 pr-2 transition-[box-shadow,background-color] duration-300 ease-out sm:h-16 sm:gap-4 sm:pl-6 sm:pr-3",
+            (scrolled || menuOpen) && "liquid-glass-raised",
+          )}
+        >
           <Link href="/" className="flex shrink-0 items-center" aria-label="Sivusi.com etusivu">
             <Image
               src="/sivusi-logo.png"
@@ -180,6 +182,17 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
           </Link>
 
           <nav ref={navRef} className="relative hidden items-center gap-1 md:flex" aria-label="Päänavigaatio">
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute top-1/2 left-0 -z-10 h-9 rounded-full border border-foreground/10 bg-foreground/[0.09] shadow-[inset_0_1px_0_rgba(242,239,232,0.16)] transition-[transform,width,opacity] duration-300 ease-out",
+                indicator.ready ? "opacity-100" : "opacity-0",
+              )}
+              style={{
+                width: `${indicator.width}px`,
+                transform: `translate(${indicator.left}px, -50%)`,
+              }}
+            />
             {NAV.map((item) => {
               const isActive = active === item.id
               return (
@@ -191,7 +204,7 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
                   }}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "rounded-md px-3 py-2 text-sm transition-colors duration-200",
+                    "relative rounded-full px-3.5 py-2 text-sm transition-colors duration-200",
                     isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -199,17 +212,6 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
                 </Link>
               )
             })}
-            <span
-              aria-hidden="true"
-              className={cn(
-                "pointer-events-none absolute bottom-0 left-0 h-px bg-accent transition-[transform,width,opacity] duration-300 ease-out",
-                indicator.ready ? "opacity-100" : "opacity-0",
-              )}
-              style={{
-                width: `${Math.max(0, indicator.width - 24)}px`,
-                transform: `translateX(${indicator.left + 12}px)`,
-              }}
-            />
           </nav>
 
           <div className="flex items-center gap-2">
@@ -228,22 +230,25 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
               aria-label={menuOpen ? "Sulje valikko" : "Avaa valikko"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:bg-secondary md:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.05] text-foreground transition-colors hover:bg-foreground/[0.12] md:hidden"
             >
               {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
           </div>
-        </div>
 
-        <div className="absolute inset-x-0 -bottom-px h-[2px]" aria-hidden="true">
           <div
-            ref={progressRef}
-            className={cn(
-              "h-full origin-left bg-accent transition-opacity duration-300",
-              scrolled ? "opacity-100" : "opacity-0",
-            )}
-            style={{ transform: "scaleX(0)" }}
-          />
+            className="pointer-events-none absolute inset-x-10 bottom-1 h-[2px] overflow-hidden rounded-full"
+            aria-hidden="true"
+          >
+            <div
+              ref={progressRef}
+              className={cn(
+                "h-full origin-left rounded-full bg-accent transition-opacity duration-300",
+                scrolled ? "opacity-100" : "opacity-0",
+              )}
+              style={{ transform: "scaleX(0)" }}
+            />
+          </div>
         </div>
       </header>
 
@@ -253,7 +258,7 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
           role="dialog"
           aria-modal="true"
           aria-label="Valikko"
-          className="fixed inset-0 z-40 flex flex-col bg-background pt-16 md:hidden"
+          className="fixed inset-0 z-40 flex flex-col bg-background/95 pt-20 backdrop-blur-2xl md:hidden"
         >
           <nav className="flex flex-1 flex-col justify-center overflow-y-auto px-6 pb-10" aria-label="Mobiilinavigaatio">
             {NAV.map((item, index) => (
@@ -261,13 +266,10 @@ export function Header({ contactHref }: { contactHref?: string } = {}) {
                 key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="menu-link flex items-baseline justify-between border-b border-border py-4 font-serif text-4xl text-foreground"
+                className="menu-link border-b border-border py-4 font-serif text-4xl text-foreground"
                 style={{ animationDelay: `${80 + index * 55}ms` }}
               >
                 {item.label}
-                <span className="font-sans text-[0.65rem] font-medium tracking-[0.2em] text-muted-foreground">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
               </Link>
             ))}
             <div

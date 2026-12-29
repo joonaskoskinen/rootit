@@ -30,7 +30,7 @@ export function FinalCta() {
   return (
     <section id="yhteys" className="scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:py-32 lg:px-8">
-        <p className="eyebrow">05 — Yhteystiedot</p>
+        <p className="eyebrow">Yhteystiedot</p>
         <div className="mt-8 flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <h2 className="max-w-3xl text-balance text-5xl leading-[0.96] text-foreground sm:text-6xl lg:text-7xl">
             Tarvitsetko <span className="headline-italic">uudet sivut?</span>

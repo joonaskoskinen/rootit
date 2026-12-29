@@ -40,7 +40,7 @@ const pricing = [
   {
     id: "sivut",
     label: "Uudet sivut & uudistus",
-    price: "499 €",
+    price: "299 €",
     unit: "alkaen + alv",
     tag: "Kertatyö",
     description: "Suunnittelen ja toteutan sivut, jotka kertovat mitä teet ja ohjaavat kävijän yhteydenottoon.",
@@ -95,7 +95,7 @@ export function Services() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
           <div className="max-w-3xl">
-            <p className="eyebrow">01 — Palvelut</p>
+            <p className="eyebrow">Palvelut</p>
             <h2 className="mt-6 text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl lg:text-6xl">
               Missä voin <span className="headline-italic">auttaa?</span>
             </h2>
@@ -106,14 +106,13 @@ export function Services() {
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {services.map(({ icon: Icon, title, description, details, id, href, linkLabel }, index) => (
+          {services.map(({ icon: Icon, title, description, details, id, href, linkLabel }) => (
             <article
               key={title}
               id={id}
               className="group flex min-h-72 scroll-mt-24 flex-col rounded-2xl border border-border bg-card p-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-foreground/25 sm:p-8"
             >
-              <div className="flex items-start justify-between">
-                <span className="font-serif text-2xl italic text-muted-foreground/70">{String(index + 1).padStart(2, "0")}</span>
+              <div className="flex items-start justify-end">
                 <Icon className="size-5 text-primary transition-transform duration-300 group-hover:-rotate-6" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h3 className="mt-10 text-2xl font-medium text-card-foreground">{title}</h3>
@@ -144,7 +143,7 @@ export function Services() {
         <div id="hinnoittelu" className="mt-16 scroll-mt-28 border-t border-border pt-12 lg:mt-24 lg:pt-16">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div className="max-w-md">
-              <p className="eyebrow">02 — Hinnoittelu</p>
+              <p className="eyebrow">Hinnoittelu</p>
               <h2 className="mt-6 text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl">
                 Mitä sivut <span className="headline-italic">maksavat?</span>
               </h2>

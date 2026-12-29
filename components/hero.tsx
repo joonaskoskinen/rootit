@@ -13,6 +13,18 @@ const HIGHLIGHTS = [
 export function Hero() {
   return (
     <section className="relative isolate w-full min-w-0 overflow-x-hidden">
+      <video
+        className="pointer-events-none absolute inset-0 z-0 size-full object-cover opacity-[0.12] [mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)]"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+      >
+        <source src="/hero-background.mp4" type="video/mp4" />
+      </video>
+      <div className="hero-background pointer-events-none absolute inset-0 z-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-6xl items-center gap-14 px-5 pb-20 pt-28 sm:pt-32 md:grid-cols-[minmax(0,1fr)_280px] md:gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12 lg:px-8 lg:pb-32 lg:pt-36">
         <div className="hero-intro order-1">
           <p className="eyebrow">Sivusi.com — verkkosivut &amp; uudistus</p>

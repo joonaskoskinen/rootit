@@ -5,87 +5,149 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { RequestReviewButton } from '@/components/request-review-button'
 import { WebsiteRepairPage } from '@/components/website-repair-page'
+import { SERVICES, SITE_URL, type ServiceSlug } from '@/lib/site-config'
 
-const BASE_URL = 'https://sivusi.com'
+const BASE_URL = SITE_URL
 
-const services = {
-  'verkkosivut-pienyritykselle': {
-    title: 'Verkkosivut yritykselle',
-    description: 'Selkeät, modernit ja mobiiliystävälliset verkkosivut yrityksille, yhdistyksille ja asiantuntijoille.',
-    intro: 'Yrityksesi tarvitsee verkkosivut, jotka kertovat nopeasti mitä tarjoat ja miten sinuun saa yhteyden. Rakennan sivuston, joka näyttää hyvältä, toimii puhelimella ja on helppo pitää ajan tasalla.',
-    points: ['Selkeä rakenne ja tekstit', 'Mobiiliystävällinen toteutus', 'Yhteydenottoon ohjaavat sivut', 'Tekninen ylläpito saatavilla'],
-  },
-  'verkkosivujen-uudistus': {
-    title: 'Verkkosivujen uudistus',
-    description: 'Vanhentuneiden verkkosivujen uudistus nykyaikaisiksi: uusi ilme, selkeämpi rakenne ja sujuvampi käyttö.',
-    intro: 'Vanhat sivut voivat antaa yrityksestäsi väärän kuvan. Uudistan nykyiset verkkosivusi nykyaikaisiksi ja selkeämmiksi, jotta kävijä ymmärtää heti mitä tarjoat ja löytää tiensä yhteydenottoon.',
-    points: ['Uusi ilme ja selkeämpi rakenne', 'Mobiiliystävällinen ja nopea toteutus', 'Nykyisen sisällön hyödyntäminen', 'Tekninen käyttöönotto ja julkaisu'],
-  },
-  'verkkosivujen-yllapito': {
-    title: 'Verkkosivujen ylläpito',
-    description: 'Verkkosivujen tekninen ylläpito ja pienet muutokset alk. 29 € + alv / kk.',
-    intro: 'Sinun ei tarvitse käyttää aikaa päivityksiin, korjauksiin tai pieniin sisältömuutoksiin. Huolehdin sovitusti verkkosivustosi toimivuudesta ja pidän sisällön ajan tasalla.',
-    points: ['Alk. 29 € + alv / kk', 'Tekninen ylläpito', 'Pienet sisältömuutokset', 'Joustava palvelu ilman suurta aloitusmaksua'],
-  },
-  'verkkosivujen-korjaus': {
-    title: 'Verkkosivujen korjaus',
-    description: 'Yksittäiset verkkosivujen korjaukset ilman kuukausimaksua. Korjaa toimimaton, vanha tai sekava sivu.',
-    intro: 'Tarvitsetko vain yhden asian kuntoon? Korjaan esimerkiksi mobiilinäkymän, yhteydenottolomakkeen, etusivun rakenteen tai vanhentuneen sisällön ilman kuukausimaksua.',
-    points: ['Yksittäinen sovittu työ', 'Ei kuukausimaksua', 'Selkeä hinta etukäteen', 'Sopii myös nykyisen sivuston korjaukseen'],
-  },
-} as const
-
-type ServiceSlug = keyof typeof services
+const KEYWORDS: Partial<Record<ServiceSlug, string[]>> = {
+  'verkkosivut-pienyritykselle': [
+    'verkkosivut pienyritykselle',
+    'uudet verkkosivut',
+    'verkkosivujen suunnittelu',
+    'verkkosivujen toteutus',
+    'kotisivut yritykselle',
+    'edulliset verkkosivut',
+    'verkkosivut alkaen 299 €',
+  ],
+  'verkkosivujen-uudistus': [
+    'verkkosivujen uudistus',
+    'sivuston uudistus',
+    'vanhat verkkosivut nykyaikaisiksi',
+    'verkkosivujen päivitys',
+    'verkkosivujen uudistus alkaen 299 €',
+  ],
+  'verkkosivujen-yllapito': [
+    'verkkosivujen ylläpito',
+    'sivuston ylläpito',
+    'verkkosivujen päivitykset',
+    'tekninen ylläpito',
+    'verkkosivujen ylläpito alkaen 29 €',
+  ],
+  'verkkosivujen-korjaus': [
+    'verkkosivujen korjaus',
+    'sivuston korjaus',
+    'nopea sivuston korjaus',
+    'verkkosivuston korjaus',
+    'WordPress-sivuston korjaus',
+    'rikki oleva verkkosivu',
+  ],
+}
 
 export function generateStaticParams() {
-  return Object.keys(services).map((slug) => ({ slug }))
+  return Object.keys(SERVICES).map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const service = services[slug as ServiceSlug]
+  const service = SERVICES[slug as ServiceSlug]
   if (!service) return {}
+  const url = `${BASE_URL}/palvelut/${slug}`
+  const keywords = KEYWORDS[slug as ServiceSlug] ?? [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Sivusi.com']
+
   if (slug === 'verkkosivujen-korjaus') {
     const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Sivusi.com'
-    const description = 'Onko verkkosivustosi rikki tai hidas? Sivusi.com selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
+    const description =
+      'Onko verkkosivustosi rikki tai hidas? Sivusi.com selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
     return {
       title: { absolute: title },
       description,
-      keywords: ['verkkosivujen korjaus', 'sivuston korjaus', 'nopea sivuston korjaus', 'verkkosivuston korjaus', 'WordPress-sivuston korjaus', 'verkkosivujen ylläpito'],
-      alternates: { canonical: `${BASE_URL}/palvelut/${slug}` },
-      openGraph: { title, description, url: `${BASE_URL}/palvelut/${slug}`, type: 'website', locale: 'fi_FI' },
+      keywords,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, type: 'website', locale: 'fi_FI' },
       twitter: { card: 'summary_large_image', title, description },
     }
   }
+
+  const title = `${service.title} | Sivusi.com`
+  const priceText = service.price.unit
+    ? `alkaen ${service.price.minPrice} € + alv / ${service.price.unit}`
+    : `alkaen ${service.price.minPrice} € + alv`
+  const description = `${service.description} Hinta ${priceText}.`
+
   return {
-    title: { absolute: `${service.title} | Sivusi.com` },
-    description: service.description,
-    keywords: [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Sivusi.com'],
-    alternates: { canonical: `${BASE_URL}/palvelut/${slug}` },
+    title: { absolute: title },
+    description,
+    keywords,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${service.title} | Sivusi.com`,
-      description: service.description,
-      url: `${BASE_URL}/palvelut/${slug}`,
+      title,
+      description,
+      url,
       type: 'website',
       locale: 'fi_FI',
     },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const service = services[slug as ServiceSlug]
+  const service = SERVICES[slug as ServiceSlug]
   if (!service) return null
   if (slug === 'verkkosivujen-korjaus') return <WebsiteRepairPage />
 
+  const url = `${BASE_URL}/palvelut/${slug}`
+  const hasMonthlyUnit = service.price.unit !== undefined
+
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    description: service.description,
-    provider: { '@type': 'ProfessionalService', name: 'Sivusi.com', url: BASE_URL },
-    areaServed: { '@type': 'Country', name: 'Finland' },
-    url: `${BASE_URL}/palvelut/${slug}`,
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}/#service`,
+        name: service.title,
+        description: service.description,
+        serviceType: service.title,
+        url,
+        provider: {
+          '@id': `${BASE_URL}/#organization`,
+          '@type': 'ProfessionalService',
+          name: 'Sivusi.com',
+          url: BASE_URL,
+        },
+        areaServed: { '@type': 'Country', name: 'Finland' },
+        offers: {
+          '@type': 'Offer',
+          url,
+          availability: 'https://schema.org/InStock',
+          priceCurrency: 'EUR',
+          priceSpecification: hasMonthlyUnit
+            ? {
+                '@type': 'UnitPriceSpecification',
+                price: service.price.minPrice,
+                priceCurrency: 'EUR',
+                unitCode: 'MON',
+                unitText: service.price.unit,
+                valueAddedTaxIncluded: false,
+              }
+            : {
+                '@type': 'PriceSpecification',
+                minPrice: service.price.minPrice,
+                priceCurrency: 'EUR',
+                valueAddedTaxIncluded: false,
+              },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Etusivu', item: BASE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Palvelut', item: `${BASE_URL}/#palvelut` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: url },
+        ],
+      },
+    ],
   }
 
   return (
@@ -101,6 +163,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="eyebrow">Palvelu</p>
             <h1 className="mt-6 text-balance text-5xl leading-[0.98] text-foreground sm:text-6xl">{service.title}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{service.intro}</p>
+            <p className="mt-6 text-sm text-muted-foreground">
+              <span className="text-2xl text-foreground">{service.price.minPrice} €</span> alkaen + alv
+              {hasMonthlyUnit ? ` / ${service.price.unit}` : ''}
+            </p>
           </header>
           <div className="mt-14 grid gap-10 border-t border-border pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <section>

@@ -3,13 +3,13 @@ import { DM_Sans, Instrument_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/language-context'
 import { ContactDialog } from '@/components/contact-dialog'
+import { CONTACT_EMAIL, PRICING, SITE_NAME, SITE_URL } from '@/lib/site-config'
 import './globals.css'
 
-const BASE_URL = 'https://sivusi.com'
-const SITE_NAME = 'Sivusi.com'
+const BASE_URL = SITE_URL
 const SITE_TITLE = 'Verkkosivut ja verkkosivujen uudistus | Sivusi.com'
 const SITE_DESCRIPTION =
-  'Sivusi.com suunnittelee ja toteuttaa verkkosivut sekä uudistaa vanhentuneet sivustot nykyaikaisiksi. Selkeä hinnoittelu ja suora yhteys tekijään.'
+  'Sivusi.com suunnittelee ja toteuttaa verkkosivut sekä uudistaa vanhentuneet sivustot nykyaikaisiksi. Verkkosivut alkaen 299 € + alv. Selkeä hinnoittelu ja suora yhteys tekijään.'
 
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' })
 const instrumentSerif = Instrument_Serif({
@@ -92,9 +92,13 @@ const structuredData = {
       description:
         'Sivusi.com suunnittelee ja toteuttaa verkkosivut ja uudistaa vanhentuneet verkkosivut nykyaikaisiksi pienyrityksille ja yrittäjille.',
       url: BASE_URL,
-      email: 'mailto:joonas@sivusi.com',
+      email: `mailto:${CONTACT_EMAIL}`,
+      logo: { '@type': 'ImageObject', url: `${BASE_URL}/sivusi-icon.png` },
+      image: `${BASE_URL}/sivusi-logo.png`,
       areaServed: { '@type': 'Country', name: 'Finland' },
-      priceRange: '€€',
+      address: { '@type': 'PostalAddress', addressCountry: 'FI' },
+      priceRange: `Alkaen ${PRICING.websites.from} €`,
+      currenciesAccepted: 'EUR',
       serviceType: [
         'Verkkosivujen suunnittelu ja toteutus',
         'Verkkosivujen uudistus',
@@ -102,6 +106,65 @@ const structuredData = {
         'Verkkosivujen korjaus',
       ],
       knowsLanguage: ['fi'],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        email: CONTACT_EMAIL,
+        availableLanguage: ['Finnish'],
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Verkkosivujen suunnittelu, uudistus ja ylläpito',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: PRICING.websites.label,
+              description: 'Uudet verkkosivut ja vanhojen sivustojen uudistus.',
+            },
+            url: `${BASE_URL}/palvelut/verkkosivut-pienyritykselle`,
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: String(PRICING.websites.from),
+              priceCurrency: 'EUR',
+              valueAddedTaxIncluded: false,
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: PRICING.maintenance.label,
+              description: 'Verkkosivujen tekninen ylläpito ja pienet muutokset.',
+            },
+            url: `${BASE_URL}/palvelut/verkkosivujen-yllapito`,
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: String(PRICING.maintenance.from),
+              priceCurrency: 'EUR',
+              unitCode: 'MON',
+              unitText: PRICING.maintenance.unit,
+              valueAddedTaxIncluded: false,
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: PRICING.fixes.label,
+              description: 'Yksittäiset verkkosivujen korjaukset ilman kuukausimaksua.',
+            },
+            url: `${BASE_URL}/palvelut/verkkosivujen-korjaus`,
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: String(PRICING.fixes.from),
+              priceCurrency: 'EUR',
+              valueAddedTaxIncluded: false,
+            },
+          },
+        ],
+      },
     },
     {
       '@type': 'WebSite',

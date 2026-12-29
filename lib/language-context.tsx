@@ -129,7 +129,7 @@ const translations = {
     "pricing.oneoff.note": "Hinta riippuu työn laajuudesta. Kerron arvion etukäteen.",
 
     "pricing.project": "Sivustoprojektit",
-    "pricing.project.price": "499 €",
+    "pricing.project.price": "299 €",
     "pricing.project.priceNote": "alkaen",
     "pricing.project.desc": "Verkkosivujen uudistus tai uudet sivut",
     "pricing.project.f1": "Ilmainen demoversio",
@@ -399,7 +399,7 @@ const translations = {
     "pricing.oneoff.note": "Price depends on scope. I'll give you an estimate upfront.",
 
     "pricing.project": "Website rebuild",
-    "pricing.project.price": "€500",
+    "pricing.project.price": "€300",
     "pricing.project.priceNote": "from",
     "pricing.project.desc": "Website rebuild or completely new site",
     "pricing.project.f1": "Free demo version",

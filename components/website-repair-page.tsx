@@ -3,6 +3,52 @@ import { ArrowLeft, ArrowRight, Check, Code2, Gauge, Globe2, MailWarning, Refres
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WebsiteRepairForm } from "@/components/website-repair-form"
+import { SITE_URL } from "@/lib/site-config"
+
+const REPAIR_URL = `${SITE_URL}/palvelut/verkkosivujen-korjaus`
+
+const repairSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${REPAIR_URL}#service`,
+      name: "Verkkosivujen korjaus",
+      description:
+        "Verkkosivujen korjaus ja vianetsintä: rikki mennyt, hidas tai vanhentunut sivusto kuntoon. Ongelman kartoitus maksutta.",
+      serviceType: "Verkkosivujen korjaus",
+      url: REPAIR_URL,
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+        "@type": "ProfessionalService",
+        name: "Sivusi.com",
+        url: SITE_URL,
+      },
+      areaServed: { "@type": "Country", name: "Finland" },
+      offers: {
+        "@type": "Offer",
+        url: REPAIR_URL,
+        availability: "https://schema.org/InStock",
+        description: "Ongelman kartoitus maksutta. Korjaustyöt hinnoitellaan erikseen ennen aloitusta.",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          price: "0",
+          priceCurrency: "EUR",
+          valueAddedTaxIncluded: true,
+        },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${REPAIR_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Etusivu", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Palvelut", item: `${SITE_URL}/#palvelut` },
+        { "@type": "ListItem", position: 3, name: "Verkkosivujen korjaus", item: REPAIR_URL },
+      ],
+    },
+  ],
+}
 
 const problems = [
   { icon: ShieldAlert, title: "WordPress-sivusto ei toimi", description: "Sivusto kaatuu, näyttää virheilmoituksen tai ei avaudu lainkaan." },
@@ -23,6 +69,7 @@ const steps = [
 export function WebsiteRepairPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(repairSchema) }} />
       <Header contactHref="#kartoitus" />
       <main id="sisalto" className="flex-1">
         <section className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:pb-28 sm:pt-32 lg:px-8">
@@ -64,7 +111,7 @@ export function WebsiteRepairPage() {
 
         <section className="border-t border-border">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
-            <p className="eyebrow">01 — Apua ongelmatilanteisiin</p>
+            <p className="eyebrow">Apua ongelmatilanteisiin</p>
             <h2 className="mt-6 max-w-3xl text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl">
               Mitä voin auttaa <span className="headline-italic">korjaamaan?</span>
             </h2>
@@ -72,13 +119,12 @@ export function WebsiteRepairPage() {
               Verkkosivuston korjaus voi olla pieni yksittäinen työ tai laajempi selvitys. Autan myös, kun tarvitset WordPress-sivuston korjausta.
             </p>
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {problems.map(({ icon: Icon, title, description }, index) => (
+              {problems.map(({ icon: Icon, title, description }) => (
                 <article
                   key={title}
                   className="group flex flex-col rounded-2xl border border-border bg-card p-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-foreground/25"
                 >
-                  <div className="flex items-start justify-between">
-                    <span className="font-serif text-2xl italic text-muted-foreground/70">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="flex items-start justify-end">
                     <Icon className="size-5 text-primary transition-transform duration-300 group-hover:-rotate-6" strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <h3 className="mt-8 text-xl font-medium text-card-foreground">{title}</h3>
@@ -91,15 +137,14 @@ export function WebsiteRepairPage() {
 
         <section className="border-t border-border">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
-            <p className="eyebrow">02 — Selkeästi alusta loppuun</p>
+            <p className="eyebrow">Selkeästi alusta loppuun</p>
             <h2 className="mt-6 text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl">
               Miten palvelu <span className="headline-italic">toimii?</span>
             </h2>
             <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step, index) => (
+              {steps.map((step) => (
                 <li key={step.title} className="border-t border-border pt-5">
-                  <span className="font-serif text-lg italic text-accent">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-xl font-medium text-foreground">{step.title}</h3>
+                  <h3 className="text-xl font-medium text-foreground">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
                 </li>
               ))}
@@ -111,7 +156,7 @@ export function WebsiteRepairPage() {
           <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
               <div>
-                <p className="eyebrow">03 — Ei yllätyksiä</p>
+                <p className="eyebrow">Ei yllätyksiä</p>
                 <h2 className="mt-6 text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl">
                   Ongelman kartoitus maksaa <span className="headline-italic">0 €.</span>
                 </h2>
@@ -134,7 +179,7 @@ export function WebsiteRepairPage() {
         <section id="kartoitus" className="scroll-mt-28 border-t border-border">
           <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-20 sm:py-28 lg:flex-row lg:gap-20 lg:px-8">
             <div className="lg:w-2/5">
-              <p className="eyebrow">04 — Ota yhteyttä</p>
+              <p className="eyebrow">Ota yhteyttä</p>
               <h2 className="mt-6 text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl">
                 Kerro, mikä sivustolla <span className="headline-italic">mietityttää.</span>
               </h2>
