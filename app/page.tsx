@@ -1,5 +1,6 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
+import { Differentiation } from "@/components/differentiation"
 import { Services } from "@/components/services"
 import { BeforeAfter } from "@/components/before-after"
 import { FaqSection } from "@/components/faq-section"
@@ -12,6 +13,7 @@ export default function Home(): React.JSX.Element {
       <Header />
       <main id="sisalto">
         <Hero />
+        <Differentiation />
         <Services />
         <BeforeAfter />
         <FaqSection />

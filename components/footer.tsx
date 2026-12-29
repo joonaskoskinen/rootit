@@ -24,7 +24,7 @@ export function Footer() {
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Verkkosivut ja verkkosivujen uudistus pienyrityksille, yrittäjille ja yhdistyksille.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">Palvelen koko Suomessa etänä.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Palvelemme koko Suomessa etänä.</p>
           </div>
 
           <div className="flex gap-14">

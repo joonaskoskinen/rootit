@@ -14,7 +14,7 @@ export function Hero() {
   return (
     <section className="relative isolate w-full min-w-0 overflow-x-hidden">
       <video
-        className="pointer-events-none absolute inset-0 z-0 size-full object-cover opacity-[0.05] [mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 z-0 size-full object-cover opacity-[0.05] [mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)] motion-reduce:hidden"
         autoPlay
         muted
         loop
@@ -32,7 +32,7 @@ export function Hero() {
             Verkkosivut <span className="headline-italic headline-reveal">uuteen</span> uskoon.
           </h1>
           <p className="mt-7 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-muted-foreground sm:text-lg">
-            Suunnittelen ja toteutan uudet verkkosivut sekä uudistan vanhentuneet sivustot nykyaikaisiksi ja selkeiksi. Kerron hinnan tai hinta-arvion ennen työn aloittamista.
+            Käsin suunnitellut verkkosivut yrityksille, jotka haluavat erottua. Nopeat, mobiiliystävälliset sivut, jotka herättävät kiinnostusta ja luottamusta.
           </p>
           <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
             <RequestReviewButton label="Pyydä tarjous" className="w-full sm:w-auto" />
@@ -40,7 +40,7 @@ export function Hero() {
               Tutustu palveluihin
             </Link>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">Yhteydenotto ei sido sinua tilaamaan. Palaan asiaan vuorokauden sisällä.</p>
+          <p className="mt-4 text-sm text-muted-foreground">Yhteydenotto ei sido sinua tilaamaan. Palaamme asiaan vuorokauden sisällä.</p>
 
           <dl className="mt-12 grid max-w-xl gap-x-8 gap-y-5 border-t border-border pt-7 sm:grid-cols-3">
             {HIGHLIGHTS.map((item) => (

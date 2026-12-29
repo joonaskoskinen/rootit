@@ -9,18 +9,18 @@ const steps = [
     icon: MessageSquareText,
     title: "Kerro tarpeestasi",
     description: "Lähetä viesti ja kerro omin sanoin, millaiset sivut tarvitset tai mikä nykyisissä mättää.",
-    detail: "Viestin voi lähettää lomakkeella tai sähköpostilla. Vastaan yleensä vuorokauden sisällä.",
+    detail: "Viestin voi lähettää lomakkeella tai sähköpostilla. Vastaamme yleensä vuorokauden sisällä.",
   },
   {
     icon: ClipboardCheck,
     title: "Saat suunnitelman ja hinnan",
-    description: "Ehdotan rakennetta ja ulkoasua sekä kerron, mitä työ maksaa.",
+    description: "Ehdotamme rakennetta ja ulkoasua sekä kerromme, mitä työ maksaa.",
     detail: "Saat hinta-arvion ennen aloitusta. Töitä ei aloiteta ilman hyväksyntääsi.",
   },
   {
     icon: Rocket,
-    title: "Toteutan ja julkaisen",
-    description: "Rakennan sivut, viimeistelen ne puhelimelle ja julkaisen käyttöön.",
+    title: "Toteutamme ja julkaisemme",
+    description: "Rakennamme sivut, viimeistelemme ne puhelimelle ja julkaisemme käyttöön.",
     detail: "Julkaisun jälkeen voit pyytää muutoksia tai sopia ylläpidosta erikseen.",
   },
 ]

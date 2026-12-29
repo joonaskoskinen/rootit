@@ -183,11 +183,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <aside className="surface h-fit rounded-2xl p-7 sm:p-8">
               <p className="eyebrow">Seuraava askel</p>
               <h2 className="mt-5 text-3xl leading-tight text-foreground">Pyydä maksuton arvio</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Kerron suoraan, mikä ratkaisu sopii tilanteeseesi: jatkuva palvelu tai yksittäinen korjaus.</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Kerromme suoraan, mikä ratkaisu sopii tilanteeseesi: jatkuva palvelu tai yksittäinen korjaus.</p>
               <div className="mt-7">
                 <RequestReviewButton label="Pyydä ilmainen arvio" className="w-full" />
               </div>
-              <p className="mt-4 text-xs text-muted-foreground">Vastaan yleensä vuorokauden sisällä.</p>
+              <p className="mt-4 text-xs text-muted-foreground">Vastaamme yleensä vuorokauden sisällä.</p>
             </aside>
           </div>
           <div className="mt-16 border-t border-border pt-8">

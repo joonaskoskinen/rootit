@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { DM_Sans, Instrument_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { LanguageProvider } from '@/lib/language-context'
 import { ContactDialog } from '@/components/contact-dialog'
 import { CONTACT_EMAIL, PRICING, SITE_NAME, SITE_URL } from '@/lib/site-config'
 import './globals.css'
@@ -192,10 +191,8 @@ export default function RootLayout({
         />
       </head>
       <body className={`${dmSans.variable} ${instrumentSerif.variable} font-sans`}>
-        <LanguageProvider>
-          {children}
-          <ContactDialog />
-        </LanguageProvider>
+        {children}
+        <ContactDialog />
         <Analytics />
       </body>
     </html>

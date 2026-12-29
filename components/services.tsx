@@ -10,7 +10,7 @@ const services = [
   {
     icon: Globe,
     title: "Uudet verkkosivut",
-    description: "Suunnittelen ja rakennan yrityksellesi selkeät sivut, jotka kertovat mitä teet ja ohjaavat asiakkaat yhteydenottoon.",
+    description: "Suunnittelemme ja rakennamme yrityksellesi selkeät sivut, jotka kertovat mitä teet ja ohjaavat asiakkaat yhteydenottoon.",
     details: ["Suunnittelu", "Toteutus", "Julkaisu"],
     id: "verkkosivut",
     href: "/palvelut/verkkosivut-pienyritykselle",
@@ -28,7 +28,7 @@ const services = [
   {
     icon: Wrench,
     title: "Ylläpito ja korjaukset",
-    description: "Hoidan pienet muutokset, päivitykset ja korjaukset, jotta sivusi pysyvät toimivina ja ajan tasalla.",
+    description: "Hoidamme pienet muutokset, päivitykset ja korjaukset, jotta sivusi pysyvät toimivina ja ajan tasalla.",
     details: ["Ylläpito", "Päivitykset", "Korjaukset"],
     id: "yllapito",
     href: "/palvelut/verkkosivujen-yllapito",
@@ -43,7 +43,7 @@ const pricing = [
     price: "299 €",
     unit: "alkaen + alv",
     tag: "Kertatyö",
-    description: "Suunnittelen ja toteutan sivut, jotka kertovat mitä teet ja ohjaavat kävijän yhteydenottoon.",
+    description: "Suunnittelemme ja toteutamme sivut, jotka kertovat mitä teet ja ohjaavat kävijän yhteydenottoon.",
     includes: ["Suunnittelu ja rakenne", "Toteutus ja julkaisu", "Mobiiliystävällinen toteutus", "Hinta-arvio ennen aloitusta"],
     category: "Uudet verkkosivut",
   },
@@ -53,7 +53,7 @@ const pricing = [
     price: "29 €",
     unit: "/ kk alkaen + alv",
     tag: "Jatkuva",
-    description: "Pidän sivusi toimivina ja ajan tasalla ilman, että sinun tarvitsee miettiä päivityksiä itse.",
+    description: "Pidämme sivusi toimivina ja ajan tasalla ilman, että sinun tarvitsee miettiä päivityksiä itse.",
     includes: ["Tekninen ylläpito", "Pienet sisältömuutokset", "Päivitykset ja korjaukset"],
     category: "Ylläpito ja päivitykset",
   },
@@ -97,7 +97,7 @@ export function Services() {
           <div className="max-w-3xl">
             <p className="eyebrow">Palvelut</p>
             <h2 className="mt-6 text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl lg:text-6xl">
-              Missä voin <span className="headline-italic">auttaa?</span>
+              Missä voimme <span className="headline-italic">auttaa?</span>
             </h2>
           </div>
           <p className="max-w-xs text-base leading-relaxed text-muted-foreground">
@@ -148,7 +148,7 @@ export function Services() {
                 Mitä sivut <span className="headline-italic">maksavat?</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Kerron hinnan tai hinta-arvion ennen työn aloittamista. Jokainen projekti hinnoitellaan sivujen laajuuden ja sisällön mukaan.
+                Kerromme hinnan tai hinta-arvion ennen työn aloittamista. Jokainen projekti hinnoitellaan sivujen laajuuden ja sisällön mukaan.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Saat aina hinta-arvion etukäteen, eikä töitä aloiteta ilman hyväksyntääsi.

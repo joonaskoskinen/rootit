@@ -71,8 +71,8 @@ export function ContactDialog() {
               </Dialog.Title>
               <Dialog.Description className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
                 {status === "success"
-                  ? "Palaan asiaan vuorokauden sisällä. Yhteydenotto ei sido sinua mihinkään."
-                  : "Vastaan yleensä vuorokauden sisällä. Yhteydenotto ei sido sinua tilaamaan mitään."}
+                  ? "Palaamme asiaan vuorokauden sisällä. Yhteydenotto ei sido sinua mihinkään."
+                  : "Vastaamme yleensä vuorokauden sisällä. Yhteydenotto ei sido sinua tilaamaan mitään."}
               </Dialog.Description>
             </div>
             <Dialog.Close
@@ -156,7 +156,7 @@ export function ContactDialog() {
               )}
 
               <div className="mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-muted-foreground">Vastaan yleensä vuorokauden sisällä.</p>
+                <p className="text-xs text-muted-foreground">Vastaamme yleensä vuorokauden sisällä.</p>
                 <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full disabled:opacity-60 sm:w-auto">
                   {status === "sending" ? (
                     <>

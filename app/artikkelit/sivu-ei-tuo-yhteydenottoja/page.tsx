@@ -85,7 +85,7 @@ export default function SivuEiTuoYhteydenottojaPage() {
               Jos yhteydenottolomake kysyy kymmenen kenttää tai puhelinsoitto tuntuu isolta askeleelta, moni jättää sen tekemättä. Kynnys ottaa yhteyttä kannattaa pitää mahdollisimman matalana, varsinkin ensimmäisessä kontaktissa.
             </p>
             <p>
-              Usein toimii parhaiten lyhyt lomake tai selkeä lupaus siitä, mitä tapahtuu yhteydenoton jälkeen - esimerkiksi "vastaan vuorokauden sisällä".
+              Usein toimii parhaiten lyhyt lomake tai selkeä lupaus siitä, mitä tapahtuu yhteydenoton jälkeen - esimerkiksi "vastaamme vuorokauden sisällä".
             </p>
 
             <h2 className="mt-12 text-2xl font-semibold">5. Sivu on hidas tai hankala mobiilissa</h2>

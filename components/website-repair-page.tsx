@@ -55,14 +55,14 @@ const problems = [
   { icon: Gauge, title: "Hidas sivusto", description: "Sivusto latautuu hitaasti tai toimii huonosti eri laitteilla." },
   { icon: RefreshCw, title: "Päivitysten aiheuttamat virheet", description: "Päivityksen jälkeen sivu tai jokin sen osa lakkasi toimimasta." },
   { icon: MailWarning, title: "Lomake ei toimi", description: "Yhteydenottolomake ei lähetä viestejä tai viestit eivät saavu perille." },
-  { icon: Code2, title: "Ulkoasu ja toiminnallisuus", description: "Korjaan rikkinäisiä näkymiä ja toimintoja nykyisellä sivustollasi." },
+  { icon: Code2, title: "Ulkoasu ja toiminnallisuus", description: "Korjaamme rikkinäisiä näkymiä ja toimintoja nykyisellä sivustollasi." },
   { icon: Globe2, title: "Domain, DNS ja SSL", description: "Apua verkkotunnuksen, nimipalvelujen ja suojaussertifikaatin ongelmiin." },
 ]
 
 const steps = [
   { title: "Ota yhteyttä", description: "Kerro lyhyesti verkkosivustosi ongelmasta." },
-  { title: "Maksuton kartoitus", description: "Selvitän ongelman alustavasti ja arvioin sen syyn." },
-  { title: "Saat hinta-arvion", description: "Kerron ehdotetun korjaustavan ja työn hinnan ennen aloittamista." },
+  { title: "Maksuton kartoitus", description: "Selvitämme ongelman alustavasti ja arvioimme sen syyn." },
+  { title: "Saat hinta-arvion", description: "Kerromme ehdotetun korjaustavan ja työn hinnan ennen aloittamista." },
   { title: "Päätät itse", description: "Työ aloitetaan vasta hyväksyntäsi jälkeen." },
 ]
 
@@ -83,7 +83,7 @@ export function WebsiteRepairPage() {
                 Verkkosivut rikki? <span className="headline-italic">Selvitetään ongelma maksutta.</span>
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                Toimiiko verkkosivustosi hitaasti, kaatuuko se päivitysten jälkeen tai onko jokin toiminto lakannut toimimasta? Selvitän ongelman syyn ja ehdotan sopivaa korjaustapaa.
+                Toimiiko verkkosivustosi hitaasti, kaatuuko se päivitysten jälkeen tai onko jokin toiminto lakannut toimimasta? Selvitämme ongelman syyn ja ehdotamme sopivaa korjaustapaa.
               </p>
               <a href="#kartoitus" className="btn btn-primary group mt-8">
                 Pyydä maksuton kartoitus
@@ -113,10 +113,10 @@ export function WebsiteRepairPage() {
           <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
             <p className="eyebrow">Apua ongelmatilanteisiin</p>
             <h2 className="mt-6 max-w-3xl text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl">
-              Mitä voin auttaa <span className="headline-italic">korjaamaan?</span>
+              Mitä voimme auttaa <span className="headline-italic">korjaamaan?</span>
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Verkkosivuston korjaus voi olla pieni yksittäinen työ tai laajempi selvitys. Autan myös, kun tarvitset WordPress-sivuston korjausta.
+              Verkkosivuston korjaus voi olla pieni yksittäinen työ tai laajempi selvitys. Autamme myös, kun tarvitset WordPress-sivuston korjausta.
             </p>
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {problems.map(({ icon: Icon, title, description }) => (
@@ -184,7 +184,7 @@ export function WebsiteRepairPage() {
                 Kerro, mikä sivustolla <span className="headline-italic">mietityttää.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Kuvaile ongelma omin sanoin. Selvitän, miten sivuston korjaus kannattaa aloittaa.
+                Kuvaile ongelma omin sanoin. Selvitämme, miten sivuston korjaus kannattaa aloittaa.
               </p>
             </div>
             <div className="surface w-full rounded-2xl p-7 sm:p-10 lg:w-3/5">

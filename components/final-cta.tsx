@@ -56,7 +56,7 @@ export function FinalCta() {
               </div>
             </div>
             <p aria-live="polite" className="mt-3 text-xs text-muted-foreground">
-              {copied ? "Sähköpostiosoite kopioitu leikepöydälle." : "Vastaan yleensä vuorokauden sisällä."}
+              {copied ? "Sähköpostiosoite kopioitu leikepöydälle." : "Vastaamme yleensä vuorokauden sisällä."}
             </p>
           </div>
         </div>

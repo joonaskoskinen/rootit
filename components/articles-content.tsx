@@ -10,7 +10,7 @@ const articles = [
   {
     id: 1,
     title: "WordPress-sivusto ei toimi? Näin selvität yleisimmät ongelmat",
-    description: "WordPress on suosittu, mutta välillä se temppuilee. Käyn läpi tyypillisimmät ongelmat: valkoinen ruutu, hitaus, päivitykset ja lisäosat. Opit tunnistamaan ongelman ja saat selkeät ohjeet ensiapuun.",
+    description: "WordPress on suosittu, mutta välillä se temppuilee. Käymme läpi tyypillisimmät ongelmat: valkoinen ruutu, hitaus, päivitykset ja lisäosat. Opit tunnistamaan ongelman ja saat selkeät ohjeet ensiapuun.",
     category: "WordPress",
     readTime: "8 min",
     href: "/artikkelit/wordpress-ei-toimi",
@@ -18,7 +18,7 @@ const articles = [
   {
     id: 2,
     title: "Miksi sivusto on hidas ja miksi se maksaa asiakkaita?",
-    description: "Kävijä ei odota. Jos sivu ei ehdi näyttää mitään muutamassa sekunnissa, suurin osa lähtee pois. Käyn läpi yleisimmät syyt hitauteen ja mistä korjaus kannattaa aloittaa.",
+    description: "Kävijä ei odota. Jos sivu ei ehdi näyttää mitään muutamassa sekunnissa, suurin osa lähtee pois. Käymme läpi yleisimmät syyt hitauteen ja mistä korjaus kannattaa aloittaa.",
     category: "Nopeus",
     readTime: "6 min",
     href: "/artikkelit/sivun-nopeus",
@@ -26,7 +26,7 @@ const articles = [
   {
     id: 3,
     title: "Domain ja DNS: Mitä ne ovat ja miksi ne ovat tärkeitä?",
-    description: "Domain on verkkosivusi osoite ja DNS ohjaa liikenteen oikeaan paikkaan. Kerron yksinkertaisesti miten ne toimivat, mitä virheitä kannattaa välttää ja milloin kannattaa pyytää apua.",
+    description: "Domain on verkkosivusi osoite ja DNS ohjaa liikenteen oikeaan paikkaan. Kerromme yksinkertaisesti miten ne toimivat, mitä virheitä kannattaa välttää ja milloin kannattaa pyytää apua.",
     category: "Domain & DNS",
     readTime: "7 min",
     href: "/artikkelit/domain-ja-dns",
@@ -34,7 +34,7 @@ const articles = [
   {
     id: 4,
     title: "Verkkosivujen tietoturva: 5 asiaa jotka jokaisen pitäisi tietää",
-    description: "Tietoturva ei ole vain suurten yritysten asia. Käyn läpi viisi perusasiaa: SSL-sertifikaatti, päivitykset, salasanat, varmuuskopiot ja käyttöoikeudet. Pienetkin toimet tekevät ison eron.",
+    description: "Tietoturva ei ole vain suurten yritysten asia. Käymme läpi viisi perusasiaa: SSL-sertifikaatti, päivitykset, salasanat, varmuuskopiot ja käyttöoikeudet. Pienetkin toimet tekevät ison eron.",
     category: "Tietoturva",
     readTime: "5 min",
     href: "/artikkelit/verkkosivujen-tietoturva",
@@ -42,7 +42,7 @@ const articles = [
   {
     id: 5,
     title: "Miksi kotisivu ei tuo yhteydenottoja? 6 yleistä syytä",
-    description: "Sivulla on kävijöitä, mutta yhteydenottoja ei tule? Käyn läpi kuusi yleisintä syytä, jotka estävät kävijää ottamasta yhteyttä - ja mistä korjaus kannattaa aloittaa.",
+    description: "Sivulla on kävijöitä, mutta yhteydenottoja ei tule? Käymme läpi kuusi yleisintä syytä, jotka estävät kävijää ottamasta yhteyttä - ja mistä korjaus kannattaa aloittaa.",
     category: "Konversio",
     readTime: "7 min",
     href: "/artikkelit/sivu-ei-tuo-yhteydenottoja",
@@ -168,7 +168,7 @@ export function ArticlesContent() {
             </h2>
             <div className="max-w-md">
               <p className="text-base leading-relaxed text-muted-foreground">
-                Artikkelit auttavat ymmärtämään ongelmia, mutta joskus on helpompaa pyytää apua. Kerro tarpeestasi ja palaan asiaan vuorokauden sisällä.
+                Artikkelit auttavat ymmärtämään ongelmia, mutta joskus on helpompaa pyytää apua. Kerro tarpeestasi ja palaamme asiaan vuorokauden sisällä.
               </p>
               <RequestReviewButton label="Ota yhteyttä" className="mt-7" />
             </div>
