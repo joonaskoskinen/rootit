@@ -1,30 +1,91 @@
-import { MessageSquareText, ClipboardCheck, Wrench } from "lucide-react"
+"use client"
+
+import { useState } from "react"
+import { ClipboardCheck, MessageSquareText, Plus, Rocket } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 const steps = [
-  { icon: MessageSquareText, title: "Kerro tarpeestasi", description: "Lähetä viesti ja kerro omin sanoin, miten voin auttaa." },
-  { icon: ClipboardCheck, title: "Sovitaan työstä", description: "Kerron, miten voin auttaa ja mitä työ maksaa tai mitä sen arvioidaan maksavan." },
-  { icon: Wrench, title: "Asia etenee", description: "Toteutan sovitun työn ja pidän sinut ajan tasalla." },
+  {
+    icon: MessageSquareText,
+    title: "Kerro tarpeestasi",
+    description: "Lähetä viesti ja kerro omin sanoin, millaiset sivut tarvitset tai mikä nykyisissä mättää.",
+    detail: "Viestin voi lähettää lomakkeella tai sähköpostilla. Vastaamme yleensä vuorokauden sisällä.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Saat suunnitelman ja hinnan",
+    description: "Ehdotamme rakennetta ja ulkoasua sekä kerromme, mitä työ maksaa.",
+    detail: "Saat hinta-arvion ennen aloitusta. Töitä ei aloiteta ilman hyväksyntääsi.",
+  },
+  {
+    icon: Rocket,
+    title: "Toteutamme ja julkaisemme",
+    description: "Rakennamme sivut, viimeistelemme ne puhelimelle ja julkaisemme käyttöön.",
+    detail: "Julkaisun jälkeen voit pyytää muutoksia tai sopia ylläpidosta erikseen.",
+  },
 ]
 
 export function BeforeAfter() {
+  const [openStep, setOpenStep] = useState(0)
+
   return (
     <section id="miten-toimii" className="scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28 lg:px-8">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Näin se toimii</p>
-            <h2 className="mt-5 text-balance text-4xl font-medium leading-tight text-foreground sm:text-5xl">Näin saat <em className="hero-emphasis">apua.</em></h2>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow">Näin se toimii</p>
+            <h2 className="mt-6 text-balance text-4xl leading-[1.02] text-foreground sm:text-5xl">
+              Näin saat <span className="headline-italic">uudet sivut.</span>
+            </h2>
+            <p className="mt-5 max-w-xs text-base leading-relaxed text-muted-foreground">
+              Sinun ei tarvitse tietää valmiiksi, millaiset sivut tarvitset. Avaa vaiheet alta.
+            </p>
           </div>
-          <p className="max-w-xs text-base leading-relaxed text-muted-foreground">Sinun ei tarvitse tietää valmiiksi, mikä on vialla.</p>
-        </div>
-        <div className="glass-surface mt-12 grid overflow-hidden rounded-3xl border md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="flex flex-col border-b border-border p-7 last:border-b-0 sm:p-8 md:border-b-0 md:border-r md:last:border-r-0">
-              <div className="flex size-12 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary"><Icon className="size-5" strokeWidth={1.6} aria-hidden="true" /></div>
-              <h3 className="mt-8 text-xl font-medium text-foreground">{title}</h3>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">{description}</p>
-            </article>
-          ))}
+
+          <div className="border-t border-border">
+            {steps.map(({ icon: Icon, title, description, detail }, index) => {
+              const isOpen = openStep === index
+              return (
+                <div key={title} className="border-b border-border">
+                  <button
+                    type="button"
+                    onClick={() => setOpenStep(isOpen ? -1 : index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`step-panel-${index}`}
+                    className="group flex w-full items-start gap-5 py-6 text-left"
+                  >
+                    <span className="flex-1">
+                      <span className="flex items-center gap-3 text-xl font-medium text-foreground sm:text-2xl">
+                        <Icon className="size-5 shrink-0 text-primary" strokeWidth={1.6} aria-hidden="true" />
+                        {title}
+                      </span>
+                      <span className="mt-2 block text-[0.95rem] leading-relaxed text-muted-foreground">{description}</span>
+                    </span>
+                    <Plus
+                      className={cn(
+                        "mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:text-foreground",
+                        isOpen && "rotate-45 text-foreground",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <div
+                    id={`step-panel-${index}`}
+                    className={cn(
+                      "grid transition-[grid-template-rows] duration-500 ease-out",
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="max-w-lg pb-6 pl-8 text-sm leading-relaxed text-muted-foreground">
+                        {detail}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

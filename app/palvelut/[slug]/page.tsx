@@ -5,112 +5,196 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { RequestReviewButton } from '@/components/request-review-button'
 import { WebsiteRepairPage } from '@/components/website-repair-page'
+import { SERVICES, SITE_URL, type ServiceSlug } from '@/lib/site-config'
 
-const BASE_URL = 'https://rootit.fi'
+const BASE_URL = SITE_URL
 
-const services = {
-  'verkkosivut-pienyritykselle': {
-    title: 'Verkkosivut yritykselle',
-    description: 'Selkeät, modernit ja mobiiliystävälliset verkkosivut yrityksille, yhdistyksille ja asiantuntijoille.',
-    intro: 'Yrityksesi tarvitsee verkkosivut, jotka kertovat nopeasti mitä tarjoat ja miten sinuun saa yhteyden. Rakennan sivuston, joka näyttää hyvältä, toimii puhelimella ja on helppo pitää ajan tasalla.',
-    points: ['Selkeä rakenne ja tekstit', 'Mobiiliystävällinen toteutus', 'Yhteydenottoon ohjaavat sivut', 'Tekninen ylläpito saatavilla'],
-  },
-  'verkkosivujen-yllapito': {
-    title: 'Verkkosivujen ylläpito',
-    description: 'Verkkosivujen tekninen ylläpito ja pienet muutokset alk. 29 € + alv / kk.',
-    intro: 'Sinun ei tarvitse käyttää aikaa päivityksiin, korjauksiin tai pieniin sisältömuutoksiin. Huolehdin sovitusti verkkosivustosi toimivuudesta ja pidän sisällön ajan tasalla.',
-    points: ['Alk. 29 € + alv / kk', 'Tekninen ylläpito', 'Pienet sisältömuutokset', 'Joustava palvelu ilman suurta aloitusmaksua'],
-  },
-  'verkkosivujen-korjaus': {
-    title: 'Verkkosivujen korjaus',
-    description: 'Yksittäiset verkkosivujen korjaukset ilman kuukausimaksua. Korjaa toimimaton, vanha tai sekava sivu.',
-    intro: 'Tarvitsetko vain yhden asian kuntoon? Korjaan esimerkiksi mobiilinäkymän, yhteydenottolomakkeen, etusivun rakenteen tai vanhentuneen sisällön ilman kuukausimaksua.',
-    points: ['Yksittäinen sovittu työ', 'Ei kuukausimaksua', 'Selkeä hinta etukäteen', 'Sopii myös nykyisen sivuston korjaukseen'],
-  },
-} as const
-
-type ServiceSlug = keyof typeof services
+const KEYWORDS: Partial<Record<ServiceSlug, string[]>> = {
+  'verkkosivut-pienyritykselle': [
+    'verkkosivut pienyritykselle',
+    'uudet verkkosivut',
+    'verkkosivujen suunnittelu',
+    'verkkosivujen toteutus',
+    'kotisivut yritykselle',
+    'edulliset verkkosivut',
+    'verkkosivut alkaen 299 €',
+  ],
+  'verkkosivujen-uudistus': [
+    'verkkosivujen uudistus',
+    'sivuston uudistus',
+    'vanhat verkkosivut nykyaikaisiksi',
+    'verkkosivujen päivitys',
+    'verkkosivujen uudistus alkaen 299 €',
+  ],
+  'verkkosivujen-yllapito': [
+    'verkkosivujen ylläpito',
+    'sivuston ylläpito',
+    'verkkosivujen päivitykset',
+    'tekninen ylläpito',
+    'verkkosivujen ylläpito alkaen 29 €',
+  ],
+  'verkkosivujen-korjaus': [
+    'verkkosivujen korjaus',
+    'sivuston korjaus',
+    'nopea sivuston korjaus',
+    'verkkosivuston korjaus',
+    'WordPress-sivuston korjaus',
+    'rikki oleva verkkosivu',
+  ],
+}
 
 export function generateStaticParams() {
-  return Object.keys(services).map((slug) => ({ slug }))
+  return Object.keys(SERVICES).map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const service = services[slug as ServiceSlug]
+  const service = SERVICES[slug as ServiceSlug]
   if (!service) return {}
+  const url = `${BASE_URL}/palvelut/${slug}`
+  const keywords = KEYWORDS[slug as ServiceSlug] ?? [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Sivusi.com']
+
   if (slug === 'verkkosivujen-korjaus') {
-    const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Rootit'
-    const description = 'Onko verkkosivustosi rikki tai hidas? Rootit selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
+    const title = 'Verkkosivujen korjaus | Maksuton ongelman kartoitus – Sivusi.com'
+    const description =
+      'Onko verkkosivustosi rikki tai hidas? Sivusi.com selvittää ongelman maksutta ja tarjoaa selkeän korjausehdotuksen ilman sitoumuksia.'
     return {
       title: { absolute: title },
       description,
-      keywords: ['verkkosivujen korjaus', 'sivuston korjaus', 'nopea sivuston korjaus', 'verkkosivuston korjaus', 'WordPress-sivuston korjaus', 'verkkosivujen ylläpito'],
-      alternates: { canonical: `${BASE_URL}/palvelut/${slug}` },
-      openGraph: { title, description, url: `${BASE_URL}/palvelut/${slug}`, type: 'website', locale: 'fi_FI' },
+      keywords,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, type: 'website', locale: 'fi_FI' },
       twitter: { card: 'summary_large_image', title, description },
     }
   }
+
+  const title = `${service.title} | Sivusi.com`
+  const priceText = service.price.unit
+    ? `alkaen ${service.price.minPrice} € + alv / ${service.price.unit}`
+    : `alkaen ${service.price.minPrice} € + alv`
+  const description = `${service.description} Hinta ${priceText}.`
+
   return {
-    title: `${service.title} | Rootit`,
-    description: service.description,
-    keywords: [service.title.toLowerCase(), 'verkkosivut yritykselle', 'Rootit'],
-    alternates: { canonical: `${BASE_URL}/palvelut/${slug}` },
+    title: { absolute: title },
+    description,
+    keywords,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${service.title} | Rootit`,
-      description: service.description,
-      url: `${BASE_URL}/palvelut/${slug}`,
+      title,
+      description,
+      url,
       type: 'website',
       locale: 'fi_FI',
     },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const service = services[slug as ServiceSlug]
+  const service = SERVICES[slug as ServiceSlug]
   if (!service) return null
   if (slug === 'verkkosivujen-korjaus') return <WebsiteRepairPage />
 
+  const url = `${BASE_URL}/palvelut/${slug}`
+  const hasMonthlyUnit = service.price.unit !== undefined
+
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    description: service.description,
-    provider: { '@type': 'ProfessionalService', name: 'Rootit', url: BASE_URL },
-    areaServed: { '@type': 'Country', name: 'Finland' },
-    url: `${BASE_URL}/palvelut/${slug}`,
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}/#service`,
+        name: service.title,
+        description: service.description,
+        serviceType: service.title,
+        url,
+        provider: {
+          '@id': `${BASE_URL}/#organization`,
+          '@type': 'ProfessionalService',
+          name: 'Sivusi.com',
+          url: BASE_URL,
+        },
+        areaServed: { '@type': 'Country', name: 'Finland' },
+        offers: {
+          '@type': 'Offer',
+          url,
+          availability: 'https://schema.org/InStock',
+          priceCurrency: 'EUR',
+          priceSpecification: hasMonthlyUnit
+            ? {
+                '@type': 'UnitPriceSpecification',
+                price: service.price.minPrice,
+                priceCurrency: 'EUR',
+                unitCode: 'MON',
+                unitText: service.price.unit,
+                valueAddedTaxIncluded: false,
+              }
+            : {
+                '@type': 'PriceSpecification',
+                minPrice: service.price.minPrice,
+                priceCurrency: 'EUR',
+                valueAddedTaxIncluded: false,
+              },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Etusivu', item: BASE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Palvelut', item: `${BASE_URL}/#palvelut` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: url },
+        ],
+      },
+    ],
   }
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Header />
-      <main className="flex-1">
-        <article className="mx-auto max-w-4xl px-5 py-20 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" /> Takaisin etusivulle
+      <main id="sisalto" className="flex-1">
+        <article className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:pt-32 lg:px-8">
+          <Link href="/#palvelut" className="link-quiet inline-flex items-center gap-2 text-sm">
+            <ArrowLeft className="size-4" aria-hidden="true" /> Kaikki palvelut
           </Link>
-          <header className="mt-12 max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Rootit-palvelu</p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">{service.title}</h1>
-            <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{service.intro}</p>
+          <header className="mt-10 max-w-3xl">
+            <p className="eyebrow">Palvelu</p>
+            <h1 className="mt-6 text-balance text-5xl leading-[0.98] text-foreground sm:text-6xl">{service.title}</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{service.intro}</p>
+            <p className="mt-6 text-sm text-muted-foreground">
+              <span className="text-2xl text-foreground">{service.price.minPrice} €</span> alkaen + alv
+              {hasMonthlyUnit ? ` / ${service.price.unit}` : ''}
+            </p>
           </header>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.7fr]">
+          <div className="mt-14 grid gap-10 border-t border-border pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <section>
-              <h2 className="text-2xl font-semibold text-foreground">Mitä palveluun kuuluu?</h2>
-              <ul className="mt-6 space-y-4">
-                {service.points.map((point) => <li key={point} className="flex items-start gap-3 text-muted-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{point}</li>)}
+              <h2 className="text-3xl leading-tight text-foreground">Mitä palveluun kuuluu?</h2>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {service.points.map((point) => (
+                  <li key={point} className="flex items-start gap-3 rounded-xl border border-border bg-card p-5 text-[0.95rem] leading-relaxed text-foreground">
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
               </ul>
             </section>
-            <aside className="rounded-2xl border border-border bg-card p-7">
-              <h2 className="text-xl font-semibold text-foreground">Aloita maksuttomalla arviolla</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Kerron suoraan, mikä ratkaisu sopii tilanteeseesi: jatkuva palvelu tai yksittäinen korjaus.</p>
-              <div className="mt-6"><RequestReviewButton label="Pyydä ilmainen arvio" /></div>
+            <aside className="surface h-fit rounded-2xl p-7 sm:p-8">
+              <p className="eyebrow">Seuraava askel</p>
+              <h2 className="mt-5 text-3xl leading-tight text-foreground">Pyydä maksuton arvio</h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Kerromme suoraan, mikä ratkaisu sopii tilanteeseesi: jatkuva palvelu tai yksittäinen korjaus.</p>
+              <div className="mt-7">
+                <RequestReviewButton label="Pyydä ilmainen arvio" className="w-full" />
+              </div>
+              <p className="mt-4 text-xs text-muted-foreground">Vastaamme yleensä vuorokauden sisällä.</p>
             </aside>
           </div>
-          <div className="mt-14 border-t border-border pt-8">
-            <Link href="/artikkelit" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">Lue verkkosivuaiheisia artikkeleita <ArrowRight className="h-4 w-4" /></Link>
+          <div className="mt-16 border-t border-border pt-8">
+            <Link href="/artikkelit" className="group inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent">
+              Lue verkkosivuaiheisia artikkeleita
+              <ArrowRight className="arrow-slide size-4" aria-hidden="true" />
+            </Link>
           </div>
         </article>
       </main>

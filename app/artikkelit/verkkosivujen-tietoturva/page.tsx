@@ -7,17 +7,17 @@ import { Footer } from "@/components/footer"
 import { ArticleSchema } from "@/components/article-schema"
 
 export const metadata: Metadata = {
-  title: "Verkkosivujen tietoturva: 5 tärkeintä perusasiaa | Rootit",
+  title: "Verkkosivujen tietoturva: 5 tärkeintä perusasiaa",
   description: "Tietoturvan perusasiat helposti: HTTPS, päivitykset, salasanat, varmuuskopiot ja muut keinot pitää sivusto turvassa.",
   keywords: ["verkkosivujen tietoturva", "HTTPS", "SSL", "WordPress tietoturva", "varmuuskopiot", "2FA", "kaksivaiheinen tunnistautuminen", "sivuston suojaus"],
   alternates: {
-    canonical: "https://rootit.fi/artikkelit/verkkosivujen-tietoturva",
+    canonical: "https://sivusi.com/artikkelit/verkkosivujen-tietoturva",
   },
   openGraph: {
     title: "Verkkosivujen tietoturva: 5 tärkeintä perusasiaa",
     description: "Tietoturvan perusasiat helposti: HTTPS, päivitykset, salasanat, varmuuskopiot ja muut keinot pitää sivusto turvassa.",
-    url: "https://rootit.fi/artikkelit/verkkosivujen-tietoturva",
-    siteName: "Rootit",
+    url: "https://sivusi.com/artikkelit/verkkosivujen-tietoturva",
+    siteName: "Sivusi.com",
     locale: "fi_FI",
     type: "article",
   },
@@ -29,11 +29,11 @@ export default function VerkkosivujenTietoturvaPage() {
       <ArticleSchema
         title="Verkkosivujen tietoturva: 5 tärkeintä perusasiaa"
         description="Tietoturvan perusasiat helposti: HTTPS, päivitykset, salasanat, varmuuskopiot ja muut keinot pitää sivusto turvassa."
-        url="https://rootit.fi/artikkelit/verkkosivujen-tietoturva"
+        url="https://sivusi.com/artikkelit/verkkosivujen-tietoturva"
       />
       <Header />
       <main className="flex-1">
-        <article className="container mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <article className="mx-auto w-full max-w-3xl px-5 pb-20 pt-28 sm:pt-32 lg:px-8">
           <Link 
             href="/artikkelit" 
             className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"

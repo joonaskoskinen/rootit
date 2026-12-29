@@ -17,7 +17,7 @@ export interface PhoneMockupRef {
 
 /**
  * The phone is the site's visual signature.
- * Default face = a clean, polished mobile website (the "after" we deliver).
+ * Its screen pairs a dimmed coding video backdrop with a clean, polished mobile site card.
  * Tapping the CTA reveals the free-review request form (the one conversion action).
  */
 export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, ref) {
@@ -25,9 +25,10 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [description, setDescription] = useState("")
-  const [category, setCategory] = useState("Muu IT-ongelma")
+  const [category, setCategory] = useState("Uudet verkkosivut")
   const [error, setError] = useState<string | null>(null)
   const [currentTime, setCurrentTime] = useState<string>("")
+  const videoRef = useRef<HTMLVideoElement>(null)
   useImperativeHandle(ref, () => ({
     openForm: () => setShowForm(true),
   }))
@@ -36,16 +37,31 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     const handleOpenForm = (event: Event) => {
       const detail = (event as CustomEvent<{ problem?: unknown; category?: unknown }>).detail
       if (typeof detail?.problem === "string") setDescription(detail.problem)
-      setCategory(detail?.category === "Verkkosivut" ? "Verkkosivut" : "Muu IT-ongelma")
+      setCategory(typeof detail?.category === "string" ? detail.category : "Uudet verkkosivut")
       setShowForm(true)
     }
     window.addEventListener("openConsultationForm", handleOpenForm)
     return () => window.removeEventListener("openConsultationForm", handleOpenForm)
   }, [])
 
-  // Subtle pointer tilt
+  // Hold the decorative code video still for visitors who ask for less motion.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => {
+      if (query.matches) video.pause()
+      else if (video.paused) void video.play().catch(() => {})
+    }
+    sync()
+    query.addEventListener("change", sync)
+    return () => query.removeEventListener("change", sync)
+  }, [])
+
+  // Pointer-driven 3D tilt + normalized pointer position for parallax layers
   const tiltRef = useRef<HTMLDivElement>(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const [pointer, setPointer] = useState({ x: 0, y: 0 })
   const [isHovering, setIsHovering] = useState(false)
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -55,7 +71,9 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
     const rect = el.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width
     const py = (e.clientY - rect.top) / rect.height
-    setTilt({ x: (0.5 - py) * 3, y: (px - 0.5) * 4 })
+    const clamp = (value: number) => Math.max(-1, Math.min(1, value))
+    setPointer({ x: clamp((px - 0.5) * 2), y: clamp((py - 0.5) * 2) })
+    setTilt({ x: (0.5 - py) * 5.5, y: (px - 0.5) * 7 })
   }
   const handlePointerEnter = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return
@@ -64,6 +82,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
   const handlePointerLeave = () => {
     setIsHovering(false)
     setTilt({ x: 0, y: 0 })
+    setPointer({ x: 0, y: 0 })
   }
 
   useEffect(() => {
@@ -83,7 +102,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
     const formData = new FormData(e.currentTarget)
     const data = {
-      name: "Puhelinmockupin tukipyyntö",
+      name: "Yhteydenotto sivustolta (puhelin)",
       company: "",
       email: formData.get("email") as string,
       category: formData.get("category") as string,
@@ -114,6 +133,7 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
 
   return (
     <div className="relative w-full max-w-[320px] [perspective:1400px] sm:max-w-[350px]">
+      <div className={cn("phone-sway relative [transform-style:preserve-3d]", isHovering && "is-hovering")}>
       <div
         ref={tiltRef}
         onPointerMove={handlePointerMove}
@@ -121,10 +141,13 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
         onPointerLeave={handlePointerLeave}
         className="phone-tilt relative transition-transform duration-200 ease-out [transform-style:preserve-3d] will-change-transform"
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${isHovering ? 1.005 : 1})`,
-        }}
+          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${isHovering ? 1.015 : 1})`,
+          "--px": pointer.x,
+          "--py": pointer.y,
+        } as React.CSSProperties}
       >
-        <div className="animate-phone-float">
+        <div className="phone-aura" aria-hidden="true" />
+        <div className="animate-phone-float relative [transform-style:preserve-3d]">
           {/* iPhone-style frame */}
           <div
             className="relative w-full rounded-[2.2rem] bg-gradient-to-br from-[#6d7076] via-[#24262b] to-[#111216] p-[3px] shadow-[0_22px_32px_-24px_rgba(5,8,18,0.7),inset_0_0_0_1px_rgba(255,255,255,0.28)] transition-[box-shadow] duration-500 ease-out hover:shadow-[0_25px_38px_-26px_rgba(5,8,18,0.78),inset_0_0_0_1px_rgba(255,255,255,0.34)] sm:rounded-[2.5rem] sm:p-[4px]"
@@ -139,189 +162,221 @@ export const PhoneMockup = forwardRef<PhoneMockupRef>(function PhoneMockup(_, re
             <div className="pointer-events-none absolute -right-[3px] top-[130px] h-16 w-[3px] rounded-r-full bg-gradient-to-b from-[#aeb1b6] to-[#303238] sm:-right-[4px] sm:top-[150px] sm:h-20" aria-hidden="true" />
 
             {/* Screen */}
-<div
-                className="relative flex min-h-[600px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]"
-                aria-label="Puhelinmockup"
-              >
+            <div
+              className="relative flex min-h-[480px] flex-col overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-[#12151e] to-[#0b0d13] text-white sm:min-h-[640px] sm:rounded-[2rem]"
+              aria-label="Puhelinmockup"
+            >
               {/* Dynamic Island */}
-              <div className="absolute left-1/2 top-2.5 z-20 flex h-[25px] w-[94px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:top-3 sm:h-[27px] sm:w-[104px]">
+              <div className="pointer-events-none absolute left-1/2 top-2.5 z-40 flex h-[25px] w-[94px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:top-3 sm:h-[27px] sm:w-[104px]" aria-hidden="true">
                 <span className="size-2 rounded-full bg-[#11151d] shadow-[inset_0_0_3px_1px_rgba(80,100,140,0.5)]" />
               </div>
-              <video className="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.16]" autoPlay muted loop playsInline aria-hidden="true">
 
-    <source src="/phone-mockup-video.mp4" type="video/mp4" />
-  </video>
-  <div className="pointer-events-none absolute inset-0 bg-[#0b0d13]/70" aria-hidden="true" />
-  <div className="relative z-10 flex min-h-[600px] flex-1 flex-col sm:min-h-[640px]">
-  {/* Status bar */}
-              <div className="flex items-center justify-between px-6 pt-2.5 text-[10px] font-medium text-white/60 sm:pt-3">
-                <span>{currentTime || "9.41"}</span>
-                <div className="flex items-center gap-1">
-                  <span>5G</span>
-                  <div className="flex items-end gap-[2px]">
-                    <div className="h-1 w-[3px] rounded-sm bg-white/40" />
-                    <div className="h-1.5 w-[3px] rounded-sm bg-white/50" />
-                    <div className="h-2 w-[3px] rounded-sm bg-white/60" />
-                    <div className="h-2.5 w-[3px] rounded-sm bg-white/80" />
-                  </div>
-                </div>
+              {/* Dimmed coding video behind the phone UI */}
+              <video
+                ref={videoRef}
+                className="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.18]"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/phone-mockup-poster.jpg"
+                aria-hidden="true"
+              >
+                <source src="/phone-mockup-video.mp4" type="video/mp4" />
+              </video>
+              <div className="pointer-events-none absolute inset-0 bg-[#0b0d13]/70" aria-hidden="true" />
+
+              <div className="phone-sheen" aria-hidden="true" />
+              <div className="phone-glare" aria-hidden="true">
+                <div className="phone-glare-sweep" />
               </div>
 
-              {/* Sliding container */}
-              <div className="relative flex flex-1 flex-col overflow-hidden px-5">
-                  <div className="flex flex-1 flex-col justify-center px-1 pt-4">
+              <div className="phone-depth relative z-10 flex min-h-[480px] flex-1 flex-col sm:min-h-[640px]">
+                {/* Status bar */}
+                <div
+                  className="flex items-center justify-between px-6 pt-2.5 text-[10px] font-medium text-white/60 sm:pt-3"
+                  aria-hidden="true"
+                >
+                  <span>{currentTime || "9.41"}</span>
+                  <div className="flex items-center gap-1">
+                    <span>5G</span>
+                    <div className="flex items-end gap-[2px]">
+                      <div className="h-1 w-[3px] rounded-sm bg-white/40" />
+                      <div className="h-1.5 w-[3px] rounded-sm bg-white/50" />
+                      <div className="h-2 w-[3px] rounded-sm bg-white/60" />
+                      <div className="h-2.5 w-[3px] rounded-sm bg-white/80" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sliding container */}
+                <div className="relative flex flex-1 flex-col overflow-hidden px-5">
+                  <div className="flex flex-1 flex-col justify-center px-1 pt-4" aria-hidden="true">
                     <div className="phone-content-reveal mb-3 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                      rootIT
+                      sivusi.com
                     </div>
                     <div className="phone-card-breathe rounded-2xl border border-white/10 bg-white/[0.06] p-4 shadow-lg">
                       <div className="flex items-center justify-between text-[8px] text-white/60">
-                        <span className="font-semibold">rootIT tuki</span>
-                        <span className="text-primary">IT-apu</span>
+                        <span className="font-semibold">Sivusi.com</span>
+                        <span className="text-primary">Verkkosivut</span>
                       </div>
                       <div className="mt-3 rounded-xl bg-primary/15 p-3">
-                        <p className="phone-content-reveal phone-content-reveal-delay text-[15px] font-semibold leading-tight">Hei! Miten voin auttaa?</p>
+                        <p className="phone-content-reveal phone-content-reveal-delay text-[15px] font-semibold leading-tight">Hei! Millaiset sivut tarvitset?</p>
                         <div className="phone-line-shimmer mt-3 h-1.5 w-2/3 rounded-full bg-white/20" />
                         <div className="phone-line-shimmer phone-line-shimmer-delay mt-2 h-1.5 w-1/2 rounded-full bg-white/10" />
                       </div>
                     </div>
                   </div>
 
-
-
-                {/* Free-review request form */}
-
-                <div
-                  className={cn(
-                    "absolute inset-0 flex flex-col bg-card transition-all duration-500 ease-out",
-                    showForm ? "translate-x-0 opacity-100" : "translate-x-full opacity-0",
-                  )}
-                >
-                  {isSubmitted ? (
-                    <div role="status" className="success-reveal flex flex-1 flex-col items-center justify-center px-6 text-center">
-                      <div className="success-check mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                        <CheckCircle2 className="h-7 w-7 text-primary" aria-hidden="true" />
-                      </div>
-                      <h3 className="mb-2 text-base font-semibold text-foreground">
-                        Kiitos yhteydenotosta!
-                      </h3>
-                      <p className="mb-6 text-[13px] leading-relaxed text-muted-foreground">
-                        Palaan asiaan mahdollisimman pian.
-                      </p>
-                      <button
-                        onClick={handleBack}
-                        className="rounded-lg border border-border bg-secondary px-5 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
-                      >
-                        Takaisin
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="flex items-center gap-2 border-b border-border px-3 pb-2 pt-3">
+                  {/* Free-review request form */}
+                  <div
+                    className={cn(
+                      "absolute inset-0 flex flex-col bg-card transition-all duration-500 ease-out",
+                      showForm
+                        ? "pointer-events-auto translate-x-0 opacity-100"
+                        : "pointer-events-none translate-x-full opacity-0",
+                    )}
+                  >
+                    {isSubmitted ? (
+                      <div role="status" className="success-reveal flex flex-1 flex-col items-center justify-center px-6 text-center">
+                        <div className="success-check mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+                          <CheckCircle2 className="h-7 w-7 text-primary" aria-hidden="true" />
+                        </div>
+                        <h3 className="mb-2 text-base font-semibold text-foreground">
+                          Kiitos yhteydenotosta!
+                        </h3>
+                        <p className="mb-6 text-[13px] leading-relaxed text-muted-foreground">
+                          Palaamme asiaan vuorokauden sisällä.
+                        </p>
                         <button
                           onClick={handleBack}
-                          aria-label="Takaisin"
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-secondary transition-colors hover:bg-muted"
+                          className="rounded-lg border border-border bg-secondary px-5 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
                         >
-                          <ArrowLeft className="h-4 w-4 text-foreground" />
+                          Takaisin
                         </button>
-                        <h3 className="text-sm font-semibold text-foreground">
-                          Ota yhteyttä
-                        </h3>
                       </div>
-
-                      <form
-                        onSubmit={handleSubmit}
-                        className="flex flex-1 flex-col overflow-y-auto px-3 pb-3 pt-2"
-                      >
-                        <div className="space-y-2">
-                          <div className="space-y-1">
-                            <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Mihin tarvitset apua?</label>
-                            <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Tietokone tai Windows</option><option>Sähköposti tai Outlook</option><option>Microsoft 365 tai Teams</option><option>Käyttäjätunnukset tai käyttöoikeudet</option><option value="Verkkosivut">Uudet verkkosivut</option><option>Verkkosivujen uudistus</option><option>Muu IT-ongelma</option></select>
-                          </div>
-                          <div className="space-y-1">
-                            <label htmlFor="phone-email" className="text-[11px] font-medium text-muted-foreground">
-                              Sähköposti *
-                            </label>
-                            <input
-                              id="phone-email"
-                              name="email"
-                              type="email"
-                              required
-                              autoComplete="email"
-                              inputMode="email"
-                              placeholder="sinun@sahkoposti.fi"
-                              className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                            />
-                          </div>
-                          <div className="space-y-1">
-                            <label htmlFor="phone-tel" className="text-[11px] font-medium text-muted-foreground">
-                              Puhelin (valinnainen)
-                            </label>
-                            <input
-                              id="phone-tel"
-                              name="phone"
-                              type="tel"
-                              autoComplete="tel"
-                              inputMode="tel"
-                              placeholder="040 123 4567"
-                              className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                            />
-                          </div>
-                          <div className="space-y-1">
-                            <label htmlFor="phone-desc" className="text-[11px] font-medium text-muted-foreground">
-                              Kerro lyhyesti tarpeestasi *
-                            </label>
-          <textarea
-            id="phone-desc"
-            name="description"
-            rows={2}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-            placeholder="Kerro lyhyesti, miten voin auttaa."
-            className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-          />
-                          </div>
+                    ) : (
+                      <>
+                        <div className="flex items-center gap-2 border-b border-border px-3 pb-2 pt-3">
+                          <button
+                            onClick={handleBack}
+                            aria-label="Takaisin"
+                            className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-secondary transition-colors hover:bg-muted"
+                          >
+                            <ArrowLeft className="h-4 w-4 text-foreground" />
+                          </button>
+                          <h3 className="text-sm font-semibold text-foreground">
+                            Ota yhteyttä
+                          </h3>
                         </div>
 
-                        {error && <p className="mt-2 text-[12px] text-destructive">{error}</p>}
-
-                        <div className="min-h-3 flex-1" />
-
-                        <button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-[12px] font-semibold text-primary-foreground transition-transform active:scale-[0.98] disabled:opacity-70"
+                        <form
+                          onSubmit={handleSubmit}
+                          className="flex flex-1 flex-col overflow-y-auto px-3 pb-3 pt-2"
                         >
-                          {isSubmitting ? (
-                            <>
-                              <Loader2 className="h-4 w-4 animate-spin" />
-                              Lähetetään…
-                            </>
-                          ) : (
-                            <>
-                              Lähetä yhteydenotto
-                              <ArrowRight className="h-4 w-4" />
-                            </>
-                          )}
-                        </button>
-                        <p className="mt-2 text-center text-[10px] text-muted-foreground">
-                          Ilmainen eikä sido mihinkään.
-                        </p>
-                      </form>
-                    </>
-                  )}
+                          <div className="space-y-2">
+                            <div className="space-y-1">
+                              <label htmlFor="phone-category" className="text-[11px] font-medium text-muted-foreground">Millaiset sivut tarvitset?</label>
+                              <select id="phone-category" name="category" value={category} onChange={(event) => setCategory(event.target.value)} className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"><option>Uudet verkkosivut</option><option>Verkkosivujen uudistus</option><option>Ylläpito ja päivitykset</option><option>Rikki olevan sivuston korjaus</option><option>Muu kysymys</option></select>
+                            </div>
+                            <div className="space-y-1">
+                              <label htmlFor="phone-email" className="text-[11px] font-medium text-muted-foreground">
+                                Sähköposti *
+                              </label>
+                              <input
+                                id="phone-email"
+                                name="email"
+                                type="email"
+                                required
+                                autoComplete="email"
+                                inputMode="email"
+                                placeholder="sinun@sahkoposti.fi"
+                                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground placeholder:text-muted-foreground/80 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <label htmlFor="phone-tel" className="text-[11px] font-medium text-muted-foreground">
+                                Puhelin (valinnainen)
+                              </label>
+                              <input
+                                id="phone-tel"
+                                name="phone"
+                                type="tel"
+                                autoComplete="tel"
+                                inputMode="tel"
+                                placeholder="040 123 4567"
+                                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-[12px] text-foreground placeholder:text-muted-foreground/80 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <label htmlFor="phone-desc" className="text-[11px] font-medium text-muted-foreground">
+                                Kerro lyhyesti tarpeestasi *
+                              </label>
+                              <textarea
+                                id="phone-desc"
+                                name="description"
+                                rows={2}
+                                value={description}
+                                onChange={(event) => setDescription(event.target.value)}
+                                placeholder="Kerro lyhyesti, millaiset sivut tarvitset."
+                                className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/80 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                              />
+                            </div>
+                          </div>
+
+                          {error && <p className="mt-2 text-[12px] text-destructive">{error}</p>}
+
+                          <div className="min-h-3 flex-1" />
+
+                          <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2 text-[12px] font-semibold text-primary-foreground transition-transform active:scale-[0.98] disabled:opacity-70"
+                          >
+                            {isSubmitting ? (
+                              <>
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                                Lähetetään…
+                              </>
+                            ) : (
+                              <>
+                                Lähetä yhteydenotto
+                                <ArrowRight className="h-4 w-4" />
+                              </>
+                            )}
+                          </button>
+                          <p className="mt-2 text-center text-[10px] text-muted-foreground">
+                            Ilmainen eikä sido mihinkään.
+                          </p>
+                        </form>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                {/* Home indicator */}
+                <div className="flex justify-center pb-2.5 pt-1" aria-hidden="true">
+                  <div className="h-1 w-24 rounded-full bg-white/20" />
                 </div>
               </div>
-
-              {/* Home indicator */}
-              <div className="flex justify-center pb-2.5 pt-1">
-                <div className="h-1 w-24 rounded-full bg-foreground/15" />
-              </div>
+            </div>
+          </div>
+          </div>
+          <div
+            className={cn(
+              "phone-chip-depth pointer-events-none absolute -bottom-5 -left-2 z-20 transition-opacity duration-300 sm:-left-4",
+              showForm && "opacity-0",
+            )}
+            aria-hidden="true"
+          >
+            <div className="phone-chip-float flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-medium text-foreground shadow-[0_14px_28px_-16px_rgba(0,0,0,0.9)]">
+              <span className="size-1.5 rounded-full bg-accent" />
+              Vastaus vuorokauden sisällä
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
   )
 })
