@@ -4,12 +4,6 @@ import Link from "next/link"
 import { RequestReviewButton } from "@/components/request-review-button"
 import { PhoneMockup } from "@/components/phone-mockup"
 
-const HIGHLIGHTS = [
-  { title: "Uudet verkkosivut", text: "Selkeä rakenne ja tekstit, jotka kertovat mitä tarjoat." },
-  { title: "Uudistus", text: "Vanha sivusto nykyaikaiseksi ilmeen ja rakenteen osalta." },
-  { title: "Mobiili edellä", text: "Nopea ja sujuva käyttää puhelimessa." },
-]
-
 export function Hero() {
   return (
     <section className="relative isolate w-full min-w-0 overflow-x-hidden">
@@ -41,15 +35,6 @@ export function Hero() {
             </Link>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">Yhteydenotto ei sido sinua tilaamaan. Palaamme asiaan vuorokauden sisällä.</p>
-
-          <dl className="mt-12 grid max-w-xl gap-x-8 gap-y-5 border-t border-border pt-7 sm:grid-cols-3">
-            {HIGHLIGHTS.map((item) => (
-              <div key={item.title}>
-                <dt className="text-sm font-medium text-foreground">{item.title}</dt>
-                <dd className="mt-1 text-[0.8rem] leading-relaxed text-muted-foreground">{item.text}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <div id="consultation-mockup" className="order-2 flex justify-center md:justify-end">
